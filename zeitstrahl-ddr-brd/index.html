@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script>try{Object.defineProperty(window,"localStorage",{get(){throw new Error("aus")}})}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Zeitstrahl DDR und BRD</title>
+<meta name="description" content="Interaktiver Zeitstrahl 1945–1990: Ereignisse und Alltag in DDR und Bundesrepublik.">
+<style>
+/* Layout: Kopf mit Legende und Filtern, darunter ein waagerecht scrollbarer Zeitstrahl. Oben DDR/SBZ, in der Mitte Achse mit gesamtdeutschen Ereignissen, unten BRD/Westzonen. */
+:root{
+  --bg:#eceff2; --surface:#ffffff; --surface-2:#f5f7f9; --fg:#1b2026; --muted:#5b6570; --line:#c9d0d8; --axis:#27303a;
+  --sbz:#d9483b; --ddr:#a81f1a; --us:#d2850f; --uk:#2f8a54; --fr:#3d6fd6; --berlin:#6f7883; --brd:#0f6f78; --all:#3a4450;
+  --ddr-tint:#f6e3e1; --brd-tint:#dfeeef; --mid-tint:#e4e8ec;
+  --focus:#0f6f78;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#13171b; --surface:#1d2329; --surface-2:#232a31; --fg:#e7ebef; --muted:#9aa5b1; --line:#36404a; --axis:#cfd6dd;
+  --sbz:#f0705f; --ddr:#e2524a; --us:#eaa23a; --uk:#4fb879; --fr:#6f9cf0; --berlin:#9aa3ad; --brd:#3fb3bd; --all:#aab4bf;
+  --ddr-tint:#2a1c1c; --brd-tint:#14262a; --mid-tint:#1a1f24; --focus:#7fb3f0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13171b; --surface:#1d2329; --surface-2:#232a31; --fg:#e7ebef; --muted:#9aa5b1; --line:#36404a; --axis:#cfd6dd;
+  --sbz:#f0705f; --ddr:#e2524a; --us:#eaa23a; --uk:#4fb879; --fr:#6f9cf0; --berlin:#9aa3ad; --brd:#3fb3bd; --all:#aab4bf;
+  --ddr-tint:#2a1c1c; --brd-tint:#14262a; --mid-tint:#1a1f24; --focus:#7fb3f0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 32px;max-width:1500px;margin:0 auto;display:grid;gap:20px}
+header.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){header.top{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-stretch:78%;font-weight:800;font-size:clamp(34px,5vw,60px);line-height:.95;margin:6px 0 12px;text-wrap:balance;letter-spacing:-.01em}
+h1 .east{color:var(--ddr)} h1 .west{color:var(--brd)}
+.lead{max-width:62ch;margin:0;color:var(--fg)}
+.lead b{font-weight:700}
+.legend.nomap{grid-template-columns:minmax(0,1fr)}
+.legend{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}
+.legend figure{margin:0}
+.legend figure img{width:120px;height:auto;display:block;border-radius:4px;background:#fff}
+.legend figcaption{font-size:10.5px;color:var(--muted);line-height:1.3;margin-top:4px}
+.legend figcaption a{color:inherit}
+.legend h2{font-family:var(--display);font-stretch:85%;font-size:15px;font-weight:700;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:0;padding:0;list-style:none;font-size:14px}
+.keys li{display:flex;align-items:center;gap:7px;min-width:0}
+.sw{width:14px;height:14px;border-radius:3px;flex:none;background:var(--c)}
+.keys .sep{grid-column:1/-1;border-top:1px solid var(--line);margin:3px 0 1px}
+@media (max-width:420px){.legend{grid-template-columns:minmax(0,1fr)}.legend figure img{width:160px}}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.group > span{font-size:13px;color:var(--muted);margin-right:2px}
+.chip{font:600 14px/1 var(--body);border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip.tog[aria-pressed="false"]{opacity:.6;text-decoration:line-through}
+.chip.tog[aria-pressed="true"]{border-color:var(--fg);background:var(--surface);color:var(--fg)}
+.collapsed-note{position:absolute;font:600 12px/1 var(--body);color:var(--muted);white-space:nowrap}
+.chip[aria-pressed="true"]{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.chip:focus-visible,.card:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.jump{font:500 13px/1 var(--mono);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:7px 9px;cursor:pointer}
+.jump:hover,.chip:hover{border-color:var(--fg)}
+
+/* Zeitstrahl */
+.tl-shell{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tl-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tl{position:relative}
+.side-label{position:absolute;left:0;z-index:5;pointer-events:auto;cursor:pointer;border:none;font-family:var(--display);font-stretch:80%;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:0 0 8px 0;color:#fff}
+.side-label.ddr{top:0;background:var(--ddr)}
+.side-label.brd{bottom:0;border-radius:0 8px 0 0;background:var(--brd)}
+.sticky-labels{position:absolute;inset:0;pointer-events:none}
+.half{position:absolute;left:0;right:0}
+.half.ddr{background:var(--ddr-tint)}
+.half.brd{background:var(--brd-tint)}
+.half.mid{background:var(--mid-tint)}
+.period{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.period span{position:absolute;top:50%;transform:translateY(-50%);left:6px;font-family:var(--display);font-stretch:80%;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.axis{position:absolute;left:0;height:2px;background:var(--axis)}
+.tick{position:absolute;width:1px;background:var(--axis)}
+.year{position:absolute;font:500 12px/1 var(--mono);color:var(--fg);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.year.major{font-size:14px;font-weight:500;color:var(--fg)}
+.zoneband{position:absolute;height:8px}
+.zlabel{position:absolute;font:600 11px/1 var(--body);color:var(--muted);white-space:nowrap;text-transform:uppercase;letter-spacing:.06em}
+.month{position:absolute;font:500 10.5px/1 var(--mono);color:var(--muted);transform:translateX(-50%)}
+.stem{position:absolute;width:2px;background:var(--c);opacity:.55}
+.dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--c);border:2px solid var(--surface);transform:translate(-50%,-50%)}
+.card{position:absolute;width:200px;height:58px;display:flex;gap:8px;align-items:center;text-align:left;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:7px;padding:5px 8px 5px 6px;cursor:pointer;font:inherit;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:transform .12s ease, box-shadow .12s ease, opacity .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.14);z-index:3}
+.card img{width:44px;height:44px;object-fit:cover;border-radius:4px;flex:none;background:var(--surface-2)}
+.card .ph{width:44px;height:44px;border-radius:4px;flex:none;display:grid;place-items:center;align-content:center;gap:0;background:color-mix(in srgb,var(--c) 16%,var(--surface));color:var(--c);line-height:1}
+.card .ph b{font:800 15px/1 var(--display);font-stretch:80%}
+.card .ph i{font:600 10px/1 var(--mono);font-style:normal;opacity:.8;margin-top:2px}
+.ypanel{display:grid;align-content:center;justify-items:start;gap:6px;padding:20px;border-radius:8px;background:color-mix(in srgb,var(--c) 14%,var(--surface));min-height:180px}
+.ypanel .yy{font:800 clamp(56px,9vw,92px)/.9 var(--display);font-stretch:75%;color:var(--c);letter-spacing:-.02em}
+.ypanel .ys{font:700 15px/1.2 var(--display);text-transform:uppercase;letter-spacing:.06em}
+.ypanel .yc{font:500 12px/1.2 var(--mono);color:var(--muted)}
+@media (max-width:640px){.ypanel{min-height:0;padding:12px 16px}.ypanel .yy{font-size:48px}}
+.card .txt{min-width:0;display:grid;gap:1px}
+.card .d{font:500 10.5px/1.2 var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .t{font-weight:700;font-size:13px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.dim,.stem.dim,.dot.dim{opacity:.16}
+.hint{font-size:13px;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* Detail */
+dialog{border:none;padding:0;border-radius:14px;background:var(--surface);color:var(--fg);width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 40px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,14,18,.55)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr)}
+.dlg-head{padding:18px 20px 0;display:grid;gap:8px;border-top:8px solid var(--c)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font:600 12px/1 var(--body);padding:5px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
+.pill .sw{width:10px;height:10px}
+.dlg h3{font-family:var(--display);font-stretch:82%;font-size:clamp(24px,3.4vw,32px);line-height:1.05;margin:0;text-wrap:balance}
+.dlg .date{font:500 13px/1 var(--mono);color:var(--muted)}
+.dlg-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;padding:16px 20px 8px}
+.dlg-body.noimg{grid-template-columns:minmax(0,1fr)}
+@media (max-width:640px){.dlg-body{grid-template-columns:minmax(0,1fr)}}
+.dlg figure{margin:0}
+.dlg figure img{width:100%;height:auto;max-height:340px;object-fit:contain;background:var(--surface-2);border-radius:8px;display:block}
+.dlg figcaption{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.dlg figcaption a{color:inherit}
+.dlg p{margin:0;font-size:16.5px;line-height:1.6;max-width:62ch}
+.voices{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.voices h4{margin:0;font-family:var(--display);font-stretch:85%;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.voices blockquote{margin:0;padding:10px 14px;border-left:4px solid var(--c,var(--all));background:var(--surface-2);border-radius:0 8px 8px 0;font-size:17px;font-style:italic;line-height:1.45}
+.voices cite{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:6px}
+.voices ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.voices li{display:flex;gap:8px;align-items:baseline;font-size:14.5px;min-width:0}
+.voices li a{color:var(--fg);overflow-wrap:anywhere}
+.voices .lt{flex:none;font:500 10.5px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:0 6px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+.voices .ctx{font-size:15px!important;line-height:1.5}
+.voices .vnote{font-size:13px!important;color:var(--muted)}
+.card.bericht{border-style:dashed;border-left-style:solid;background:var(--surface-2)}
+.card .v{color:var(--c);font-weight:700}
+.dlg-foot{display:flex;justify-content:space-between;gap:8px;padding:12px 20px 18px;flex-wrap:wrap}
+.btn{font:600 14px/1 var(--body);padding:10px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:var(--fg)}
+.btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:20px;line-height:1;cursor:pointer}
+footer{font-size:12.5px;color:var(--muted);max-width:90ch}
+footer a{color:inherit}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <a href="../gesellschaftswissenschaften.html" style="color:var(--muted);text-decoration:none;font-size:14px">&larr; Gesellschaftswissenschaften</a>
+  <header class="top">
+    <div>
+      <div class="kicker">GL 10 · Deutschland: Ohne Mauer vereint?</div>
+      <h1><span class="east">Osten</span> und <span class="west">Westen</span><br>1945 bis 1990</h1>
+      <p class="lead">Oben stehen Ereignisse aus der <b>Sowjetischen Besatzungszone und der DDR</b>, unten aus den <b>Westzonen und der Bundesrepublik</b>. In der Mitte liegt alles, was beide Seiten betrifft. Klicke auf ein Ereignis, um mehr zu erfahren. Wische oder scrolle im Zeitstrahl nach rechts.</p>
+    </div>
+    <aside class="legend" aria-label="Legende">
+      <figure id="mapfig"></figure>
+      <div>
+        <h2>Farben der Zonen</h2>
+        <ul class="keys">
+          <li><span class="sw" style="--c:var(--sbz)"></span>Sowjetische Zone</li>
+          <li><span class="sw" style="--c:var(--us)"></span>Amerikanische Zone</li>
+          <li><span class="sw" style="--c:var(--uk)"></span>Britische Zone</li>
+          <li><span class="sw" style="--c:var(--fr)"></span>Französische Zone</li>
+          <li><span class="sw" style="--c:var(--berlin)"></span>Berlin (vier Sektoren)</li>
+          <li class="sep" aria-hidden="true"></li>
+          <li><span class="sw" style="--c:var(--ddr)"></span>DDR (ab 1949)</li>
+          <li><span class="sw" style="--c:var(--brd)"></span>Bundesrepublik (ab 1949)</li>
+          <li><span class="sw" style="--c:var(--all)"></span>Ganz Deutschland</li>
+        </ul>
+      </div>
+    </aside>
+  </header>
+
+  <div class="controls">
+    <div class="group" role="group" aria-label="Themen filtern"><span>Themen:</span>
+      <button class="chip" id="f-all" data-cat="all" aria-pressed="true">Alle</button>
+      <button class="chip" id="f-politik" data-cat="politik" aria-pressed="false">Politik</button>
+      <button class="chip" id="f-wirtschaft" data-cat="wirtschaft" aria-pressed="false">Wirtschaft</button>
+      <button class="chip" id="f-alltag" data-cat="alltag" aria-pressed="false">Leben und Alltag</button>
+      <button class="chip" id="f-protest" data-cat="protest" aria-pressed="false">Protest, Flucht, Überwachung</button>
+      <button class="chip" id="f-bericht" data-cat="bericht" aria-pressed="false">Alltagsberichte</button>
+    </div>
+    <div class="group" role="group" aria-label="Zeitstrahlen ein- und ausblenden"><span>Zeitstrahlen:</span>
+      <button class="chip tog" id="t-ddr" data-lane="ddr" aria-pressed="true"><span class="sw" style="--c:var(--ddr)"></span>SBZ / DDR</button>
+      <button class="chip tog" id="t-mid" data-lane="mid" aria-pressed="true"><span class="sw" style="--c:var(--all)"></span>Ost und West</button>
+      <button class="chip tog" id="t-brd" data-lane="brd" aria-pressed="true"><span class="sw" style="--c:var(--brd)"></span>Westzonen / BRD</button>
+    </div>
+    <div class="group" role="group" aria-label="Zu einem Jahr springen"><span>Springe zu:</span>
+      <button class="jump" data-y="1945">1945</button><button class="jump" data-y="1949">1949</button><button class="jump" data-y="1953">1953</button><button class="jump" data-y="1961">1961</button><button class="jump" data-y="1970">1970</button><button class="jump" data-y="1985">1985</button><button class="jump" data-y="1989">1989</button><button class="jump" data-y="1990">1990</button>
+    </div>
+  </div>
+
+  <div class="tl-shell">
+    <div class="tl-scroll" id="scroller"><div class="tl" id="tl"></div></div>
+    <div class="sticky-labels"><button class="side-label ddr" data-lane="ddr" aria-pressed="true" title="Spur ein- oder ausklappen">SBZ / DDR <span class="arr">▴</span></button><button class="side-label brd" data-lane="brd" aria-pressed="true" title="Spur ein- oder ausklappen">Westzonen / BRD <span class="arr">▾</span></button></div>
+  </div>
+  <p class="hint">Tipp: Mit „Zeitstrahlen“ oben oder einem Klick auf die farbigen Namensschilder klappst du einzelne Spuren ein und aus. Mit den Pfeiltasten ← → kannst du im geöffneten Fenster zum vorigen oder nächsten Ereignis derselben Spur blättern.</p>
+
+  <footer id="credits">Bilder: Wikimedia Commons, jeweils mit Urheber und Lizenz im Infofenster angegeben. Viele Fotos stammen aus dem Bundesarchiv (Lizenz CC BY-SA 3.0 DE). Texte: eigene Darstellung für den GL-Unterricht, Jahrgang 10. Die Seite lädt keine Inhalte von Drittanbietern und speichert nichts. Links zu Videos und Quellen öffnen fremde Seiten in einem neuen Tab. <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a>. Ereignisse mit „O-Ton“ enthalten ein erklärtes Originalzitat, Ereignisse mit „Quellen“ Links zu Videos, Tondokumenten und Zeitzeugenberichten (bpb, Bundesregierung, Bundesarchiv, Chronik der Mauer, LeMO u. a.). Gestrichelte Karten („Bericht“) erzählen vom ganz normalen Alltag einzelner Menschen in Ost und West. Weitere Interviews: <a href="https://www.zeitzeugen-portal.de" target="_blank" rel="noopener">zeitzeugen-portal.de</a>.</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg" id="dlg-inner">
+    <button class="close" id="dlg-close" aria-label="Schließen">×</button>
+    <div class="dlg-head" id="dlg-head">
+      <div class="meta" id="dlg-meta"></div>
+      <h3 id="dlg-title"></h3>
+      <div class="date" id="dlg-date"></div>
+    </div>
+    <div class="dlg-body" id="dlg-body"></div>
+    <div class="dlg-foot">
+      <button class="btn" id="prev">← Voriges Ereignis</button>
+      <button class="btn primary" id="next">Nächstes Ereignis →</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// side: ddr (oben), brd (unten), both (Achse)
+// zone: sbz, us, uk, fr, berlin, ddr, brd, all
+// cat: politik, wirtschaft, alltag, protest
+const EVENTS = [
+{id:"kriegsende",y:1945,m:5,d:"8. Mai 1945",side:"both",zone:"all",cat:"politik",title:"Kriegsende",
+text:"Mit der bedingungslosen Kapitulation der Wehrmacht endet der Zweite Weltkrieg in Europa. Viele Städte liegen in Trümmern, Millionen Menschen sind tot, verletzt oder auf der Flucht. Die Siegermächte USA, Sowjetunion, Großbritannien und Frankreich übernehmen die Regierungsgewalt in Deutschland. Viele Frauen räumen den Schutt weg (die sogenannten Trümmerfrauen).",img:"kriegsende"},
+{id:"potsdam",y:1945,m:8,d:"Juli/August 1945",side:"both",zone:"all",cat:"politik",title:"Potsdamer Konferenz",
+text:"Die Regierungschefs der USA, der Sowjetunion und Großbritanniens treffen sich in Potsdam. Sie beschließen: Deutschland wird in vier Besatzungszonen aufgeteilt, Berlin in vier Sektoren. Deutschland soll entmilitarisiert, entnazifiziert und demokratisiert werden. Eigentlich ist eine gemeinsame Verwaltung geplant, doch die Siegermächte können sich bald immer weniger einigen. Die Gebiete östlich von Oder und Neiße kommen unter polnische bzw. sowjetische Verwaltung.",img:"potsdam"},
+{id:"bodenreform",y:1945,m:9,d:"September 1945",side:"ddr",zone:"sbz",cat:"wirtschaft",title:"Bodenreform in der SBZ",
+text:"In der Sowjetischen Besatzungszone werden Großgrundbesitzer mit mehr als 100 Hektar Land enteignet. Unter dem Motto „Junkerland in Bauernhand“ bekommen Kleinbauern, Landarbeiter und Flüchtlinge kleine Höfe. Gleichzeitig werden große Fabriken verstaatlicht. Die Sowjetunion baut außerdem viele Fabriken ab und bringt sie als Wiedergutmachung (Reparationen) in die Sowjetunion.",img:"bodenreform"},
+{id:"fdj",y:1946,m:3,d:"7. März 1946",side:"ddr",zone:"sbz",cat:"alltag",title:"Gründung der FDJ",
+text:"Die Freie Deutsche Jugend (FDJ) wird gegründet. Sie wird zur einzigen erlaubten Jugendorganisation in der DDR. Fast alle Jugendlichen ab 14 Jahren sind Mitglied und tragen bei Veranstaltungen das blaue FDJ-Hemd. Jüngere Kinder sind bei den Jungpionieren und Thälmann-Pionieren. Die FDJ organisiert Ferienlager, Sport und Discos, soll die Jugend aber auch im Sinne der SED erziehen. Wer nicht mitmachte, hatte oft Nachteile, zum Beispiel beim Studienplatz.",img:"fdj"},
+{id:"sed",y:1946,m:4,d:"21./22. April 1946",side:"ddr",zone:"sbz",cat:"politik",title:"KPD und SPD werden zur SED",
+text:"In der Sowjetischen Besatzungszone werden die Kommunistische Partei (KPD) und die Sozialdemokratische Partei (SPD) zur Sozialistischen Einheitspartei Deutschlands (SED) zusammengeschlossen. Viele SPD-Mitglieder wurden dazu gedrängt. Der Händedruck von Wilhelm Pieck (KPD) und Otto Grotewohl (SPD) wird zum Symbol der Partei. Die SED wird später die alles bestimmende Partei in der DDR.",img:"sed"},
+{id:"niedersachsen",y:1946,m:11,d:"1. November 1946",side:"brd",zone:"uk",cat:"politik",title:"Das Land Niedersachsen entsteht",
+text:"Die britische Militärregierung gründet das Land Niedersachsen aus den Ländern Hannover, Braunschweig, Oldenburg und Schaumburg-Lippe. Erster Ministerpräsident wird Hinrich Wilhelm Kopf (SPD). Auch Burgdorf lag damals in der britischen Besatzungszone. Viele Länder in Deutschland, wie wir sie heute kennen, wurden in dieser Zeit von den Besatzungsmächten gegründet.",img:"niedersachsen"},
+{id:"bizone",y:1947,m:1,d:"1. Januar 1947",side:"brd",zone:"us",cat:"wirtschaft",title:"Die Bizone",
+text:"Die USA und Großbritannien legen ihre beiden Besatzungszonen wirtschaftlich zusammen. So soll der Wiederaufbau schneller gehen. 1949 kommt die französische Zone dazu (Trizone). Für die Sowjetunion ist das ein Zeichen dafür, dass der Westen eigene Wege geht.",img:null},
+{id:"marshall",y:1947,m:6,d:"März/Juni 1947",side:"brd",zone:"us",cat:"wirtschaft",title:"Truman-Doktrin und Marshallplan",
+text:"US-Präsident Truman erklärt im März 1947, die USA würden alle freien Völker gegen den Kommunismus unterstützen (Truman-Doktrin). Im Juni kündigt Außenminister George Marshall ein großes Hilfsprogramm für Europa an: den Marshallplan. Westdeutschland bekommt Kredite, Lebensmittel und Rohstoffe. Die Sowjetunion verbietet den Staaten in ihrem Machtbereich, Hilfe anzunehmen. Die Welt teilt sich in zwei Blöcke: Der Kalte Krieg beginnt.",img:"marshall"},
+{id:"waehrung",y:1948,m:6,d:"20. Juni 1948",side:"brd",zone:"us",cat:"wirtschaft",title:"Währungsreform: die D-Mark kommt",
+text:"In den drei Westzonen wird die Deutsche Mark (D-Mark) eingeführt. Jeder bekommt zuerst 40 DM „Kopfgeld“. Fast über Nacht sind die Schaufenster wieder voll, weil Händler ihre Waren nicht mehr zurückhalten. Die Sowjetunion führt kurz danach in ihrer Zone eine eigene Währung ein. Damit gibt es zwei Währungen in Deutschland.",img:"waehrung"},
+{id:"luftbruecke",y:1948,m:7,d:"Juni 1948 – Mai 1949",side:"brd",zone:"berlin",cat:"politik",title:"Berlin-Blockade und Luftbrücke",
+text:"Als Antwort auf die Währungsreform sperrt die Sowjetunion alle Straßen, Bahnlinien und Wasserwege nach West-Berlin. Über zwei Millionen Menschen sollen so von der Versorgung abgeschnitten werden. Die USA und Großbritannien versorgen West-Berlin fast ein Jahr lang aus der Luft. Die Flugzeuge, die auch Süßigkeiten für Kinder abwerfen, nennen die Berliner „Rosinenbomber“. Im Mai 1949 gibt die Sowjetunion auf.",img:"luftbruecke"},
+{id:"nato",y:1949,m:4,d:"4. April 1949",side:"both",zone:"all",cat:"politik",title:"Gründung der NATO",
+text:"Die USA, Kanada und zehn westeuropäische Staaten gründen das Verteidigungsbündnis NATO. Wird ein Mitglied angegriffen, helfen alle anderen. Die NATO soll Westeuropa vor der Sowjetunion schützen. Die Bundesrepublik tritt 1955 bei.",img:null},
+{id:"grundgesetz",y:1949,m:5,d:"23. Mai 1949",side:"brd",zone:"brd",cat:"politik",title:"Gründung der Bundesrepublik",
+text:"Das Grundgesetz tritt in Kraft, die Bundesrepublik Deutschland ist gegründet. Ausgearbeitet hat es der Parlamentarische Rat in Bonn. Das Grundgesetz garantiert Grundrechte wie Meinungs- und Pressefreiheit sowie freie, geheime Wahlen. Bonn wird Hauptstadt. Bei der ersten Bundestagswahl im August siegt die CDU/CSU knapp, Konrad Adenauer wird erster Bundeskanzler.",img:"grundgesetz"},
+{id:"ddrgruendung",y:1949,m:10,d:"7. Oktober 1949",side:"ddr",zone:"ddr",cat:"politik",title:"Gründung der DDR",
+text:"In der Sowjetischen Besatzungszone wird die Deutsche Demokratische Republik (DDR) gegründet. Hauptstadt ist Ost-Berlin, Präsident wird Wilhelm Pieck, Ministerpräsident Otto Grotewohl. Die DDR nennt sich demokratisch, aber bei Wahlen gibt es nur eine Einheitsliste, und die SED bestimmt alles. Ab jetzt gibt es zwei deutsche Staaten.",img:"ddrgruendung"},
+{id:"stasi",y:1950,m:2,d:"8. Februar 1950",side:"ddr",zone:"ddr",cat:"protest",title:"Die Stasi wird gegründet",
+text:"Das Ministerium für Staatssicherheit (Stasi) wird gegründet. Es ist die Geheimpolizei der DDR und nennt sich „Schild und Schwert der Partei“. Die Stasi überwacht Telefone und Briefe, durchsucht Wohnungen und sperrt Kritiker ein. Am Ende hat sie rund 91.000 hauptamtliche Mitarbeiter und etwa 189.000 inoffizielle Mitarbeiter (IM), die Freunde, Nachbarn oder sogar Familienmitglieder ausspionieren. Heute kann man seine Stasi-Akte im Stasi-Unterlagen-Archiv einsehen.",img:"stasi"},
+{id:"wirtschaftswunder",y:1950,m:9,d:"1950er-Jahre",side:"brd",zone:"brd",cat:"wirtschaft",title:"Soziale Marktwirtschaft und Wirtschaftswunder",
+text:"Wirtschaftsminister Ludwig Erhard setzt auf die soziale Marktwirtschaft: Unternehmen bestimmen selbst, was sie herstellen, die Preise entstehen durch Angebot und Nachfrage. Der Staat sorgt für sozialen Ausgleich, zum Beispiel durch Renten und Arbeitslosenversicherung. Die Wirtschaft wächst sehr schnell, es gibt bald genug Arbeit. Viele Familien können sich Kühlschrank, Fernseher, Urlaub in Italien oder einen VW Käfer leisten. Man spricht vom „Wirtschaftswunder“.",img:"wirtschaftswunder"},
+{id:"grenze1952",y:1952,m:5,d:"26. Mai 1952",side:"ddr",zone:"ddr",cat:"politik",title:"Die DDR riegelt die Grenze ab",
+text:"Die DDR sichert ihre Grenze zur Bundesrepublik mit Zäunen, Wachtürmen und einem Sperrgebiet. Menschen, die direkt an der Grenze wohnen und als „unzuverlässig“ gelten, werden zwangsweise umgesiedelt. Nur in Berlin kann man noch relativ leicht von Ost nach West wechseln. In Niedersachsen verläuft die Grenze zum Beispiel bei Helmstedt.",img:"grenze1952"},
+{id:"plan",y:1952,m:7,d:"Juli 1952",side:"ddr",zone:"ddr",cat:"wirtschaft",title:"Planwirtschaft: Aufbau des Sozialismus",
+text:"Die SED verkündet den „planmäßigen Aufbau des Sozialismus“. In der Planwirtschaft legt der Staat in Fünfjahresplänen fest, was und wie viel hergestellt wird und was es kostet. Betriebe gehören dem Volk, also dem Staat (VEB = Volkseigener Betrieb). Bauern müssen sich zu Landwirtschaftlichen Produktionsgenossenschaften (LPG) zusammenschließen. Grundnahrungsmittel und Mieten sind billig, aber viele Waren sind knapp.",img:null},
+{id:"juni1953",y:1953,m:6,d:"17. Juni 1953",side:"ddr",zone:"ddr",cat:"protest",title:"Volksaufstand in der DDR",
+text:"Die SED erhöht die Arbeitsnormen: Arbeiter sollen für den gleichen Lohn mehr leisten. Am 16. Juni legen Bauarbeiter in Ost-Berlin die Arbeit nieder, am 17. Juni protestieren in über 700 Orten rund eine Million Menschen. Sie fordern bald auch freie Wahlen und den Rücktritt der Regierung. Sowjetische Panzer schlagen den Aufstand nieder, mindestens 55 Menschen sterben. In der Bundesrepublik war der 17. Juni bis 1990 ein Feiertag.",img:"juni1953"},
+{id:"wm1954",y:1954,m:7,d:"4. Juli 1954",side:"brd",zone:"brd",cat:"alltag",title:"Das „Wunder von Bern“",
+text:"Die westdeutsche Fußballnationalmannschaft wird in Bern überraschend Weltmeister, mit einem 3:2 gegen Ungarn. Millionen Menschen verfolgen das Spiel am Radio oder an den ersten Fernsehern. Für viele Westdeutsche ist das neun Jahre nach dem Krieg ein Gefühl von „Wir sind wieder wer“.",img:"wm1954"},
+{id:"jugendweihe",y:1955,m:3,d:"ab 1955",side:"ddr",zone:"ddr",cat:"alltag",title:"Jugendweihe",
+text:"In der DDR wird die Jugendweihe eingeführt. Mit etwa 14 Jahren feiern Jugendliche damit den Übergang zum Erwachsenwerden und versprechen, sich für den sozialistischen Staat einzusetzen. Sie soll die kirchliche Konfirmation ersetzen, denn der Staat ist gegen die Kirchen. Fast alle Jugendlichen nehmen teil. Wer stattdessen nur zur Konfirmation geht, muss mit Nachteilen in Schule und Ausbildung rechnen.",img:"jugendweihe"},
+{id:"warschau",y:1955,m:5,d:"14. Mai 1955",side:"ddr",zone:"ddr",cat:"politik",title:"Gründung des Warschauer Pakts",
+text:"Als Antwort auf den NATO-Beitritt der Bundesrepublik gründet die Sowjetunion mit den Staaten Osteuropas ein eigenes Militärbündnis, den Warschauer Pakt. Die DDR ist dabei und baut 1956 die Nationale Volksarmee (NVA) auf. Nun stehen sich in Deutschland zwei Militärbündnisse direkt gegenüber.",img:null},
+{id:"nato1955",y:1955,m:5,d:"9. Mai 1955",side:"brd",zone:"brd",cat:"politik",title:"Bundesrepublik in der NATO, Gründung der Bundeswehr",
+text:"Die Bundesrepublik wird Mitglied der NATO und erhält fast alle Rechte eines souveränen Staates. Im November werden die ersten Soldaten der neuen Bundeswehr vereidigt. Viele Menschen protestieren dagegen, dass Deutschland zehn Jahre nach dem Krieg wieder eine Armee bekommt.",img:"bundeswehr"},
+{id:"gastarbeiter",y:1955,m:12,d:"ab 1955",side:"brd",zone:"brd",cat:"alltag",title:"„Gastarbeiter“ kommen",
+text:"Weil im Wirtschaftswunder Arbeitskräfte fehlen, schließt die Bundesrepublik Anwerbeabkommen: 1955 mit Italien, später mit Spanien, Griechenland, der Türkei (1961) und weiteren Ländern. Millionen Menschen kommen zum Arbeiten. Man nennt sie „Gastarbeiter“, weil man glaubt, sie würden bald zurückgehen. Viele bleiben und holen ihre Familien nach. 1964 bekommt der millionste Gastarbeiter, Armando Rodrigues de Sá, als Geschenk ein Moped.",img:"gastarbeiter"},
+{id:"ewg",y:1957,m:3,d:"25. März 1957",side:"brd",zone:"brd",cat:"wirtschaft",title:"Römische Verträge: die EWG",
+text:"Die Bundesrepublik, Frankreich, Italien, Belgien, die Niederlande und Luxemburg gründen die Europäische Wirtschaftsgemeinschaft (EWG). Waren sollen ohne Zölle über die Grenzen gehandelt werden. Aus der EWG entsteht später die heutige Europäische Union.",img:"ewg"},
+{id:"trabant",y:1957,m:11,d:"November 1957",side:"ddr",zone:"ddr",cat:"alltag",title:"Der erste Trabant",
+text:"In Zwickau läuft der erste Trabant vom Band. Der „Trabi“ hat eine Karosserie aus Kunststoff und einen lauten Zweitaktmotor. Er wird zum bekanntesten Auto der DDR. Wer einen Trabi wollte, musste ihn bestellen und dann oft 10 bis 15 Jahre warten. Die langen Wartezeiten zeigen ein typisches Problem der Planwirtschaft: Viele Waren waren knapp.",img:"trabant"},
+{id:"passgesetz",y:1957,m:12,d:"11. Dezember 1957",side:"ddr",zone:"ddr",cat:"politik",title:"„Republikflucht“ wird strafbar",
+text:"Mit einem neuen Passgesetz stellt die DDR das Verlassen des Landes ohne Erlaubnis unter Strafe. Die Flucht heißt jetzt offiziell „Republikflucht“, dafür drohen bis zu drei Jahre Gefängnis. Trotzdem fliehen weiter jedes Jahr Hunderttausende, vor allem junge und gut ausgebildete Menschen, meistens über West-Berlin.",img:null},
+{id:"schwarzerkanal",y:1960,m:3,d:"21. März 1960",side:"ddr",zone:"ddr",cat:"alltag",title:"Medien in der DDR: „Der schwarze Kanal“",
+text:"Im DDR-Fernsehen startet die Sendung „Der schwarze Kanal“ mit Karl-Eduard von Schnitzler. Er zeigt Ausschnitte aus dem Westfernsehen und kommentiert sie abwertend. Alle Zeitungen, Radio- und Fernsehsender der DDR werden von der SED kontrolliert. Trotzdem schauen die meisten DDR-Bürger heimlich Westfernsehen (ARD und ZDF), das fast überall in der DDR zu empfangen ist.",img:"schwarzerkanal"},
+{id:"mauerbau",y:1961,m:8,d:"13. August 1961",side:"ddr",zone:"ddr",cat:"politik",title:"Bau der Berliner Mauer",
+text:"Bis 1961 sind rund 2,7 Millionen Menschen aus der DDR in den Westen geflohen. In der Nacht zum 13. August riegeln Soldaten und Polizisten die Grenze zwischen Ost- und West-Berlin mit Stacheldraht ab, bald entsteht eine Mauer. Die SED nennt sie „antifaschistischer Schutzwall“, tatsächlich soll sie die eigenen Bürger an der Flucht hindern. Familien und Freunde werden über Nacht getrennt. Bis 1989 sterben an der Berliner Mauer mindestens 140 Menschen.",img:"mauerbau"},
+{id:"schumann",y:1961,m:9,d:"15. August 1961",side:"ddr",zone:"ddr",cat:"protest",title:"Flucht über den Stacheldraht",
+text:"Zwei Tage nach Beginn des Mauerbaus springt der 19-jährige Grenzpolizist Conrad Schumann an der Bernauer Straße über den Stacheldraht nach West-Berlin. Das Foto davon geht um die Welt. In den folgenden Jahren versuchen viele Menschen, durch Tunnel, in versteckten Autos oder über die Ostsee zu fliehen. An der innerdeutschen Grenze gibt es einen Schießbefehl.",img:"schumann"},
+{id:"kennedy",y:1963,m:6,d:"26. Juni 1963",side:"brd",zone:"berlin",cat:"politik",title:"Kennedy in Berlin: „Ich bin ein Berliner“",
+text:"US-Präsident John F. Kennedy besucht West-Berlin. Vor über 400.000 Menschen am Rathaus Schöneberg sagt er auf Deutsch: „Ich bin ein Berliner.“ Damit zeigt er, dass die USA West-Berlin nicht im Stich lassen. Für viele West-Berliner ist das ein wichtiges Zeichen der Hoffnung.",img:"kennedy"},
+{id:"student",y:1968,m:4,d:"1967/1968",side:"brd",zone:"brd",cat:"protest",title:"Studentenbewegung „68er“",
+text:"Vor allem Studierende protestieren gegen den Vietnamkrieg der USA, gegen alte Nazis in hohen Ämtern und gegen veraltete Regeln in Universitäten und Familien. Es gibt große Demonstrationen, manche werden gewalttätig. Die „68er“ verändern die Gesellschaft: Erziehung wird lockerer, Frauen fordern mehr Gleichberechtigung, über die NS-Zeit wird offener gesprochen.",img:"student"},
+{id:"zdfmagazin",y:1969,m:1,d:"ab 1969",side:"brd",zone:"brd",cat:"alltag",title:"Medien im Westen: das „ZDF-Magazin“",
+text:"Im westdeutschen Fernsehen kritisiert Gerhard Löwenthal im „ZDF-Magazin“ regelmäßig und sehr scharf die DDR. Die Sendung gilt als Gegenstück zum „Schwarzen Kanal“. Beide Sendungen zeigen: Auch Fernsehen wurde im Kalten Krieg für Politik genutzt und konnte Klischees über die andere Seite verbreiten. In der Bundesrepublik herrschte aber Pressefreiheit, es gab viele verschiedene Meinungen in den Medien.",img:"westfern"},
+{id:"erfurt",y:1970,m:3,d:"19. März 1970",side:"both",zone:"all",cat:"politik",title:"Brandt trifft Stoph in Erfurt",
+text:"Zum ersten Mal treffen sich die Regierungschefs beider deutscher Staaten: Bundeskanzler Willy Brandt (SPD) und DDR-Ministerpräsident Willi Stoph. Tausende DDR-Bürger jubeln Brandt vor seinem Hotel zu und rufen „Willy Brandt ans Fenster!“. Das war von der SED so nicht geplant. Brandts neue Ostpolitik heißt „Wandel durch Annäherung“: Durch Gespräche soll das Leben der Menschen leichter werden.",img:"erfurt"},
+{id:"kniefall",y:1970,m:12,d:"7. Dezember 1970",side:"brd",zone:"brd",cat:"politik",title:"Kniefall von Warschau",
+text:"Willy Brandt unterzeichnet den Warschauer Vertrag mit Polen, schon im August war der Moskauer Vertrag mit der Sowjetunion geschlossen worden. Darin erkennt die Bundesrepublik die bestehenden Grenzen in Europa an. Am Denkmal für die Opfer des Aufstands im Warschauer Getto kniet Brandt nieder. Die Geste der Bitte um Vergebung für die deutschen Verbrechen geht um die Welt. 1971 erhält Brandt den Friedensnobelpreis.",img:"kniefall"},
+{id:"honecker",y:1971,m:5,d:"3. Mai 1971",side:"ddr",zone:"ddr",cat:"politik",title:"Honecker übernimmt die Macht",
+text:"Erich Honecker löst Walter Ulbricht als Chef der SED ab. Er verspricht mehr Konsum und bessere Wohnungen („Einheit von Wirtschafts- und Sozialpolitik“). Die DDR gibt mehr Geld für billige Lebensmittel, Mieten und Sozialleistungen aus, als sie erwirtschaftet. Dadurch macht sie immer mehr Schulden, auch im Westen.",img:null},
+{id:"grundlagen",y:1972,m:12,d:"21. Dezember 1972",side:"both",zone:"all",cat:"politik",title:"Grundlagenvertrag",
+text:"Die Bundesrepublik und die DDR schließen den Grundlagenvertrag. Sie wollen „gutnachbarliche Beziehungen“ und tauschen „Ständige Vertretungen“ statt Botschaften aus, denn die Bundesrepublik erkennt die DDR nicht als Ausland an. Besuche und Telefonate zwischen Ost und West werden leichter. Die CDU/CSU kritisiert den Vertrag, weil er die Teilung festschreibe.",img:"grundlagen"},
+{id:"olympia",y:1972,m:9,d:"August/September 1972",side:"brd",zone:"brd",cat:"alltag",title:"Olympische Spiele in München",
+text:"Die Bundesrepublik will sich bei den Olympischen Spielen als fröhliches, weltoffenes Land zeigen. Doch palästinensische Terroristen überfallen die israelische Mannschaft, elf Sportler und ein Polizist sterben. Sportlich treten Bundesrepublik und DDR erstmals mit getrennten Mannschaften an. Die DDR gewinnt mehr Medaillen als der Westen, auch durch staatlich organisiertes Doping, wie man heute weiß.",img:"olympia"},
+{id:"uno",y:1973,m:9,d:"18. September 1973",side:"both",zone:"all",cat:"politik",title:"Beide Staaten werden UNO-Mitglied",
+text:"Die Bundesrepublik und die DDR werden gleichzeitig Mitglied der Vereinten Nationen (UNO). Damit sind beide deutschen Staaten international anerkannt. Für die DDR ist das ein großer Erfolg.",img:null},
+{id:"plattenbau",y:1973,m:10,d:"ab 1973",side:"ddr",zone:"ddr",cat:"alltag",title:"Wohnungsbau: die Platte",
+text:"Mit einem großen Wohnungsbauprogramm will die SED bis 1990 die Wohnungsnot lösen. Es entstehen riesige Neubaugebiete aus vorgefertigten Betonplatten, zum Beispiel in Berlin-Marzahn oder Halle-Neustadt. Die Wohnungen haben Zentralheizung und Bad, was damals viele Altbauten nicht hatten, und sind bei vielen beliebt. Gleichzeitig verfallen die Altstädte, weil für Sanierung Geld und Material fehlen.",img:"plattenbau"},
+{id:"oelkrise",y:1973,m:11,d:"November 1973",side:"brd",zone:"brd",cat:"wirtschaft",title:"Ölkrise und autofreie Sonntage",
+text:"Arabische Ölstaaten liefern weniger Öl, die Preise steigen stark. Die Bundesregierung verordnet vier autofreie Sonntage, auf den Autobahnen gehen Menschen spazieren oder fahren Fahrrad. Die Ölkrise beendet die lange Zeit des Wirtschaftswunders, die Arbeitslosigkeit steigt.",img:"oelkrise"},
+{id:"biermann",y:1976,m:11,d:"16. November 1976",side:"ddr",zone:"ddr",cat:"protest",title:"Ausbürgerung von Wolf Biermann",
+text:"Der Liedermacher Wolf Biermann kritisiert in seinen Liedern die SED. Nach einem Konzert in Köln darf er nicht in die DDR zurückkehren, ihm wird die Staatsbürgerschaft entzogen. Viele Künstler protestieren dagegen, einige werden verhaftet oder verlassen die DDR. Der Fall zeigt: Wer in der DDR offen Kritik übte, musste mit harten Folgen rechnen.",img:"biermann"},
+{id:"raf",y:1977,m:10,d:"Herbst 1977",side:"brd",zone:"brd",cat:"protest",title:"Deutscher Herbst: Terror der RAF",
+text:"Die linksextreme Terrorgruppe Rote Armee Fraktion (RAF) entführt den Arbeitgeberpräsidenten Hanns Martin Schleyer und ermordet ihn später. Palästinensische Terroristen entführen ein Flugzeug, um RAF-Häftlinge freizupressen. Die Geiseln werden in Mogadischu befreit. Der Staat steht vor der Frage, wie er Sicherheit schützen kann, ohne die Freiheit einzuschränken.",img:"raf"},
+{id:"jaehn",y:1978,m:8,d:"26. August 1978",side:"ddr",zone:"ddr",cat:"alltag",title:"Sigmund Jähn: der erste Deutsche im All",
+text:"Der DDR-Kosmonaut Sigmund Jähn fliegt mit einer sowjetischen Rakete ins All und verbringt eine Woche auf der Raumstation Saljut 6. Die DDR feiert ihn als Helden und als Beweis für die Erfolge des Sozialismus. Er ist der erste Deutsche im Weltraum.",img:"jaehn"},
+{id:"gruene",y:1980,m:1,d:"13. Januar 1980",side:"brd",zone:"brd",cat:"politik",title:"Die Grünen werden gegründet",
+text:"Aus der Umwelt-, Friedens- und Anti-Atomkraft-Bewegung entsteht die Partei Die Grünen. 1983 ziehen sie zum ersten Mal in den Bundestag ein. Ihre Abgeordneten wie Petra Kelly kommen in Pullover und mit Blumen und verändern die Politik in der Bundesrepublik.",img:"gruene"},
+{id:"schwerter",y:1981,m:9,d:"ab 1981",side:"ddr",zone:"ddr",cat:"protest",title:"„Schwerter zu Pflugscharen“",
+text:"Unter dem Dach der evangelischen Kirche entstehen in der DDR Friedens-, Umwelt- und Menschenrechtsgruppen. Viele Jugendliche tragen den Aufnäher „Schwerter zu Pflugscharen“ als Zeichen gegen die Aufrüstung. Der Staat verbietet ihn, Polizei und Lehrer zwingen Jugendliche, ihn abzutrennen. Die Stasi beobachtet die Gruppen genau. Aus ihnen kommen 1989 viele Menschen der Friedlichen Revolution.",img:"schwerter"},
+{id:"kohl",y:1982,m:10,d:"1. Oktober 1982",side:"brd",zone:"brd",cat:"politik",title:"Helmut Kohl wird Bundeskanzler",
+text:"Durch ein konstruktives Misstrauensvotum im Bundestag wird Helmut Schmidt (SPD) abgelöst und Helmut Kohl (CDU) Bundeskanzler. Er bleibt 16 Jahre im Amt, länger als jeder andere Kanzler, und wird 1990 „Kanzler der Einheit“.",img:null},
+{id:"kredit",y:1983,m:7,d:"1983",side:"ddr",zone:"ddr",cat:"wirtschaft",title:"Mangelwirtschaft und Milliardenkredit",
+text:"Die DDR-Wirtschaft steckt in der Krise: Maschinen sind veraltet, viele Waren fehlen, Bananen oder Jeans gibt es selten. Im Intershop kann man nur mit D-Mark Westwaren kaufen. Die DDR ist so verschuldet, dass ihr die Bundesrepublik 1983 und 1984 über eine Bürgschaft je eine Milliarde D-Mark Kredit verschafft. Ausgehandelt hat das ausgerechnet der DDR-Gegner Franz Josef Strauß (CSU).",img:"intershop"},
+{id:"gorbatschow",y:1985,m:3,d:"11. März 1985",side:"ddr",zone:"ddr",cat:"politik",title:"Gorbatschow: Glasnost und Perestroika",
+text:"Michail Gorbatschow wird Chef der Kommunistischen Partei der Sowjetunion. Er will das Land mit Offenheit (Glasnost) und Umbau der Wirtschaft (Perestroika) retten. Die Staaten des Ostblocks dürfen jetzt eigene Wege gehen. Die SED lehnt die Reformen ab, ein SED-Politiker sagt: „Wenn Ihr Nachbar seine Wohnung neu tapeziert, würden Sie sich verpflichtet fühlen, Ihre Wohnung ebenfalls neu zu tapezieren?“",img:"gorbatschow"},
+{id:"honeckerbonn",y:1987,m:9,d:"7. September 1987",side:"brd",zone:"brd",cat:"politik",title:"Honecker besucht Bonn",
+text:"Erich Honecker kommt als erster Staats- und Parteichef der DDR zu einem offiziellen Besuch in die Bundesrepublik. Er wird mit militärischen Ehren empfangen, beide Hymnen werden gespielt. Für die DDR-Führung ist das ein Zeichen der Anerkennung. Kaum jemand ahnt, dass die DDR zwei Jahre später nicht mehr lange bestehen wird.",img:null},
+{id:"kommunalwahl",y:1989,m:5,d:"7. Mai 1989",side:"ddr",zone:"ddr",cat:"protest",title:"Gefälschte Kommunalwahl",
+text:"Bei den Kommunalwahlen meldet die DDR-Führung wie immer fast 99 Prozent Zustimmung für die Einheitsliste. Doch Bürgerrechtler haben in vielen Wahllokalen die Auszählung beobachtet und können beweisen, dass das Ergebnis gefälscht ist. Danach gibt es jeden Monat Proteste. Viele Menschen verlieren das letzte Vertrauen in die SED.",img:"kommunalwahl"},
+{id:"ungarn",y:1989,m:8,d:"Sommer 1989",side:"ddr",zone:"ddr",cat:"protest",title:"Massenflucht über Ungarn und Prag",
+text:"Ungarn baut den Grenzzaun zu Österreich ab. Tausende DDR-Bürger, die in Ungarn Urlaub machen, fliehen über die offene Grenze in den Westen, am 11. September öffnet Ungarn sie offiziell. Andere flüchten in die westdeutsche Botschaft in Prag. Am 30. September verkündet Außenminister Hans-Dietrich Genscher vom Balkon: Die Flüchtlinge dürfen ausreisen. Seine letzten Worte gehen im Jubel unter.",img:"prag"},
+{id:"neuesforum",y:1989,m:9.4,d:"September 1989",side:"ddr",zone:"ddr",cat:"protest",title:"Neues Forum",
+text:"Bürgerrechtlerinnen und Bürgerrechtler wie Bärbel Bohley gründen das Neue Forum. Sie wollen offen über die Probleme in der DDR sprechen und Reformen erreichen. Innerhalb weniger Wochen unterschreiben über 200.000 Menschen den Gründungsaufruf, obwohl die Gruppe verboten ist.",img:null},
+{id:"leipzig",y:1989,m:10.2,d:"9. Oktober 1989",side:"ddr",zone:"ddr",cat:"protest",title:"Montagsdemonstration in Leipzig",
+text:"Nach den Friedensgebeten in der Nikolaikirche ziehen am 9. Oktober rund 70.000 Menschen friedlich durch Leipzig. Sie rufen „Wir sind das Volk!“ und „Keine Gewalt!“. Polizei und Armee stehen bereit, viele befürchten Schüsse. Doch die Sicherheitskräfte greifen nicht ein. Ab diesem Tag ist klar: Die Menschen haben keine Angst mehr. Am 18. Oktober tritt Honecker zurück.",img:"leipzig"},
+{id:"alexanderplatz",y:1989,m:11.05,d:"4. November 1989",side:"ddr",zone:"ddr",cat:"protest",title:"Großdemonstration am Alexanderplatz",
+text:"In Ost-Berlin demonstrieren auf dem Alexanderplatz Hunderttausende Menschen für Meinungs-, Presse- und Reisefreiheit. Es ist die größte Demonstration in der Geschichte der DDR, die nicht vom Staat organisiert wurde. Schauspieler, Schriftsteller und Bürgerrechtler halten Reden.",img:null},
+{id:"mauerfall",y:1989,m:11.3,d:"9. November 1989",side:"ddr",zone:"ddr",cat:"politik",title:"Fall der Mauer",
+text:"Am Abend verliest SED-Politiker Günter Schabowski auf einer Pressekonferenz eine neue Reiseregelung. Auf die Frage, ab wann sie gilt, sagt er: „Das tritt nach meiner Kenntnis … ist das sofort, unverzüglich.“ Die Tagesschau meldet, die Grenzen seien offen. Tausende Ost-Berliner strömen zu den Grenzübergängen, an der Bornholmer Straße öffnet der Grenzoffizier gegen 23.30 Uhr den Schlagbaum. Fremde Menschen liegen sich in den Armen, auf der Mauer am Brandenburger Tor wird gefeiert.",img:"mauerfall"},
+{id:"rundertisch",y:1989,m:12.3,d:"7. Dezember 1989",side:"ddr",zone:"ddr",cat:"politik",title:"Der Runde Tisch",
+text:"Vertreter der Bürgerbewegungen, der Kirchen und der alten Parteien setzen sich an einen Runden Tisch. Gemeinsam beraten sie, wie es mit der DDR weitergehen soll, und bereiten die erste freie Wahl vor. Die Stasi wird aufgelöst, Bürger besetzen ab Dezember die Stasi-Zentralen, damit keine Akten vernichtet werden.",img:"runder"},
+{id:"volkskammer",y:1990,m:3.5,d:"18. März 1990",side:"ddr",zone:"ddr",cat:"politik",title:"Erste freie Volkskammerwahl",
+text:"Zum ersten und einzigen Mal wählen die Menschen in der DDR frei und geheim ihr Parlament. Die „Allianz für Deutschland“ um die CDU gewinnt deutlich, sie will eine schnelle Einheit. Lothar de Maizière (CDU) wird letzter Ministerpräsident der DDR. Die Wahlbeteiligung liegt bei über 93 Prozent.",img:"volkskammer"},
+{id:"waehrungsunion",y:1990,m:7,d:"1. Juli 1990",side:"both",zone:"all",cat:"wirtschaft",title:"Währungs-, Wirtschafts- und Sozialunion",
+text:"Mit einem Staatsvertrag wird die D-Mark auch in der DDR eingeführt. Löhne, Gehälter und Renten werden 1:1 umgestellt. Die DDR übernimmt die soziale Marktwirtschaft. Plötzlich gibt es alle Westwaren, aber viele DDR-Betriebe können mit westlichen Firmen nicht mithalten. Die Treuhandanstalt verkauft oder schließt die Betriebe, viele Menschen werden arbeitslos.",img:"waehrungsunion"},
+{id:"zweiplusvier",y:1990,m:9.4,d:"12. September 1990",side:"both",zone:"all",cat:"politik",title:"Zwei-plus-Vier-Vertrag",
+text:"Die beiden deutschen Staaten und die vier Siegermächte (USA, Sowjetunion, Großbritannien, Frankreich) unterzeichnen in Moskau den Zwei-plus-Vier-Vertrag. Deutschland wird wieder vollständig souverän. Es erkennt die Oder-Neiße-Grenze zu Polen endgültig an und verkleinert seine Armee. Die sowjetischen Truppen ziehen bis 1994 ab. Ohne diesen Vertrag wäre die Einheit nicht möglich gewesen.",img:"zweiplusvier"},
+{id:"einheit",y:1990,m:10.1,d:"3. Oktober 1990",side:"both",zone:"all",cat:"politik",title:"Tag der Deutschen Einheit",
+text:"Die DDR tritt der Bundesrepublik bei, Deutschland ist wiedervereinigt. In der Nacht feiern Hunderttausende vor dem Reichstag in Berlin, die schwarz-rot-goldene Fahne wird gehisst. Aus dem Gebiet der DDR entstehen fünf neue Bundesländer. Der 3. Oktober ist seitdem Nationalfeiertag, deshalb haben wir an diesem Tag schulfrei.",img:"einheit"},
+{id:"bundestagswahl90",y:1990,m:12,d:"2. Dezember 1990",side:"brd",zone:"brd",cat:"politik",title:"Erste gesamtdeutsche Bundestagswahl",
+text:"Zum ersten Mal seit 1933 wählen alle Deutschen gemeinsam frei ein Parlament. Die CDU/CSU mit Helmut Kohl gewinnt. Der Bundestag zieht später von Bonn nach Berlin, das 1991 zur Hauptstadt bestimmt wird.",img:null}
+];
+
+// Originalstimmen und Links zu öffentlichen Zeitzeugenberichten, Videos und Tondokumenten
+const VOICES = {
+luftbruecke:{ctx:"Während der Blockade bittet Reuter die Menschen in der ganzen Welt, West-Berlin nicht im Stich zu lassen („preisgeben“ heißt hier: aufgeben, im Stich lassen).",q:"Ihr Völker der Welt, ihr Völker in Amerika, in England, in Frankreich, in Italien! Schaut auf diese Stadt und erkennt, dass ihr diese Stadt und dieses Volk nicht preisgeben dürft, nicht preisgeben könnt!",who:"Ernst Reuter, gewählter Oberbürgermeister von Berlin, vor 300.000 Menschen am Reichstag, 9. September 1948",links:[
+ ["Tondokument","Ernst Reuters Rede zum Anhören (German History in Documents and Images)","https://germanhistorydocs.org/de/die-besatzungszeit-und-die-entstehung-zweier-staaten-1945-1961/ghdi:audio-5007"],
+ ["Text","Die Rede zum Nachlesen","https://germanhistorydocs.org/de/die-besatzungszeit-und-die-entstehung-zweier-staaten-1945-1961/ihr-voelker-der-welt-schaut-auf-diese-stadt-ernst-reuters-rede-zur-berlin-blockade-9-september-1948"],
+ ["Erklärtext","Berliner Blockade und Luftbrücke (bpb, Das junge Politik-Lexikon)","https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/319929/berliner-blockade-luftbruecke/"]]},
+juni1953:{ctx:"Mit diesem Sprechchor machten sich die Demonstranten über die drei mächtigsten Politiker der DDR lustig: „Spitzbart“ ist Walter Ulbricht, „Bauch“ ist Präsident Wilhelm Pieck, „Brille“ ist Ministerpräsident Otto Grotewohl. Die Menschen wollten sagen: Diese Regierung haben nicht wir gewählt.",q:"Spitzbart, Bauch und Brille sind nicht des Volkes Wille!",who:"Sprechchor der Demonstranten am 17. Juni 1953",links:[
+ ["Zeitzeugen","Zeitzeugen berichten im Bundestag über den 17. Juni (Gedenkstunde 2023)","https://www.bundestag.de/dokumente/textarchiv/2023/kw24-gedenkstunde-17-juni-zeitzeugenberichte-953720"],
+ ["Video","Volksaufstand in der DDR am 17. Juni 1953 (Mediathek der Bundesregierung)","https://www.bundesregierung.de/breg-de/mediathek/volksaufstand-in-der-ddr-am-17-juni-1953-414364"],
+ ["Erklärtext","„Wir wollen freie Menschen sein“ (Bundesregierung)","https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/70-jahre-volksaufstand-2192738"]]},
+stasi:{q:null,who:null,links:[
+ ["Video","Videoreihe „Zeitreise Überwachungsstaat“ (bpb)","https://www.bpb.de/mediathek/reihen/zeitreise-ueberwachungsstaat/"],
+ ["Erklärtext","Eine Zeitreise zurück in den Überwachungsstaat (bpb)","https://www.bpb.de/themen/deutsche-teilung/stasi/233782/eine-zeitreise-zurueck-in-den-ueberwachungsstaat/"],
+ ["Quellen","Staatssicherheit: Dokumente online entdecken (Bundesarchiv)","https://www.bundesarchiv.de/themen-entdecken/online-entdecken/staatssicherheit/"]]},
+gastarbeiter:{q:null,who:null,links:[
+ ["Erklärtext","Vor 60 Jahren: der millionste Gastarbeiter (bpb)","https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/552033/vor-60-jahren-der-millionste-gastarbeiter/"],
+ ["Ausstellung","„Der Millionste“ digital: die Geschichte von Armando Rodrigues de Sá (DOMiD)","https://guide.domid.org/en/der-millionste-digital"]]},
+trabant:{q:null,who:null,links:[
+ ["Erklärtext","Thema Verkehr: Der Trabant (DDR Museum Berlin)","https://www.ddr-museum.de/en/blog/2017/thema-verkehr-der-trabant"],
+ ["Zeitzeugen","Erinnerungen an den DDR-Alltag (LeMO, Deutsches Historisches Museum)","https://www.dhm.de/lemo/zeitzeugen.html"]]},
+mauerbau:{ctx:"Eine Journalistin aus West-Deutschland fragt Ulbricht, ob die DDR eine Grenze mitten durch Berlin bauen wolle. Er antwortet:",q:"Niemand hat die Absicht, eine Mauer zu errichten.",who:"Walter Ulbricht, Staatschef der DDR, auf einer Pressekonferenz am 15. Juni 1961, zwei Monate vor dem Mauerbau",links:[
+ ["Quelle","Die Pressekonferenz von Ulbricht im Wortlaut (Chronik der Mauer, PDF)","https://www.chronik-der-mauer.de/system/files/dokument_pdf/56682_cdm-610615-pressekonferenz-ulbricht.pdf"],
+ ["Zeitzeugen","„Ich stand vor dem Stacheldraht und habe die Welt nicht mehr verstanden“ (Goethe-Institut)","https://www.goethe.de/prj/geg/de/sni/27329772.html"],
+ ["Erklärtext","13. August 1961 (bpb, Deutschland-Chronik)","https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/131560/13-august-1961/"]]},
+kennedy:{ctx:"Kennedy will zeigen, dass die USA fest an der Seite West-Berlins stehen. Den letzten Satz sagt er auf Deutsch.",q:"Alle freien Menschen, wo immer sie leben mögen, sind Bürger dieser Stadt Berlin, und deshalb bin ich als freier Mann stolz darauf, sagen zu können: Ich bin ein Berliner!",who:"John F. Kennedy am Rathaus Schöneberg, 26. Juni 1963 (deutsche Übersetzung)",links:[
+ ["Video","Kennedys Rede im Film (German History in Documents and Images)","https://germanhistorydocs.org/de/zwei-deutsche-staaten-1961-1989/ghdi:video-5002"],
+ ["Erklärtext","Kennedy-Rede „Ich bin ein Berliner“ (bpb)","https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/522315/kennedy-rede-ich-bin-ein-berliner/"],
+ ["Rückblick","US-Präsident Kennedy in Berlin (LeMO)","https://www.dhm.de/lemo/rueckblick/kennedy-in-berlin"]]},
+erfurt:{ctx:"Die Menschen wollen den westdeutschen Bundeskanzler sehen und ihm zeigen, dass sie sich über seinen Besuch freuen. Das war ein Protest gegen die SED, denn diese wollte keine Begeisterung für den Westen.",q:"Willy Brandt ans Fenster!",who:"Rufe tausender DDR-Bürger vor dem Hotel „Erfurter Hof“, 19. März 1970",links:[
+ ["Foto und Text","Willy Brandt am Fenster in Erfurt (German History in Documents and Images)","https://germanhistorydocs.org/de/zwei-deutsche-staaten-1961-1989/willy-brandt-am-fenster-in-erfurt-19-maerz-1970"],
+ ["Foto","DDR-Bürger in Erfurt winken Willy Brandt zu","https://germanhistorydocs.org/de/zwei-deutsche-staaten-1961-1989/ddr-buerger-in-erfurt-winken-willy-brandt-zu-19-maerz-1970"]]},
+biermann:{q:null,who:null,links:[
+ ["Video","Das Konzert Wolf Biermanns in Köln, drei Tage vor seiner Ausbürgerung (bpb)","https://www.bpb.de/mediathek/video/343374/das-konzert-wolf-biermanns-am-13-november-1976-in-koeln-drei-tage-vor-seiner-ausbuergerung-aus-der-ddr"],
+ ["Quellen","Dokumente zur Ausbürgerung von Wolf Biermann (Bundesarchiv)","https://www.bundesarchiv.de/themen-entdecken/online-entdecken/dokumente-zur-zeitgeschichte/ausbuergerung-von-wolf-biermann/"]]},
+schwerter:{q:null,who:null,links:[
+ ["Material","Schwerter zu Pflugscharen: Arbeitsblatt mit Zeitzeugen (Jugendopposition in der DDR, PDF)","https://www.jugendopposition.de/system/files/dokument_pdf/6_SchwerterzuPflugscharen_Schueler_Final.pdf"]]},
+ungarn:{ctx:"Tausende DDR-Flüchtlinge warten seit Wochen im Garten der westdeutschen Botschaft in Prag. Abends tritt Genscher auf den Balkon. Sein Satz endet mit „… möglich geworden ist“, doch diese letzten Worte gehen im Jubel der Menschen unter.",q:"Liebe Landsleute, wir sind zu Ihnen gekommen, um Ihnen mitzuteilen, dass heute Ihre Ausreise in die Bundesrepublik Deutschland möglich geworden ist.",who:"Außenminister Hans-Dietrich Genscher auf dem Balkon der Botschaft in Prag, 30. September 1989",links:[
+ ["Video","Genschers Rede auf dem Balkon (German History in Documents and Images)","https://germanhistorydocs.org/de/ein-neues-deutschland-1990-2023/ghdi:video-5079"],
+ ["Erklärtext","Die Prager Botschaftsflüchtlinge (bpb)","https://www.bpb.de/themen/deutsche-einheit/deutsche-teilung-deutsche-einheit/43767/die-prager-botschaftsfluechtlinge/"]]},
+leipzig:{ctx:"Mit „Wir sind das Volk!“ sagen die Menschen der SED: Nicht die Partei, sondern wir, das Volk, sollen bestimmen. Mit „Keine Gewalt!“ rufen sie Polizei und Demonstranten auf, friedlich zu bleiben.",q:"Wir sind das Volk! – Keine Gewalt!",who:"Rufe der Demonstrierenden in Leipzig, 9. Oktober 1989",links:[
+ ["Video","Schlüsselmoment der Friedlichen Revolution: die Montagsdemonstration vom 9. Oktober 1989 (bpb)","https://www.bpb.de/mediathek/video/298127/schluesselmoment-der-friedlichen-revolution-die-leipziger-montagsdemonstration-vom-9-oktober-1989/"],
+ ["Video","Heimliche Filmaufnahmen: Bilder, die Mut machen (Bundesregierung)","https://www.bundesregierung.de/breg-de/schwerpunkte/deutsche-einheit/heimliche-filmaufnahmen-bilder-die-mut-machen-411858"],
+ ["Videoclips","Videoclips Oktober 1989 (Chronik der Mauer)","https://www.chronik-der-mauer.de/material/175133/oktober"]]},
+mauerfall:{ctx:"Schabowski liest vor: DDR-Bürger dürfen ab jetzt ohne besondere Gründe Reisen in den Westen beantragen. Ein Journalist fragt: „Ab wann tritt das in Kraft?“ Schabowski blättert unsicher in seinen Zetteln und antwortet stockend:",q:"Das tritt nach meiner Kenntnis … ist das sofort, unverzüglich.",who:"Günter Schabowski auf der Pressekonferenz am Abend des 9. November 1989",links:[
+ ["Video","Die Worte, die die Mauer fallen ließen: Schabowskis Pressekonferenz (Bundesregierung)","https://www.bundesregierung.de/breg-de/mediathek/schabowski-mauerfall-2392976"],
+ ["Zeitzeugen","Augenzeugen und Akteure des 9. November 1989 (bpb, Video)","https://www.bpb.de/mediathek/video/300246/augenzeugen-und-akteure-des-9-november-1989/"],
+ ["Zeitzeugen","Der 9. November 1989: die Maueröffner (bpb, Video)","https://www.bpb.de/mediathek/video/297768/der-9-november-1989-die-maueroeffner/"],
+ ["Zeitzeugen","Mauerfall erlebt: Stimmen aus Ost und West (ZDFheute)","https://www.zdfheute.de/politik/deutschland/ddr-mauerfall-wiedervereinigung-berlin-erfurt-100.html"]]}
+};
+// Für Ereignisse ohne eigene Quelle: allgemeine Zeitzeugen-Sammlungen
+const VOICES_GENERAL=[
+ ["Zeitzeugen","Zeitzeugenportal: kurze Interviews zu DDR, Mauer und Einheit (Haus der Geschichte)","https://www.zeitzeugen-portal.de"],
+ ["Zeitzeugen","Erinnerungen von Zeitzeugen (LeMO, Deutsches Historisches Museum)","https://www.dhm.de/lemo/zeitzeugen.html"]];
+const VOICES_GENERAL_FOR=["fdj","jugendweihe","plattenbau","kredit","wirtschaftswunder","grenze1952","schumann","alexanderplatz","schwarzerkanal","zdfmagazin","kriegsende","waehrung","waehrungsunion","einheit"];
+
+// Alltagsberichte von Zeitzeuginnen und Zeitzeugen (echte, öffentlich zugängliche Berichte)
+const BERICHTE = [
+{id:"b-otto",y:1946,m:9,d:"1945–1952",side:"ddr",zone:"sbz",cat:"bericht",title:"Sigrid Otto: Neulehrerin mit Hunger",
+text:"Sigrid Otto wird nach Kriegsende in Sachsen Lehrerin, obwohl sie keine Lehrerausbildung hat. Die SBZ braucht viele „Neulehrer“, weil alte Lehrer mit NS-Vergangenheit entlassen wurden. Nebenbei holt sie ihr Abitur nach. Sie erzählt von Hunger, Lebensmittelmarken und Schulspeisung. 1952 flieht sie aus politischen Gründen nach West-Berlin.",img:"t-neulehrer"},
+{id:"b-lojewski",y:1948,m:7.6,d:"1948",side:"brd",zone:"west",cat:"bericht",title:"Wolf von Lojewski: Volle Schaufenster",
+text:"Als Kind muss Wolf von Lojewski nach dem Krieg oft vor Geschäften Schlange stehen, um überhaupt etwas zu bekommen. Nach der Währungsreform im Juni 1948 ist alles anders: Er staunt über die vollen Schaufenster mit neuen Waren. Im Video erzählt er, wie sich das anfühlte.",img:"t-schaufenster"},
+{id:"b-schulz",y:1951,m:6,d:"späte 1940er / frühe 1950er",side:"brd",zone:"brd",cat:"bericht",title:"Manfred Schulz: Der eigene VW-Käfer",
+text:"Manfred Schulz arbeitet in der Autoindustrie in Wolfsburg, also in Niedersachsen. Er erzählt von den ersten größeren Anschaffungen, die er und seine Frau sich leisten konnten. Der eigene VW Käfer wurde für viele Familien zum Zeichen dafür, dass es aufwärts ging.",img:"t-kaefer"},
+{id:"b-stark",y:1954,m:3,d:"1954",side:"brd",zone:"brd",cat:"bericht",title:"Karl-August Stark: Wirtschaftswunder",
+text:"Karl-August Stark erlebt den wirtschaftlichen Aufschwung der jungen Bundesrepublik. Für ihn war das Wirtschaftswunder vor allem das Ergebnis von Fleiß und Bescheidenheit. Im Video erzählt er, wie die Menschen damals gearbeitet und gespart haben.",img:"wirtschaftswunder"},
+{id:"b-jawa",y:1955,m:8,d:"1955",side:"ddr",zone:"ddr",cat:"bericht",title:"Ein Tischler fährt mit der Jawa in den Westen",
+text:"Ein junger Tischler aus der DDR (im Interview „Herr I.“ genannt) steckt sein gespartes Geld in ein Motorrad der Marke Jawa. Damit fährt er mit einem Freund nach Westdeutschland, die Grenze ist 1955 noch nicht ganz geschlossen. An der Grenze wird sein Geld entdeckt und beschlagnahmt. In Heilbronn muss er sich das Benzingeld für die Rückfahrt erst verdienen.",img:"t-jawa"},
+{id:"b-ellmenreich",y:1956,m:9,d:"1956",side:"ddr",zone:"ddr",cat:"bericht",title:"Renate Ellmenreich: Christenlehre statt Pioniere",
+text:"Renate Ellmenreich ist als Kind nicht bei den Jungen Pionieren, sondern geht zur Christenlehre, dem kirchlichen Religionsunterricht. Das gefällt der SED nicht. Ihre Lieblingslehrerin fordert die Klasse sogar auf, sie auszulachen. Im Video erzählt sie, wie sich das anfühlte.",img:"t-pioniere"},
+{id:"b-leinen",y:1958,m:6,d:"1950er/60er-Jahre",side:"brd",zone:"brd",cat:"bericht",title:"Jo Leinen: Musik, Mode und die Eltern",
+text:"Jo Leinen erzählt, wie Jugendliche in der Bundesrepublik in den 50er- und 60er-Jahren eigene Wege gingen. Vor allem Musik wie Rock ’n’ Roll und neue Mode zeigten: Wir wollen anders sein als unsere Eltern. Viele Eltern fanden das schrecklich.",img:"t-rocknroll"},
+{id:"b-spahn",y:1960,m:6,d:"1960",side:"brd",zone:"brd",cat:"bericht",title:"Heinz Spahn: Sparen für den Führerschein",
+text:"Heinz Spahn arbeitet 1960 als Schweißer auf der Zeche Zollverein im Ruhrgebiet. Nach seiner Lehre spart er für den Führerschein. Nach der Prüfung kann er sich bald sogar ein gebrauchtes Auto kaufen. Für einen jungen Arbeiter war das damals etwas Besonderes.",img:"t-zeche"},
+{id:"b-bruno",y:1963,m:8,d:"1963",side:"brd",zone:"brd",cat:"bericht",title:"Giuseppe Bruno: Urlaub in der Heimat",
+text:"Giuseppe Bruno kommt als Gastarbeiter aus Italien nach Deutschland. Im Sommer fährt er nach Sizilien. Seinen deutschen Kollegen erzählt er von schönen italienischen Sommern. In Wahrheit bedeuten die Wochen zu Hause aber vor allem eines: harte Arbeit.",img:"t-gastarbeiter"},
+{id:"b-heil",y:1965,m:12,d:"1965",side:"ddr",zone:"ddr",cat:"bericht",title:"Thomas Heil: Pakete von drüben",
+text:"Thomas Heil lebt in Leipzig und hat Verwandte im Westen. Sie schicken ihm Pakete mit Kaffee, Schokolade, Seife oder Kleidung, die es in der DDR kaum gab. Er schickt zurück, was er kann. Westpakete wurden in vielen Familien feierlich und langsam ausgepackt.",img:"t-westpaket"},
+{id:"b-keske",y:1968,m:6,d:"1968",side:"brd",zone:"brd",cat:"bericht",title:"Sevim Keske: Kulturschock in Hannover",
+text:"Sevim Keske ist fünf Jahre alt, als sie mit ihrer Mutter aus der Türkei zu ihrem Vater nach Hannover kommt. Er arbeitet dort als Gastarbeiter. Alles ist fremd, und ihr Heimweh ist so groß, dass sie nach drei Monaten mit ihrer Mutter zurück in die Türkei geht.",img:"t-gastarbeiter"},
+{id:"b-brief70",y:1970,m:3.9,d:"22. März 1970",side:"ddr",zone:"ddr",cat:"bericht",title:"Ein Brief aus Zittau: Danke für das Westpaket",
+text:"Marie Louise P. aus Zittau schreibt ihrer Verwandten im Westen einen Dankesbrief für ein Paket mit Bettwäsche, einem Nachthemd und Lebensmitteln. Im Brief erzählt sie auch, wie stark man in der DDR gedrängt wurde, zur Wahl zu gehen. Und sie sorgt sich um die jungen Leute, die kaum an Bücher und Wissen über Geschichte kommen.",img:"t-westpaket"},
+{id:"b-kyselka",y:1972,m:6,d:"1970er-Jahre",side:"ddr",zone:"ddr",cat:"bericht",title:"Verena Kyselka: Westfernsehen, aber psst!",
+text:"Verena Kyselka wächst in einer Familie auf, die die SED kritisch sieht. Zu Hause wird nur Westfernsehen geschaut. In der Schule darf sie davon aber nichts erzählen, denn Lehrer fragten Kinder manchmal aus, welche Sender die Eltern sehen.",img:"t-fernseher"},
+{id:"b-clemens",y:1978,m:3,d:"1970er/80er-Jahre",side:"ddr",zone:"ddr",cat:"bericht",title:"Heinz Clemens: Unsere Hausgemeinschaft im Neubau",
+text:"Heinz Clemens zieht in Dresden in einen neuen Plattenbau. Am Anfang kennt dort niemand den anderen. Er erzählt, wie die Nachbarn eine Hausgemeinschaft gründen: Man hilft sich, feiert Hausfeste und verschönert in gemeinsamen Arbeitseinsätzen den Hof. Für viele Menschen gehörte dieser Zusammenhalt zum Alltag in der DDR.",img:"t-plattenbau"},
+{id:"b-kinder90",y:1990,m:1.6,d:"1990",side:"ddr",zone:"ddr",cat:"bericht",title:"Schulkinder 1990: „schön locker“",
+text:"Nach dem Mauerfall schreiben Schulkinder aus Ost-Berlin und anderen Städten auf, was sich in der Schule verändert. Der Unterricht wird lockerer, es gibt Stuhlkreise und eine neue Schulordnung. Sie wünschen sich weniger Strenge und eine freiere Kleidung. Manche erzählen aber auch von Streit in der Familie und von Unsicherheit.",img:"t-schule90"}
+];
+EVENTS.push(...BERICHTE);
+const ZP="Zeitzeugen-Video (Zeitzeugenportal, Haus der Geschichte)";
+Object.assign(VOICES,{
+"b-otto":{q:"In diesem ersten Lehrjahr litt ich sehr an Hunger.",who:"Sigrid Otto (1925–2014) über ihr erstes Jahr als Lehrerin 1945/46",links:[["Bericht","Sigrid Otto: Lehrerin in der sowjetischen Besatzungszone (LeMO)","https://www.hdg.de/lemo/zeitzeugen/sigrid-otto-lehrerin-in-der-sbz.html"]]},
+"b-lojewski":{q:null,links:[["Video","Wolf von Lojewski: Die Währungsreform – "+ZP,"https://www.zeitzeugen-portal.de/themen/wirtschaft-mangel-und-ueberfluss/videos/nh2pC37F1io"]]},
+"b-schulz":{q:null,links:[["Video","Manfred Schulz: Eigener VW-Käfer – "+ZP,"https://www.zeitzeugen-portal.de/themen/wirtschaft-mangel-und-ueberfluss/videos/cFO_5iUh2N4"]]},
+"b-stark":{q:null,links:[["Video","Karl-August Stark: Wirtschaftswunder – "+ZP,"https://www.zeitzeugen-portal.de/themen/wirtschaft-mangel-und-ueberfluss/videos/Jvpr9N9Xkks"]]},
+"b-jawa":{ctx:"Er hat lange gespart und sich davon ein Motorrad gekauft. Er erzählt:",q:"Mit der Jawa sind mein Freund und ich dann gleich nach Westdeutschland gefahren.",who:"„Herr I.“, Tischler aus der DDR, in einem Interview",links:[["Interview","„Eigentlich unsere beste Zeit“: Erinnerungen an den DDR-Alltag (bpb, Aus Politik und Zeitgeschichte)","https://www.bpb.de/shop/zeitschriften/apuz/26955/eigentlich-unsere-beste-zeit-erinnerungen-an-den-ddr-alltag-in-verschiedenen-milieus/"]]},
+"b-ellmenreich":{q:null,links:[["Video","Renate Ellmenreich: Schlaraffenland DDR? – "+ZP,"https://www.zeitzeugen-portal.de/themen/jugend-rebellion-und-anpassung/videos/zVhhcTaSQlo"]]},
+"b-leinen":{q:null,links:[["Video","Jo Leinen: Jugend in den 50er und 60er Jahren in der BRD – "+ZP,"https://www.zeitzeugen-portal.de/themen/jugend-rebellion-und-anpassung/videos/0ok7Ux-UHJY"]]},
+"b-spahn":{q:null,links:[["Video","Heinz Spahn: Sparen für den Führerschein – "+ZP,"https://www.zeitzeugen-portal.de/themen/wirtschaft-mangel-und-ueberfluss/videos/rYZ0gZNTvmg"]]},
+"b-bruno":{q:null,links:[["Video","Giuseppe Bruno: Urlaub in der Heimat – "+ZP,"https://www.zeitzeugen-portal.de/themen/leben-in-der-neuen-heimat/videos/WPjFxXlB3d4"]]},
+"b-heil":{q:null,links:[["Video","Thomas Heil: Geschenke aus dem Westen – "+ZP,"https://www.zeitzeugen-portal.de/themen/wirtschaft-mangel-und-ueberfluss/videos/5Qs_d2dZZ2E"],["Erinnerungen","Päckchen von drüben: wie Familien Westpakete auspackten (bpb, Deutschland Archiv)","https://www.bpb.de/themen/deutschlandarchiv/244718/paeckchen-von-drueben/"],["Erinnerungen","The West Package: A Christmas Dream in the GDR (DDR Museum, Englisch)","https://www.ddr-museum.de/en/blog/2023/the-west-package-a-christmas-dream-in-the-gdr"]]},
+"b-keske":{q:null,links:[["Video","Sevim Keske: Kulturschock Hannover – "+ZP,"https://www.zeitzeugen-portal.de/themen/leben-in-der-neuen-heimat/videos/b2wEA02Y4yo"]]},
+"b-brief70":{q:null,links:[["Brief","Westpaket: Brief vom 22. März 1970 (German History in Documents and Images, englische Übersetzung)","https://germanhistorydocs.org/two-germanies-1961-1989/package-from-the-west-march-22-1970"]]},
+"b-kyselka":{q:null,links:[["Video","Verena Kyselka: Ostfernsehen war verboten – "+ZP,"https://www.zeitzeugen-portal.de/themen/jugend-rebellion-und-anpassung/videos/Ir540n_5S6o"]]},
+"b-clemens":{q:null,links:[["Bericht","Heinz Clemens: Wie wir eine Hausgemeinschaft wurden (LeMO)","https://www.hdg.de/lemo/zeitzeugen/heinz-clemens-hausgemeinschaft.htm"]]},
+"b-kinder90":{ctx:"Ein Kind beschreibt, wie sich die Schule nach dem Mauerfall verändert hat:",q:"Der Unterricht ist nicht mehr so knallhart, sondern schön locker.",who:"Ein Schulkind aus der DDR, 1990",links:[["Texte von Kindern","Kinder und Jugendliche erleben die „Wende“: Was sich verändert hat (DHM)","https://www.dhm.de/archiv/ausstellungen/lebensstationen/leidecker_4.htm"],["Texte von Kindern","Wünsche an Schule und Pionierorganisation (DHM)","https://www.dhm.de/archiv/ausstellungen/lebensstationen/leidecker_3.htm"]]}
+});
+
+const IMAGES={"zonen": {"src": "data:image/jpeg;base64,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", "page": "https://commons.wikimedia.org/wiki/File:Deutschland_Besatzungszonen_1945_1946.png", "lic": "CC BY-SA 3.0", "artist": "unbekannt", "alt": "Deutschland Besatzungszonen 1945 1946", "file": "File:Deutschland Besatzungszonen 1945 1946.png"}};
+(function(){
+const ZONES={sbz:["Sowjetische Besatzungszone","--sbz"],us:["Amerikanische Zone","--us"],uk:["Britische Zone","--uk"],fr:["Französische Zone","--fr"],berlin:["Berlin","--berlin"],ddr:["DDR","--ddr"],west:["Westzonen","--brd"],brd:["Bundesrepublik","--brd"],all:["Ganz Deutschland","--all"]};
+const CATS={politik:"Politik",wirtschaft:"Wirtschaft",alltag:"Leben und Alltag",protest:"Protest, Flucht, Überwachung",bericht:"Alltagsbericht"};
+const PERIODS=[[1945,"Besatzungszeit"],[1949,"Zwei Staaten, zwei Blöcke"],[1961,"Die Mauer"],[1970,"Annäherung"],[1985,"Krise und Friedliche Revolution"]];
+// Breite je Jahr in px (1989/90 breiter, weil dort viel passiert)
+const W=y=> y<=1949?160 : y===1989?900 : y===1990?720 : 84;
+const X0=150, Y_START=1945, Y_END=1991;
+const xs={}; let acc=X0; for(let y=Y_START;y<=Y_END;y++){xs[y]=acc; acc+=W(y);} const TOTAL=acc-W(Y_END)+230;
+const xOf=(y,m)=>xs[y]+W(y)*((m-1)/12);
+const CARD_W=200, CARD_H=58, GAP=10, LANE=CARD_H+12;
+
+const tl=document.getElementById('tl');
+let active={cat:"all"};
+const cards=[];
+const show={ddr:true,mid:true,brd:true};
+try{const s=JSON.parse(localStorage.getItem('zs-show')||'null');if(s)Object.assign(show,s)}catch(_){}
+const ev=EVENTS.slice().sort((a,b)=>(a.y+a.m/13)-(b.y+b.m/13));
+function render(){
+
+// Bahnen vergeben
+function lanes(list){const ends=[];list.forEach(e=>{const left=xOf(e.y,e.m)-12;let l=ends.findIndex(r=>r+GAP<left);if(l<0){l=ends.length;ends.push(0)}ends[l]=left+CARD_W;e.lane=l});return ends.length}
+const nD0=lanes(ev.filter(e=>e.side==="ddr")), nB=lanes(ev.filter(e=>e.side==="brd")), nM=lanes(ev.filter(e=>e.side==="both"));
+const PAD=40, AX_GAP=34;
+const hD=show.ddr?PAD+nD0*LANE+16:64, hM=show.mid?nM*LANE+28:0, hB=show.brd?PAD+nB*LANE+16:64;
+const axisTop=hD; // obere Achse (DDR-Kante)
+const midTop=hD+AX_GAP, midBottom=midTop+hM, axis2=show.mid?midBottom+AX_GAP:hD+44;
+const H=axis2+hB;
+tl.innerHTML=''; cards.length=0; tl.style.width=TOTAL+'px'; tl.style.height=H+'px';
+const el=(tag,cls,style,html)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(style)Object.assign(n.style,style);if(html!=null)n.innerHTML=html;tl.appendChild(n);return n};
+el('div','half ddr',{top:0,height:(axisTop)+'px'});
+el('div','half mid',{top:(axisTop)+'px',height:(axis2-axisTop)+'px'});
+el('div','half brd',{top:axis2+'px',height:(H-axis2)+'px'});
+if(!show.ddr)el('div','collapsed-note',{left:(X0+40)+'px',top:'8px'},'Spur SBZ / DDR eingeklappt');
+if(!show.brd)el('div','collapsed-note',{left:(X0+40)+'px',top:(H-20)+'px'},'Spur Westzonen / BRD eingeklappt');
+// Epochen
+if(show.mid)PERIODS.forEach(([y,name],i)=>{const x=xs[y];const nx=i<PERIODS.length-1?xs[PERIODS[i+1][0]]:TOTAL;const p=el('div','period',{left:x+'px',width:(nx-x)+'px',top:(axisTop+2)+'px',bottom:(H-axis2+2)+'px'});p.innerHTML='<span>'+name+'</span>';p.style.borderLeft='1px dashed var(--line)';p.querySelector('span').style.top='auto';p.querySelector('span').style.bottom='30px';p.querySelector('span').style.transform='none'});
+// Achsen und Jahre
+[axisTop,axis2].forEach(t=>el('div','axis',{top:(t-1)+'px',width:TOTAL+'px'}));
+for(let y=Y_START;y<=1990;y++){const x=xs[y];const major=y%5===0||y===1949||y===1961||y===1989||y===1990;
+  el('div','tick',{left:x+'px',top:(axisTop-(major?8:4))+'px',height:(major?8:4)+'px'});
+  el('div','tick',{left:x+'px',top:axis2+'px',height:(major?8:4)+'px'});
+  if(major||W(y)>=84){el('div','year'+(major?' major':''),{left:(x+(W(y)>200?0:0))+'px',top:(axisTop+8)+'px'},String(y));
+    if(show.mid)el('div','year'+(major?' major':''),{left:x+'px',top:(axis2-22)+'px'},String(y));}
+  if(y===1989||y===1990){const MN=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];for(let m=1;m<=12;m++){const mx=xOf(y,m);if(m>1)el('div','tick',{left:mx+'px',top:(axisTop-5)+'px',height:'5px'});el('div','month',{left:(mx+W(y)/24)+'px',top:(axisTop+28)+'px'},MN[m-1]);}}
+}
+// Zonenbänder 1945–1949
+const zb=(left,w,top,c)=>el('div','zoneband',{left:left+'px',width:w+'px',top:top+'px',background:'var('+c+')'});
+const z0=xOf(1945,5), z1=xOf(1949,10), z1w=xOf(1949,5);
+zb(z0,z1-z0,axisTop-12,'--sbz'); zb(z1,TOTAL-z1-60,axisTop-12,'--ddr');
+const zl=(txt,left,top)=>el('div','zlabel',{left:left+'px',top:top+'px'},txt); zl('Sowjetische Besatzungszone',z0+4,axisTop-30); zl('DDR',z1+4,axisTop-30); zl('Amerikanische, britische und französische Zone',z0+4,axis2+14); zl('Bundesrepublik',z1w+4,axis2+14);
+['--us','--uk','--fr'].forEach((c,i)=>{const b=zb(z0,z1w-z0,axis2+3+i*3,c);b.style.height='3px';}); zb(z1w,TOTAL-z1w-60,axis2+3,'--brd').style.height='9px';
+
+// Karten
+ev.filter(e=>(e.side==='ddr'&&show.ddr)||(e.side==='brd'&&show.brd)||(e.side==='both'&&show.mid)).forEach((e)=>{const i=cards.length;const c='var('+ZONES[e.zone][1]+')';const x=xOf(e.y,e.m);let top,stemTop,stemH,dotY;
+  if(e.side==="ddr"){top=axisTop-PAD-(e.lane+1)*LANE+12; stemTop=top+CARD_H; stemH=axisTop-stemTop; dotY=axisTop;}
+  else if(e.side==="brd"){top=axis2+PAD+e.lane*LANE; stemTop=axis2; stemH=top-axis2; dotY=axis2;}
+  else {top=midTop+14+e.lane*LANE; stemTop=axisTop; stemH=top-axisTop; dotY=axisTop;}
+  const s=el('div','stem',{left:(x-1)+'px',top:stemTop+'px',height:Math.max(0,stemH)+'px','--c':c});
+  const d=el('div','dot',{left:x+'px',top:dotY+'px','--c':c});
+  let d2=null; if(e.side==="both"){d2=el('div','dot',{left:x+'px',top:axis2+'px','--c':c}); const s2=el('div','stem',{left:(x-1)+'px',top:(top+CARD_H)+'px',height:Math.max(0,axis2-top-CARD_H)+'px','--c':c}); s.extra=[d2,s2];}
+  const b=document.createElement('button');b.className='card'+(e.cat==='bericht'?' bericht':'');b.style.left=(x-12)+'px';b.style.top=top+'px';b.style.setProperty('--c',c);b.id='ev-'+e.id;
+  const SYM={politik:'§',wirtschaft:'DM',alltag:'☕',protest:'!',bericht:'„“'};
+  const im=e.img&&IMAGES[e.img]?'<img alt="" src="'+IMAGES[e.img].src+'">':'<span class="ph" aria-hidden="true"><b>’'+String(e.y).slice(2)+'</b><i>'+SYM[e.cat]+'</i></span>';
+  b.innerHTML=im+'<span class="txt"><span class="d">'+e.d+(e.cat==='bericht'?' <span class="v">· Bericht</span>':VOICES[e.id]?' <span class="v">· '+(VOICES[e.id].q?'O-Ton':'Quellen')+'</span>':'')+'</span><span class="t">'+e.title+'</span></span>';
+  b.setAttribute('aria-label',e.d+': '+e.title+'. Mehr erfahren');
+  b.addEventListener('click',()=>openEv(i));
+  tl.appendChild(b); cards.push({e,b,parts:[s,d].concat(s.extra||[])});
+});
+applyFilter();
+document.querySelectorAll('[data-lane]').forEach(x=>x.setAttribute('aria-pressed',String(show[x.dataset.lane])));
+document.querySelectorAll('.side-label').forEach(x=>{const on=show[x.dataset.lane];x.querySelector('.arr').textContent=x.dataset.lane==='ddr'?(on?'▴':'▾'):(on?'▾':'▴');x.title=on?'Spur einklappen':'Spur ausklappen'});
+}
+function applyFilter(){cards.forEach(({e,b,parts})=>{const on=active.cat==="all"||e.cat===active.cat||(active.cat==="alltag"&&e.cat==="bericht");b.classList.toggle('dim',!on);parts.forEach(p=>p.classList.toggle('dim',!on));b.tabIndex=on?0:-1;});
+  document.querySelectorAll('.chip[data-cat]').forEach(ch=>ch.setAttribute('aria-pressed',String(ch.dataset.cat===active.cat)));}
+document.querySelectorAll('[data-lane]').forEach(x=>x.addEventListener('click',()=>{const l=x.dataset.lane;const sl=sc.scrollLeft;show[l]=!show[l];render();sc.scrollLeft=sl;try{localStorage.setItem('zs-show',JSON.stringify(show))}catch(_){}}));
+document.querySelectorAll('.chip[data-cat]').forEach(ch=>ch.addEventListener('click',()=>{active.cat=ch.dataset.cat;applyFilter();try{localStorage.setItem('zs-cat',active.cat)}catch(_){}}));
+try{const s=localStorage.getItem('zs-cat');if(s&&(s==="all"||CATS[s]))active.cat=s}catch(_){}
+const sc=document.getElementById('scroller');
+render();
+document.querySelectorAll('.jump').forEach(j=>j.addEventListener('click',()=>{const y=+j.dataset.y;sc.scrollTo({left:Math.max(0,xs[y]-120),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+// Mausrad waagerecht
+sc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.shiftKey){sc.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
+
+// Karte im Kopf
+const mf=document.getElementById('mapfig');
+if(IMAGES.zonen){const z=IMAGES.zonen;mf.innerHTML='<img alt="Karte der vier Besatzungszonen in Deutschland 1945" src="'+z.src+'"><figcaption>Karte: <a href="'+z.page+'" target="_blank" rel="noopener">'+z.artist+'</a>, '+z.lic+'</figcaption>';} else {mf.parentElement.classList.add('nomap');mf.remove();}
+
+// Dialog
+const dlg=document.getElementById('dlg');let cur=0;
+const visible=()=>cards.map((c,i)=>i).filter(i=>(active.cat==="all"||cards[i].e.cat===active.cat||(active.cat==="alltag"&&cards[i].e.cat==="bericht"))&&cards[i].e.side===cards[cur].e.side);
+function openEv(i){cur=i;const e=cards[i].e;const z=ZONES[e.zone];
+  document.getElementById('dlg-inner').style.setProperty('--c','var('+z[1]+')');
+  const side=e.side==="ddr"?"Osten":e.side==="brd"?"Westen":"Ost und West";
+  document.getElementById('dlg-meta').innerHTML='<span class="pill"><span class="sw" style="--c:var('+z[1]+')"></span>'+z[0]+'</span><span class="pill">'+side+'</span><span class="pill">'+CATS[e.cat]+'</span>';
+  document.getElementById('dlg-title').textContent=e.title;
+  document.getElementById('dlg-date').textContent=e.d;
+  const body=document.getElementById('dlg-body');const im=e.img&&IMAGES[e.img];
+  body.className='dlg-body';
+  const SIDE={ddr:'SBZ / DDR',brd:'Westzonen / BRD',both:'Ost und West'}[e.side];
+  const panel='<div class="ypanel" aria-hidden="true"><span class="yy">'+e.y+'</span><span class="ys">'+SIDE+'</span><span class="yc">'+CATS[e.cat]+'</span></div>';
+  body.innerHTML=(im?'<figure><img alt="'+im.alt.replace(/"/g,'&quot;')+'" src="'+im.src+'"><figcaption>'+(e.cat==='bericht'?'<b>Themenbild, zeigt nicht die erzählende Person.</b> ':'')+(im.alt?im.alt+'. ':'')+'Bild: <a href="'+im.page+'" target="_blank" rel="noopener">'+im.artist+'</a>, '+im.lic+', via Wikimedia Commons</figcaption></figure>':panel)+'<p></p>';
+  body.querySelector('p').textContent=e.text;
+  const vo=VOICES[e.id]; const links=vo?vo.links:(VOICES_GENERAL_FOR.includes(e.id)?VOICES_GENERAL:null);
+  if(vo&&vo.q||links){const box=document.createElement('section');box.className='voices';
+    let h='<h4>'+(vo&&vo.q?'Originalton und Zeitzeugen':'Zeitzeugen und Quellen')+'</h4>';
+    if(vo&&vo.ctx)h+='<p class="ctx">'+vo.ctx+'</p>';
+    if(vo&&vo.q)h+='<blockquote>„'+vo.q+'“<cite>'+vo.who+'</cite></blockquote>';
+    if(links)h+='<ul>'+links.map(l=>'<li><span class="lt">'+l[0]+'</span><a href="'+l[2]+'" target="_blank" rel="noopener">'+l[1]+' ↗</a></li>').join('')+'</ul>';
+    if(!vo)h+='<p class="vnote">Suche dort nach „'+e.title.replace(/[„“]/g,'')+'“ oder einem passenden Stichwort.</p>';
+    box.innerHTML=h; body.appendChild(box);}
+  const v=visible();const k=v.indexOf(i);const SP={ddr:'DDR',brd:'BRD',both:'Ost und West'}[e.side];document.getElementById('prev').textContent='← Voriges ('+SP+')';document.getElementById('next').textContent='Nächstes ('+SP+') →';document.getElementById('prev').disabled=k<=0;document.getElementById('next').disabled=k>=v.length-1;
+  if(!dlg.open)dlg.showModal();
+  cards[i].b.scrollIntoView({block:'nearest',inline:'center'});
+}
+function step(d){const v=visible();const k=v.indexOf(cur);const n=v[k+d];if(n!=null)openEv(n)}
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+document.getElementById('dlg-close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+dlg.addEventListener('close',()=>{const b=cards[cur]&&cards[cur].b;if(b)b.focus({preventScroll:true})});
+})();
+</script>
+
+</body>
+</html>
