@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodensystem und Schalenmodell</title>
+<style>
+/* VOICE: ruhig, klar, für Lernende der 9. Klasse, Hauptschulniveau, kurze Sätze.
+   IDEA: das Periodensystem aus dem Schulbuch als Lerntafel; ein Klick öffnet das Atom im Schalenmodell.
+   PICTURE: das große Schalenmodell, das sich beim Klick füllt; Zeile und Spalte leuchten im PSE mit.
+   COLOUR and TYPE: Buchfarben (Metall blau, Halbmetall grün, Nichtmetall gelb, Kopf beige), Dunkelgrün 173C34 der Präsentation; Regelfarben Himbeer, Blau, Gelb; Arial.
+   LAYOUT: Titelband, PSE über die volle Breite, darunter Atom und drei Regeln nebeneinander, dann Schrittfolge und Übungsmodus. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F8F5,#0e1d19);--ink:light-dark(#173C34,#E4F1EA);--card:light-dark(#fff,#16302a);
+--line:light-dark(#CFE3D8,#2d5249);--muted:light-dark(#4d6b63,#a9c8bb);--soft:light-dark(#FDF1DC,#3a2f1c);
+--oz:#D1495B;--per:#2E86AB;--hg:#F2A93B;--met:#3A9AD9;--half:#8CC63F;--non:#FFC20E;--kopf:#D6CFA5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Arial,Helvetica,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,44px) max(3vw,12px)}
+.wrap{max-width:1320px;margin:0 auto}
+header{background:#173C34;color:#fff}
+header h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#A9D9C3;max-width:70ch}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}.sw input{width:20px;height:20px}
+/* Periodensystem */
+.pse{display:grid;grid-template-columns:2.2em repeat(18,minmax(52px,1fr));gap:3px;min-width:1000px}
+.pse.mini{grid-template-columns:2.2em repeat(18,minmax(34px,1fr));min-width:680px;gap:2px}
+.gh{background:var(--kopf);color:#2b2b2b;font-size:11px;line-height:1.15;text-align:center;padding:3px 1px;border-radius:3px;display:flex;flex-direction:column;justify-content:center}
+.gh b{font-size:15px}.gh.on{background:var(--hg);outline:2px solid #173C34}
+.mini .gh{font-size:0}.mini .gh b{font-size:12px}
+.pl{font-size:15px;font-weight:bold;color:var(--muted);display:flex;align-items:center;justify-content:center;border-radius:6px}
+.pl.on{background:var(--per);color:#fff}
+.el{appearance:none;font:inherit;color:#111;border:1px solid rgba(0,0,0,.25);border-radius:3px;padding:2px 3px;min-height:56px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;text-align:left;position:relative;background:var(--met)}
+.el.h{background:var(--half)}.el.n{background:var(--non)}
+.el .z{font-size:12px;font-weight:bold;line-height:1.1}
+.el .m{font-size:9px;line-height:1.3;text-align:right}
+.el .en{font-size:9px;align-self:center}
+.el .s{font-size:19px;font-weight:bold;line-height:1;text-align:right;align-self:center}
+.el .nm{font-size:9px;line-height:1.1;grid-column:1/3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.el .s.g{color:#D7261E}.el .s.l{color:#fff;text-shadow:0 0 2px #000}.el .s.k{color:#D9F1FF;text-shadow:0 0 1px #1a4f75}
+.el:not(.full) .m,.el:not(.full) .en{display:none}
+.el:not(.full) .s{text-align:center;grid-column:1/3}
+.el:hover{outline:2px solid #173C34;z-index:2}.el:focus-visible{outline:3px solid #173C34;outline-offset:1px;z-index:2}
+.pse.dim .el:not(.row):not(.col):not(.sel){opacity:.5}
+.el.sel{outline:3px solid #173C34;box-shadow:0 0 0 6px var(--hg);transform:scale(1.05);z-index:3}
+:root[data-theme=dark] .el.sel{outline-color:#fff}
+.mini .el{min-height:34px;cursor:default;padding:1px 2px;grid-template-rows:auto 1fr}.mini .el .s{font-size:13px}.mini .el .nm{display:none}.mini .el .z{font-size:9px}
+.lan{font-size:13px;color:var(--muted);display:flex;align-items:center;padding-left:4px;grid-column:span 3}
+.foot{font-size:13px;color:var(--muted);margin:8px 0 0}
+/* Atom + Regeln */
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start;margin-top:20px}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.big{width:84px;height:84px;flex:none;border:2px solid #173C34;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--met);color:#111}
+.big.h{background:var(--half)}.big.n{background:var(--non)}
+.big .z{font-size:15px;font-weight:bold;color:#9c1c2c}.big .s{font-size:32px;font-weight:bold;line-height:1}.big .nm{font-size:12px}
+.head h3{margin:0;font-size:28px;line-height:1.1}.head p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.fig{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:1}
+.fig svg{width:100%;height:100%;display:block}
+.dist{text-align:center;font-size:22px;font-weight:bold}
+.dist small{display:block;font-size:14px;font-weight:normal;color:var(--muted)}
+.dist .o{color:light-dark(#b9740b,#F2A93B)}
+.btn{appearance:none;font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:#173C34;color:#fff;border-color:#173C34}
+:root[data-theme=dark] .btn.pri{background:#A9D9C3;color:#173C34;border-color:#A9D9C3}
+.btn:focus-visible{outline:3px solid var(--hg);outline-offset:2px}.btn:disabled{opacity:.55;cursor:default}
+.rules{display:grid;gap:12px}
+.rule{background:var(--card);border-radius:14px;padding:14px 16px;border:2px solid var(--c)}
+.rule .t{display:inline-block;background:var(--c);color:var(--tc,#fff);font-weight:bold;font-size:15px;padding:3px 10px;border-radius:8px;margin-bottom:6px}
+.rule .eq{font-size:19px;font-weight:bold;line-height:1.25;margin:0 0 6px}
+.rule .ex{margin:0;font-size:16px}
+.note{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px}
+.note:empty{display:none}
+.merk{background:#173C34;color:#fff;border-radius:14px;padding:14px 18px}.merk b{color:#F2A93B}
+/* Schritte */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 56px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--hg);color:#173C34;font-weight:bold;display:flex;align-items:center;justify-content:center}
+/* Übung */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs .btn[aria-pressed=true]{background:var(--hg);border-color:var(--hg);color:#173C34;font-weight:bold}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.q{font-size:21px;font-weight:bold;line-height:1.3;margin:0 0 10px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.choices .btn{min-width:56px;font-size:18px}
+.choices .btn.ok{background:#2f9e78;border-color:#2f9e78;color:#fff}.choices .btn.no{background:var(--oz);border-color:var(--oz);color:#fff}
+.fb{border-radius:12px;padding:12px 14px;font-size:16px;margin:10px 0}
+.fb.ok{background:light-dark(#dff3ea,#1d4537)}.fb.no{background:light-dark(#fbe3e6,#4a2229)}.fb:empty{display:none}
+.score{font-size:15px;color:var(--muted);margin:0 0 8px}
+.hint{font-size:15px;color:var(--muted)}
+@media(max-width:1000px){.pse{min-width:0;grid-template-columns:1.5em repeat(18,minmax(0,1fr));gap:2px}.el{min-height:44px;padding:1px 2px}.el .nm,.el .m,.el .en{display:none!important}.el .s{font-size:15px;text-align:center!important;grid-column:1/3!important}.el .z{font-size:9px}.gh{font-size:0;padding:4px 0}.gh b{font-size:11px}.gh.ng b{opacity:.5;font-weight:normal}.pl{font-size:12px}.sw{display:none}.lan{font-size:10px;padding-left:0}.back{display:inline-block!important}}
+@media(max-width:600px){.pse{min-width:560px}.pse.mini{min-width:560px}}
+@media(max-width:900px){.main,.quiz{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}.card{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a href="../../animationen.html" style="color:#A9D9C3;text-decoration:none;display:inline-block;margin-bottom:10px">&larr; Alle Animationen</a>
+<h1>Periodensystem und Schalenmodell</h1>
+<p>Klicke auf ein Element im Periodensystem. Darunter siehst du sein Atom im Schalenmodell. Achte darauf, wo das Element steht: Die Zeile und die Spalte verraten dir, wie das Atom gebaut ist.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<section class="card" aria-label="Periodensystem">
+<div class="bar">
+<h2 style="margin:0">Periodensystem der Elemente</h2>
+<label class="sw"><input type="checkbox" id="full"> Mehr Angaben zeigen (Atommasse, Elektronegativität)</label>
+</div>
+<div class="legend">
+<span><i style="background:var(--met)"></i>Metall</span><span><i style="background:var(--half)"></i>Halbmetall</span><span><i style="background:var(--non)"></i>Nichtmetall</span>
+<span style="display:inline">Symbol schwarz = Feststoff, <b style="color:#D7261E">rot</b> = Gas, weiß = Flüssigkeit, hellblau = künstliches Element, * = radioaktiv</span>
+</div>
+<div class="scroll"><div class="pse dim" id="pse" role="group" aria-label="Periodensystem"></div></div>
+<p class="foot">Auf dem Handy kannst du das Periodensystem zur Seite wischen. Auf kleinen Bildschirmen stehen in den Kacheln nur Ordnungszahl und Symbol. Über jeder Spalte steht die Hauptgruppe (I. bis VIII.) oder die Nebengruppe, links neben jeder Zeile die Periode.</p>
+</section>
+
+<section class="main" aria-label="Atom und Regeln">
+<div class="card" aria-live="polite">
+<div class="head"><div class="big" id="bigTile"></div><div><h3 id="elName"></h3><p id="elPos"></p></div></div>
+<div class="fig"><svg id="model" viewBox="0 0 400 400" role="img" aria-label="Schalenmodell"></svg></div>
+<div class="dist" id="dist"></div>
+<div style="text-align:center;margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" id="replay" type="button">Elektronen nochmal einfüllen</button><button class="btn back" id="back" type="button" style="display:none">Zurück zum Periodensystem</button></div>
+</div>
+<div class="rules">
+<div class="rule" style="--c:var(--oz)"><span class="t">Ordnungszahl</span><p class="eq">Ordnungszahl = Anzahl der Protonen = Anzahl der Elektronen</p><p class="ex" id="r1"></p></div>
+<div class="rule" style="--c:var(--per)"><span class="t">Periode (Zeile)</span><p class="eq">Nummer der Periode = Anzahl der Schalen</p><p class="ex" id="r2"></p></div>
+<div class="rule" style="--c:var(--hg);--tc:#173C34"><span class="t">Hauptgruppe (Spalte)</span><p class="eq">Nummer der Hauptgruppe = Anzahl der Außenelektronen</p><p class="ex" id="r3"></p></div>
+<div class="note" id="special"></div>
+<div class="merk"><b>Merke:</b> Die <b>Zeile</b> sagt dir, wie viele <b>Schalen</b> es gibt. Die <b>Spalte</b> sagt dir, wie viele Elektronen <b>ganz außen</b> sind. Die <b>Ordnungszahl</b> sagt dir, wie viele Elektronen es <b>insgesamt</b> sind.</div>
+</div>
+</section>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>So findest du es heraus</h2>
+<ol class="steps">
+<li><b>Element suchen.</b> Finde das Element im Periodensystem.</li>
+<li><b>Ordnungszahl ablesen.</b> Sie steht oben links auf der Kachel. So viele Protonen und so viele Elektronen hat das Atom.</li>
+<li><b>Hauptgruppe und Periode ablesen.</b> Die Periode steht links neben der Zeile. Die Hauptgruppe steht oben über der Spalte (I. bis VIII.).</li>
+<li><b>Elektronen verteilen.</b> Fülle die Schalen von innen nach außen: 1. Schale höchstens 2, 2. Schale höchstens 8, 3. Schale (bis Argon) höchstens 8.</li>
+</ol>
+</div></section>
+
+<section class="band" style="padding-top:0" id="uebung"><div class="wrap">
+<h2>Übungsmodus</h2>
+<div class="tabs" id="tabs">
+<button class="btn" type="button" data-m="schalen" aria-pressed="true">Schalen zählen</button>
+<button class="btn" type="button" data-m="aussen" aria-pressed="false">Außenelektronen</button>
+<button class="btn" type="button" data-m="oz" aria-pressed="false">Elektronen insgesamt</button>
+<button class="btn" type="button" data-m="raten" aria-pressed="false">Element erraten</button>
+<button class="btn" type="button" data-m="mix" aria-pressed="false">Alles gemischt</button>
+</div>
+<div class="quiz">
+<div class="card">
+<p class="score" id="score">Punkte: 0 von 0</p>
+<p class="q" id="qText"></p>
+<div id="qTile"></div>
+<div class="choices" id="choices"></div>
+<div class="fb" id="fb"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="tipBtn">Tipp</button><button class="btn pri" type="button" id="next">Nächste Aufgabe</button></div>
+<p class="hint" id="tip" hidden></p>
+</div>
+<div class="card">
+<p class="hint" style="margin:0 0 6px">Zum Nachschauen: das Periodensystem</p>
+<div class="scroll"><div class="pse mini" id="miniPse" aria-hidden="true"></div></div>
+<div class="fig" id="qFigWrap" style="max-width:340px;margin-top:12px"><svg id="qModel" viewBox="0 0 400 400" role="img" aria-label="Schalenmodell der Aufgabe"></svg></div>
+</div>
+</div>
+<p class="hint" style="margin-top:12px">Im Übungsmodus kommen die Hauptgruppen-Elemente 1 bis 20 vor (Wasserstoff bis Calcium).</p>
+</div></section>
+
+<script>
+{
+// Ordnungszahl|Symbol|Name|Atommasse|EN|Art (m Metall, h Halbmetall, n Nichtmetall)|Zustand (g Gas, l flüssig, k künstlich)|r radioaktiv
+const RAW=`1|H|Wasserstoff|1,008|2,1|n|g
+2|He|Helium|4,003||n|g
+3|Li|Lithium|6,94|1,0|m
+4|Be|Beryllium|9,01|1,5|m
+5|B|Bor|10,81|2,0|h
+6|C|Kohlenstoff|12,01|2,5|n
+7|N|Stickstoff|14,007|3,0|n|g
+8|O|Sauerstoff|15,999|3,5|n|g
+9|F|Fluor|18,998|4,0|n|g
+10|Ne|Neon|20,18||n|g
+11|Na|Natrium|22,99|0,9|m
+12|Mg|Magnesium|24,31|1,2|m
+13|Al|Aluminium|26,98|1,5|m
+14|Si|Silicium|28,09|1,8|h
+15|P|Phosphor|30,97|2,1|n
+16|S|Schwefel|32,07|2,5|n
+17|Cl|Chlor|35,45|3,0|n|g
+18|Ar|Argon|39,95||n|g
+19|K|Kalium|39,10|0,8|m
+20|Ca|Calcium|40,08|1,0|m
+21|Sc|Scandium|44,96|1,3|m
+22|Ti|Titan|47,88|1,5|m
+23|V|Vanadium|50,94|1,6|m
+24|Cr|Chrom|51,996|1,6|m
+25|Mn|Mangan|54,94|1,5|m
+26|Fe|Eisen|55,85|1,8|m
+27|Co|Cobalt|58,93|1,8|m
+28|Ni|Nickel|58,69|1,8|m
+29|Cu|Kupfer|63,55|1,9|m
+30|Zn|Zink|65,39|1,6|m
+31|Ga|Gallium|69,72|1,6|m
+32|Ge|Germanium|72,61|1,8|h
+33|As|Arsen|74,92|2,0|h
+34|Se|Selen|78,96|2,4|n
+35|Br|Brom|79,90|2,8|n|l
+36|Kr|Krypton|83,80||n|g
+37|Rb|Rubidium|85,47|0,8|m
+38|Sr|Strontium|87,62|1,0|m
+39|Y|Yttrium|88,91|1,3|m
+40|Zr|Zirconium|91,22|1,4|m
+41|Nb|Niob|92,91|1,6|m
+42|Mo|Molybdän|95,94|1,8|m
+43|Tc|Technetium|[98]|1,9|m||r
+44|Ru|Ruthenium|101,07|2,2|m
+45|Rh|Rhodium|102,91|2,2|m
+46|Pd|Palladium|106,42|2,2|m
+47|Ag|Silber|107,87|1,9|m
+48|Cd|Cadmium|112,41|1,7|m
+49|In|Indium|114,82|1,7|m
+50|Sn|Zinn|118,71|1,8|m
+51|Sb|Antimon|121,76|1,9|h
+52|Te|Tellur|127,60|2,1|h
+53|I|Iod|126,90|2,5|n
+54|Xe|Xenon|131,29||n|g
+55|Cs|Caesium|132,91|0,7|m
+56|Ba|Barium|137,33|0,9|m
+57|La|Lanthan|138,91|1,1|m
+58|Ce|Cer|140,12|1,1|m
+59|Pr|Praseodym|140,91|1,1|m
+60|Nd|Neodym|144,24|1,2|m
+61|Pm|Promethium|[145]|1,2|m||r
+62|Sm|Samarium|150,36|1,2|m
+63|Eu|Europium|151,97|1,2|m
+64|Gd|Gadolinium|157,25|1,2|m
+65|Tb|Terbium|158,93|1,2|m
+66|Dy|Dysprosium|162,50|1,2|m
+67|Ho|Holmium|164,93|1,2|m
+68|Er|Erbium|167,26|1,2|m
+69|Tm|Thulium|168,93|1,2|m
+70|Yb|Ytterbium|173,04|1,1|m
+71|Lu|Lutetium|174,97|1,2|m
+72|Hf|Hafnium|178,49|1,3|m
+73|Ta|Tantal|180,95|1,5|m
+74|W|Wolfram|183,84|1,7|m
+75|Re|Rhenium|186,21|1,9|m
+76|Os|Osmium|190,23|2,2|m
+77|Ir|Iridium|192,22|2,2|m
+78|Pt|Platin|195,08|2,2|m
+79|Au|Gold|196,97|2,4|m
+80|Hg|Quecksilber|200,59|1,9|m|l
+81|Tl|Thallium|204,38|1,8|m
+82|Pb|Blei|207,2|1,8|m
+83|Bi|Bismut|208,98|1,9|m
+84|Po|Polonium|[209]|2,0|m||r
+85|At|Astat|[210]|2,2|h||r
+86|Rn|Radon|[222]||n|g|r
+87|Fr|Francium|[223]|0,7|m||r
+88|Ra|Radium|226,03|0,9|m||r
+89|Ac|Actinium|227,03|1,1|m||r
+90|Th|Thorium|232,04|1,3|m||r
+91|Pa|Protactinium|231,04|1,5|m||r
+92|U|Uran|238,03|1,7|m||r
+93|Np|Neptunium|[237]|1,3|m||r
+94|Pu|Plutonium|[244]|1,3|m||r
+95|Am|Americium|[243]|1,3|m|k|r
+96|Cm|Curium|[247]|1,3|m|k|r
+97|Bk|Berkelium|[247]|1,3|m|k|r
+98|Cf|Californium|[251]|1,3|m|k|r
+99|Es|Einsteinium|[252]|1,3|m|k|r
+100|Fm|Fermium|[257]|1,3|m|k|r
+101|Md|Mendelevium|[258]|1,3|m|k|r
+102|No|Nobelium|[259]|1,3|m|k|r
+103|Lr|Lawrencium|[262]||m|k|r
+104|Rf|Rutherfordium|[261]||m|k|r
+105|Db|Dubnium|[262]||m|k|r
+106|Sg|Seaborgium|[266]||m|k|r
+107|Bh|Bohrium|[264]||m|k|r
+108|Hs|Hassium|[277]||m|k|r
+109|Mt|Meitnerium|[268]||m|k|r
+110|Ds|Darmstadtium|[271]||m|k|r
+111|Rg|Roentgenium|[272]||m|k|r
+112|Cn|Copernicium|[272]||m|k|r
+113|Nh|Nihonium|[284]||m|k|r
+114|Fl|Flerovium|[289]||m|k|r
+115|Mc|Moscovium|[288]||m|k|r
+116|Lv|Livermorium|[293]||m|k|r
+117|Ts|Tennessine|[293]||h|k|r
+118|Og|Oganesson|[294]||n|k|r`;
+const RN=['','I','II','III','IV','V','VI','VII','VIII'];
+const GL=g=>g<=2?[RN[g],'Haupt']:g>=13?[RN[g-10],'Haupt']:g<=7?[RN[g],'Neben']:g<=10?['VIII','Neben']:[RN[g-10],'Neben'];
+const posOf=z=>{
+  if(z===1)return[1,1];if(z===2)return[1,18];
+  let p=2,s=3;for(const[a,b]of[[3,2],[11,3],[19,4],[37,5],[55,6],[87,7]])if(z>=a){s=a;p=b}
+  const i=z-s;
+  if(p<=3)return[p,i<2?i+1:i+11];
+  if(p<=5)return[p,i+1];
+  if(i<3)return[p,i+1];
+  if(i<17)return[p,0];
+  return[p,i-14+1];
+};
+const E=RAW.split('\n').map(l=>{const[z,s,n,m,en,c,st,r]=l.split('|');const[p,g]=posOf(+z);return{z:+z,s,n,m,en,c,st:st||'',r:r==='r',p,g}});
+const byZ=z=>E.find(e=>e.z===z);
+const isMain=e=>e.g===1||e.g===2||e.g>=13;
+const hg=e=>e.g<=2?e.g:e.g-10;
+const NOBLE={1:[2],2:[2,8],3:[2,8,8],4:[2,8,18,8],5:[2,8,18,18,8],6:[2,8,18,32,18,8],7:[2,8,18,32,32,18,8]};
+const shells=e=>{
+  if(e.p===1)return[e.z];
+  const o=hg(e);
+  if(e.g<=2)return[...NOBLE[e.p-1],o];
+  const n=[...NOBLE[e.p]];n[n.length-1]=o;return n;
+};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const elWord=n=>n===1?'1 Elektron':n+' Elektronen';
+const aeWord=n=>n===1?'1 Außenelektron':n+' Außenelektronen';
+const schWord=n=>n===1?'1 Schale':n+' Schalen';
+const tile=(e,tag)=>`<${tag} ${tag==='button'?'type="button" ':''}class="el ${e.c==='m'?'':e.c}" data-z="${e.z}" aria-label="${e.n}, Ordnungszahl ${e.z}"><span class="z">${e.z}</span><span class="m">${e.m}</span><span class="en">${e.en}</span><span class="s ${e.st}">${e.s}${e.r?'*':''}</span><span class="nm">${e.n}</span></${tag}>`;
+
+function buildPse(box,interactive){
+  const tag=interactive?'button':'div';
+  let h='<div></div>';
+  for(let g=1;g<=18;g++){const[r,k]=GL(g);h+=`<div class="gh${k==='Neben'?' ng':''}" data-g="${g}"><b>${r}.</b>${k}-<br>gruppe</div>`}
+  for(let p=1;p<=7;p++){
+    h+=`<div class="pl" data-p="${p}">${p}</div>`;
+    for(let g=1;g<=18;g++){const e=E.find(x=>x.p===p&&x.g===g);h+=e?tile(e,tag):'<div></div>'}
+  }
+  for(const[p,a,b,t]of[[6,58,71,'Lanthanoide'],[7,90,103,'Actinoide']]){
+    h+=`<div class="pl" data-lp="${p}">${p}</div><div class="lan">${t}</div>`;
+    for(let z=a;z<=b;z++)h+=tile(byZ(z),tag);
+    h+='<div></div>';
+  }
+  box.innerHTML=h;
+}
+
+function drawModel(svg,e,opts={}){
+  (svg._t||[]).forEach(clearTimeout);const timers=svg._t=[];
+  const main=isMain(e);
+  const sh=main?shells(e):Array(e.p).fill(0);
+  const n=sh.length,cx=200,cy=200,r0=e.z>99?34:30,step=Math.min(42,(188-r0-8)/n);
+  const ink=getComputedStyle(document.body).color;
+  let h='';
+  sh.forEach((c,i)=>{const R=r0+8+step*(i+1);h+=`<circle cx="${cx}" cy="${cy}" r="${R.toFixed(1)}" fill="none" stroke="#2E86AB" stroke-width="${i===n-1?3:2}" ${main?'':'stroke-dasharray="6 6"'} opacity=".85"/>`});
+  h+=`<circle cx="${cx}" cy="${cy}" r="${r0}" fill="#D1495B"/>`;
+  h+=`<text x="${cx}" y="${cy+8}" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="${opts.hideZ?26:e.z>99?19:22}" fill="#fff">${opts.hideZ?'?':'+'+e.z}</text>`;
+  if(main)sh.forEach((c,i)=>{
+    const R=r0+8+step*(i+1),out=i===n-1,er=Math.max(3.5,Math.min(10,step*.33,Math.PI*R/c*.42));
+    for(let j=0;j<c;j++){
+      const a=-Math.PI/2+j*2*Math.PI/c+(i%2?Math.PI/c:0);
+      h+=`<circle class="e" cx="${(cx+R*Math.cos(a)).toFixed(1)}" cy="${(cy+R*Math.sin(a)).toFixed(1)}" r="${er.toFixed(1)}" fill="${out?'#F2A93B':ink}" stroke="${out?'#173C34':'none'}" stroke-width="1.5" style="opacity:${opts.anim&&!reduce?0:1};transition:opacity .2s"/>`;
+    }
+  });
+  svg.innerHTML=h;
+  if(opts.anim&&!reduce){
+    const dots=[...svg.querySelectorAll('.e')];const st=Math.min(140,2600/Math.max(1,dots.length));
+    dots.forEach((d,i)=>timers.push(setTimeout(()=>d.style.opacity=1,250+i*st)));
+  }
+}
+const distHtml=e=>{const s=shells(e);return s.map((n,i)=>i===s.length-1?`<span class="o">${n}</span>`:n).join(' | ')};
+
+let cur=byZ(11);
+function show(e,anim=true){
+  cur=e;const main=isMain(e),lanRow=e.g===0;
+  document.querySelectorAll('#pse .el').forEach(t=>{const x=byZ(+t.dataset.z);
+    t.classList.toggle('row',lanRow?x.g===0&&x.p===e.p:x.p===e.p&&x.g!==0);
+    t.classList.toggle('col',!lanRow&&x.g===e.g);
+    t.classList.toggle('sel',x===e);t.setAttribute('aria-pressed',x===e)});
+  document.querySelectorAll('#pse .pl').forEach(t=>t.classList.toggle('on',lanRow?+t.dataset.lp===e.p:+t.dataset.p===e.p));
+  document.querySelectorAll('#pse .gh').forEach(t=>t.classList.toggle('on',+t.dataset.g===e.g));
+  const bt=$('bigTile');bt.className='big '+(e.c==='m'?'':e.c);
+  bt.innerHTML=`<span class="z">${e.z}</span><span class="s">${e.s}</span><span class="nm">${e.n}</span>`;
+  $('elName').textContent=e.n;
+  const[gr,gk]=GL(e.g||3);
+  $('elPos').textContent=`${e.p}. Periode, `+(lanRow?(e.p===6?'Lanthanoide':'Actinoide'):`${gr}. ${gk}gruppe`);
+  drawModel($('model'),e,{anim});
+  $('r1').innerHTML=`${e.n} hat die Ordnungszahl <b>${e.z}</b>. Also hat es <b>${e.z} Protonen</b> im Kern und <b>${elWord(e.z)}</b> in der Hülle.`;
+  $('r2').innerHTML=`${e.n} steht in der <b>${e.p}. Periode</b> (${e.p}. Zeile von oben). Also hat es <b>${schWord(e.p)}</b>.`;
+  let note='';
+  if(main){
+    const o=shells(e).at(-1);
+    $('dist').innerHTML=`${distHtml(e)}<small>Elektronen auf den Schalen, von innen nach außen. Gelb: Außenelektronen.</small>`;
+    $('r3').innerHTML=e.z===2?`Helium steht in der <b>VIII. Hauptgruppe</b>, hat aber nur <b>2 Außenelektronen</b>. Das ist die Ausnahme (siehe unten).`:`${e.n} steht in der <b>${RN[hg(e)]}. Hauptgruppe</b>. Also hat es <b>${aeWord(o)}</b>.`;
+    if(e.z===2)note='<b>Ausnahme Helium:</b> Helium hat nur eine Schale. Auf die 1. Schale passen höchstens 2 Elektronen. Die Schale ist also schon voll, genau wie bei den anderen Edelgasen. Darum steht Helium bei den Edelgasen in der VIII. Hauptgruppe.';
+    else if(e.z===1)note='<b>Wasserstoff</b> steht in der I. Hauptgruppe, weil es 1 Außenelektron hat. Es ist aber kein Alkalimetall.';
+    else if(e.z>20)note='<b>Gut zu wissen:</b> Ab der 4. Periode passen auf die inneren Schalen mehr als 8 Elektronen. Das braucht ihr jetzt noch nicht. Die Regeln stimmen trotzdem: Periode = Anzahl der Schalen, Hauptgruppe = Anzahl der Außenelektronen.';
+    else if(hg(e)===8)note=`<b>Edelgas:</b> Die äußerste Schale von ${e.n} ist voll besetzt.`;
+  }else{
+    $('dist').innerHTML=`<small>${schWord(e.p)} (gestrichelt). Die Elektronen sind hier nicht eingezeichnet.</small>`;
+    $('r3').innerHTML=`${e.n} steht <b>nicht in einer Hauptgruppe</b>. Darum kannst du die Außenelektronen hier nicht so einfach ablesen.`;
+    note=`<b>${lanRow?(e.p===6?'Lanthanoide':'Actinoide'):'Nebengruppe'}:</b> Diese Elemente lernt ihr in Klasse 9 nicht genauer kennen. Die Regeln für die Ordnungszahl und die Periode stimmen aber auch hier. Klicke für das Schalenmodell auf ein Element einer Hauptgruppe.`;
+  }
+  $('special').innerHTML=note;
+}
+buildPse($('pse'),true);
+$('pse').addEventListener('click',ev=>{const t=ev.target.closest('.el');if(!t)return;show(byZ(+t.dataset.z));if(innerWidth<900)document.querySelector('.main').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+$('back').addEventListener('click',()=>$('pse').closest('section').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}));
+$('replay').addEventListener('click',()=>show(cur,true));
+$('full').addEventListener('change',ev=>document.querySelectorAll('#pse .el').forEach(t=>t.classList.toggle('full',ev.target.checked)));
+show(cur,false);
+
+// Übungsmodus
+buildPse($('miniPse'),false);
+const POOL=E.filter(e=>e.z<=20);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let mode='schalen',q=null,pts=0,tot=0,last=0;
+const qTile=(e,showZ)=>`<div class="big ${e.c==='m'?'':e.c}" style="margin:4px 0 6px">${showZ?`<span class="z">${e.z}</span>`:''}<span class="s">${e.s}</span><span class="nm">${e.n}</span></div>`;
+function newQ(){
+  const m=mode==='mix'?rnd(['schalen','aussen','oz','raten']):mode;
+  let e;do{e=rnd(POOL)}while(e.z===last);last=e.z;
+  const sh=shells(e),o=sh.at(-1);
+  q={m,e};
+  $('fb').textContent='';$('fb').className='fb';$('tip').hidden=true;
+  $('qFigWrap').style.display='none';
+  if(m==='schalen'){
+    $('qText').textContent=`Wie viele Schalen hat ein ${e.n}-Atom?`;
+    q.ans=String(sh.length);q.opts=['1','2','3','4'];
+    q.tip='Suche das Element im Periodensystem. In welcher Zeile (Periode) steht es? So viele Schalen hat das Atom.';
+    q.why=`${e.n} steht in der ${e.p}. Periode. Also hat es ${schWord(sh.length)}.`;
+  }else if(m==='aussen'){
+    $('qText').textContent=`Wie viele Außenelektronen hat ein ${e.n}-Atom?`;
+    q.ans=String(o);q.opts=['1','2','3','4','5','6','7','8'];
+    q.tip='Suche das Element im Periodensystem. In welcher Hauptgruppe (Spalte) steht es? So viele Außenelektronen hat das Atom. Achtung bei Helium!';
+    q.why=e.z===2?'Helium hat nur eine Schale mit 2 Elektronen. Also 2 Außenelektronen. Helium ist die Ausnahme in der VIII. Hauptgruppe.':`${e.n} steht in der ${RN[hg(e)]}. Hauptgruppe. Also hat es ${aeWord(o)}.`;
+  }else if(m==='oz'){
+    $('qText').textContent=`Wie viele Elektronen hat ein ${e.n}-Atom insgesamt?`;
+    const opts=shuffle([...new Set([e.z+1,e.z-1,e.p,o,e.z*2])].filter(v=>v>0&&v!==e.z)).slice(0,3);
+    q.ans=String(e.z);q.opts=shuffle([e.z,...opts]).map(String);
+    q.tip='Schau auf die Ordnungszahl. Sie steht oben links auf der Kachel.';
+    q.why=`${e.n} hat die Ordnungszahl ${e.z}. Also hat es ${e.z} Protonen und ${elWord(e.z)}.`;
+  }else{
+    $('qText').textContent='Welches Element ist das? Zähle die Schalen und die gelben Außenelektronen.';
+    const others=shuffle(POOL.filter(x=>x!==e&&(x.p===e.p||x.g===e.g))).slice(0,2);
+    while(others.length<3){const x=rnd(POOL);if(x!==e&&!others.includes(x))others.push(x)}
+    q.opts=shuffle([e,...others]).map(x=>x.n);q.ans=e.n;
+    q.tip='Die Anzahl der Schalen ist die Periode (Zeile). Die Anzahl der gelben Außenelektronen ist die Hauptgruppe (Spalte).';
+    q.why=`Es sind ${schWord(sh.length)}, also ${e.p}. Periode. Außen ${elWord(o)}, also ${RN[hg(e)]}. Hauptgruppe. Dort steht ${e.n} (Ordnungszahl ${e.z}).`;
+    $('qFigWrap').style.display='';drawModel($('qModel'),e,{hideZ:true});
+  }
+  $('qTile').innerHTML=m==='raten'?'':qTile(e,m==='oz');
+  $('choices').innerHTML=q.opts.map(v=>`<button class="btn" type="button" data-v="${v}">${v}</button>`).join('');
+  $('tip').textContent=q.tip;
+}
+$('choices').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b||q.done)return;
+  q.done=true;tot++;
+  const ok=b.dataset.v===q.ans;if(ok)pts++;
+  $('choices').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.v===q.ans)x.classList.add('ok')});
+  if(!ok)b.classList.add('no');
+  $('fb').className='fb '+(ok?'ok':'no');
+  $('fb').textContent=(ok?'Richtig! ':'Noch nicht. Richtig ist: '+q.ans+'. ')+q.why;
+  $('score').textContent=`Punkte: ${pts} von ${tot}`;
+  $('qFigWrap').style.display='';drawModel($('qModel'),q.e,{anim:q.m!=='raten'});
+});
+$('next').addEventListener('click',newQ);
+$('tipBtn').addEventListener('click',()=>{$('tip').hidden=false});
+$('tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;mode=b.dataset.m;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));newQ()});
+newQ();
+}
+</script>
+</body>
+</html>
