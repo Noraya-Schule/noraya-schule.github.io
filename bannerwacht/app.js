@@ -1,4 +1,4 @@
-// Project art is keyed by canonical IDs, never by translated labels or saved values.
+// Image paths use the canonical card ID, not the display name.
 function gameArt(group,id,label='',size='small'){
  return `<img class="game-art art-${group} art-${size}" src="assets/${group}/${id}.webp?v=73"${group==='campaigns'&&size==='cover'?` srcset="assets/campaigns/mobile/${id}.webp?v=73 768w, assets/campaigns/${id}.webp?v=73 1280w" sizes="(max-width: 760px) 100vw, 560px"`: ''} alt="${label}" width="160" height="160" loading="lazy" decoding="async">`;
 }
@@ -10,7 +10,6 @@ function rewardArt(r){
  const icons={upgrade:'upgrade',treasure:'treasure',recover:'campfire',study:'book',training:'training',bossforge:'forge',bosschest:'treasure',bosslegacy:'oath'};
  return icons[r.id]?gameArt('rewards',icons[r.id],r.name):r.icon;
 }
-// Shared art uses stable card IDs; save data and combat values remain unchanged.
 function unitArt(t, detail=false){const lazy='loading="lazy" decoding="async"';if(t.boss)return `<img class="unit-art boss-art${detail?' unit-art-detail':''}" src="assets/bosses/${t.campaign}.webp?v=73" alt="${t.name}" width="160" height="160" ${lazy}>`;if(t.campaignEnemy){const index=['shield','raider','archer','mage','healer','marshal','assassin','breaker','ritual','beast','scout','warden'].indexOf(t.archetype);return `<span class="unit-art npc-art${detail?' unit-art-detail':''}" role="img" aria-label="${t.name}" data-npc-art="${t.id}" style="background-image:url('assets/enemies/${t.campaign}.png?v=95');background-position:${index%4*100/3}% ${Math.floor(index/4)*50}%"></span>`}return `<img class="unit-art${detail?' unit-art-detail':''}" src="assets/units/${t.artRace||t.race}/${t.artId||t.id}.webp?v=73" alt="${t.name}" width="160" height="160" ${lazy}>`}
 const RACES=[
  {id:'humans',name:'Königreiche',icon:'🦁',text:'Freie Städte kämpfen mit Schildwall und Armbrust.',lore:'Einst regierte eine Krone sieben Städte. Heute schwören ihre Banner jedem Helden Treue, der das verlorene Licht zurückbringt.',color:'#d3a84c',starters:['guard','crossbow']},
@@ -608,7 +607,7 @@ TYPES.find(t=>t.id==='earthspeaker').heal=5;
 TYPES.find(t=>t.id==='vampire').atk=5;
 TYPES.forEach(t=>{t.cost=t.rarity==='Episch'?5:t.rarity==='Selten'?4:t.role==='Schutz'?2:3;t.cardText=t.role==='Heilung'?'Genesung: heilt in geraden Kampfrunden den am stärksten verletzten Verbündeten. Sonst greift sie an.':t.role==='Schutz'?'Wache: schützt die hintere Reihe und benachbarte Kämpfer.':t.role==='Magie'?'Zauberstoß: Magie kann zusätzliche Ziele treffen.':t.role==='Fernkampf'?'Fernkampf: erreicht ungeschützte Ziele hinter der Front.':t.role==='Unterstützung'?'Unterstützung: greift normal an und zählt für Banner- und Aufstellungsboni. Zusätzliche Hilfe entsteht durch die gewählte Entwicklung ab Stufe 2.':'Ansturm: hoher Druck in der vorderen Reihe.'});
 for(const t of TYPES){const original=t.cardText;if(t.heal)Object.defineProperty(t,'cardText',{get:()=>currentCardBalance()?'Genesung: heilt in geraden Kampfrunden einen verletzten Verbündeten und greift anschließend an. Heilung wächst mit der Kartenstufe.':original,enumerable:true});}
-// Final opponents deliberately live outside TYPES: never sold, collected or fused.
+// Final opponents are defined outside TYPES, so shop, collection and fusion never see them.
 for(const t of TYPES)t.targetProfile=CARD_TARGET_PROFILES[t.id];
 const CAMPAIGN_BOSSES={
  crown:{name:'Der Splittersouverän',icon:'♛',role:'Schutz',hp:100,atk:13,initiative:2,shield:10,skill:'Kroneneid',effect:'Erhält 4 Schild; seine lebenden Begleiter erhalten je 2 Schild.',lore:'Das steinerne Herz unter dem Hochsitz trägt eine leere Rüstung und die zerbrochene Krone.'},
@@ -727,7 +726,7 @@ function load(){try{localStorage.removeItem('bannerwacht-v1');let x=JSON.parse(l
 function currentCardBalance(){return !S||expandedRoster()}
 function formationBalanceActive(state=S){return !state||expandedRoster(state)&&[1,2].includes(state.formationBalanceVersion)}
 function factionBalanceActive(state=S){return !state||expandedRoster(state)&&state.formationBalanceVersion===2}
-// Patch 1 is frozen from the independently confirmed candidate. Missing markers preserve v73 saves.
+// Balance patches 1 and 2 apply only to saves that carry their marker.
 function testedBalanceActive(state=S){return !state||factionBalanceActive(state)&&[1,2].includes(state.balancePatchVersion)}
 function nextBalanceActive(state=S){return !state||factionBalanceActive(state)&&state.balancePatchVersion===2}
 const FACTION_CARD_BALANCE={"owl_scout":{"atk":5},"starweaver":{"hp":12},"shadowcat":{"hp":16},"dryad":{"heal":5},"briar_scout":{"atk":5},"stormmatriarch":{"atk":7},"stormbanner":{"atk":4},"boar_berserker":{"hp":19},"bloodaxe":{"hp":17},"skeleton_archer":{"hp":13},"vampire":{"hp":14,"atk":4},"namekeeper":{"heal":5},"knight":{"hp":16},"bannermaid":{"hp":14},"alchemist":{"hp":15},"bladedancer":{"hp":10},"ancientheart":{"atk":5},"banshee":{"hp":14}};
@@ -738,7 +737,7 @@ function developmentThorns(u){const t=type(u);return t.upgradeType==='thorns'?(t
 function unitHealing(u){return Math.round((type(u).heal||0)*(currentCardBalance()?1+((u.lv||1)-1)*.5:1))}
 function type(u){if(CAMPAIGN_ENEMIES[u.id])return CAMPAIGN_ENEMIES[u.id];if(EXCLUSIVE_ENEMIES[u.id])return exclusiveEnemyType(u);const boss=Object.values(CAMPAIGN_BOSSES).find(t=>t.id===u.id);if(boss)return campaignBossType(boss);let base=TYPES.find(t=>t.id===u.id);if(!currentCardBalance()&&PRE_EXPANSION_ATTACK[u.id])base={...base,atk:PRE_EXPANSION_ATTACK[u.id]};if(!currentCardBalance()&&u.id==='earthspeaker')base={...base,heal:4};if(!currentCardBalance()&&u.id==='alchemist')base={...base,hp:11,heal:3};if(!currentCardBalance()&&PRE_EXPANSION_HP[u.id])base={...base,hp:PRE_EXPANSION_HP[u.id]};if(formationBalanceActive()&&u.id==='axe_scout')base={...base,hp:15};if(factionBalanceActive()&&FACTION_CARD_BALANCE[u.id])base={...base,...FACTION_CARD_BALANCE[u.id]};if(testedBalanceActive()){const changes={"halberd":{"hp":16,"atk":6},"bloodaxe":{"hp":19},"bone_giant":{"atk":5},"moonblade":{"hp":15},"rootweaver":{"hp":14}};if(changes[u.id])base={...base,...changes[u.id]}}if(testedBalanceActive()){const changes={"alchemist":{"heal":4},"cannoneer":{"hp":10},"fire_spitter":{"hp":11},"shaman":{"hp":12}};if(changes[u.id])base={...base,...changes[u.id]}}return specializedType(u,base)}
 
-// Derived from canonical card data, never from a persisted/cache initiative field.
+// Initiative is computed from card data, not read from the save.
 function initiative(u){if(CAMPAIGN_ENEMIES[u.id])return CAMPAIGN_ENEMIES[u.id].initiative;if(type(u).enemyOnly)return initiative({...u,id:u.enemyBaseId,enemyBaseId:undefined,spec:undefined});if(type(u).boss)return type(u).initiative;const t=TYPES.find(t=>t.id===u.id),rank=Math.min(2,Math.max(0,(u.lv||1)-1)),branch=specializationChoices(u).indexOf(type(u).upgradeType);return Math.max(1,t.initiative+(rank?t.initiativeGrowth[Math.max(0,branch)][rank-1]:0))}
 function initiativeBadge(u){return `<span class="initiative-stat" title="Initiative ${initiative(u)}: höher handelt früher" aria-label="Initiative ${initiative(u)}">⌛${initiative(u)}</span>`}
 function initiativeDescription(u){if(CAMPAIGN_ENEMIES[u.id])return `Initiative ${initiative(u)} · festes Gegnertempo. Höher handelt früher.`;if(type(u).enemyOnly)return `Initiative ${initiative(u)} · Tempo der ersetzten Einheit. Höher handelt früher.`;if(type(u).boss)return `Initiative ${initiative(u)} · festes Bosstempo. Höher handelt früher.`;const t=TYPES.find(t=>t.id===u.id),delta=initiative(u)-t.initiative;return `Initiative ${initiative(u)} · Basis ${t.initiative}${delta?` · Entwicklung ${delta>0?'+':''}${delta}`:' · unverändertes Tempo'}. Höher handelt früher.`}

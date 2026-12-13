@@ -1,7 +1,7 @@
 /* Bundled CC BY 4.0 recordings; original synthesized effects. See music/manifest.json. */
 (()=>{
  const tracks={humans:['humans-camp','humans-battle'],elves:['elves-camp','elves-battle'],orcs:['orcs-camp','orcs-battle'],undead:['undead-camp','undead-battle']};
- // Integrated LUFS, measured 2026-10-06. Attenuation only; recordings stay unchanged.
+ // Integrated LUFS, measured 2026-10-06; used to lower louder tracks.
  const loudness={'humans-camp':-16.30,'humans-battle':-13.24,'elves-camp':-17.38,'elves-battle':-19.48,'orcs-camp':-23.18,'orcs-battle':-11.11,'undead-camp':-16.75,'undead-battle':-14.24};
  const battleStarts={'humans-battle':18,'elves-battle':12,'orcs-battle':24,'undead-battle':20};
  const players=new Map(),fades=new Map(),pending=new Set(),failed=new Set(),lastFx=new Map(),variation=new Map(),gains=new Map();

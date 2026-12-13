@@ -1,4 +1,4 @@
-// Reference data comes from the same definitions as the game; opening never changes a run.
+// Codex built from the game's own card definitions.
 const CODEX_ROLE_RULES={
  Schutz:'Nahreichweite. Eine lebende Schutzfigur in der gegnerischen Front fängt Angriffe aus ihrer eigenen und den direkt benachbarten Bahnen ab. Scharfschuss kann diese Wache umgehen.',
  Nahkampf:'Nahreichweite. Greift zuerst die gegnerische Front an. Erst wenn keine Frontfigur mehr lebt, ist die hintere Reihe erreichbar.',

@@ -379,8 +379,7 @@ const CAMPAIGN_APPROACHES={
 };
 
 
-// Presentation only: locations, witnesses and callbacks are derived from existing saves.
-// No new flags, rewards, random draws or combat rules are introduced.
+// Locations, witnesses and callbacks for the story text, derived from the save.
 const CAMPAIGN_SCENERY={
  crown:['Vor den Toren Asterhalls','Die Brücke von Rotfurt','Der Hof der Namen','Unter dem zerbrochenen Hochsitz'],
  rift:['Die Straße im Aschenregen','Das brennende Archiv','Das Lager der vier Banner','Die offene Weltenpforte'],
@@ -436,7 +435,7 @@ function renderCampaignAtmosphere(){
  }
 }
 
-// Individual encounter purposes: route choice changes the story, not combat rules.
+// Encounter purposes per route (story text).
 const CAMPAIGN_ENCOUNTERS={
  "crown": [
   [
@@ -1646,7 +1645,7 @@ const CAMPAIGN_BOSS_STORIES={
  ]
 };
 
-// Story-only encounter context. Never consumes randomness or changes combat rules.
+// Encounter context for the story text; does not use the RNG.
 function narrativeEncounter(path=S?.pathChoice||'safe'){
  if(!S||S.tutorial||!CAMPAIGN_ENCOUNTERS[S.campaign])return null;
  const chapter=S.round,entry=journeyChapters(journeyLength(S))[chapter-1],story=entry?.story||12;

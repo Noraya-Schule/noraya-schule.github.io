@@ -25,7 +25,7 @@ function cardRewardDescription(t,space){t=type({id:t.id,lv:1});return `<span cla
 
 function recoverDefeat(){
  S.gold+=6;S.pathChoice=null;refreshOffers();S.freeReroll=true;
- // Hearts make the recovery finite. Upgrade one weakest active card, never erase losses.
+ // Recovery is limited by hearts and upgrades the weakest active card.
  let u=S.team.filter(x=>x&&x.lv<3).sort((a,b)=>a.lv-b.lv||type(a).atk-type(b).atk)[0];
  if(u)u.lv++;
  S.recovery={chapter:S.round,unit:u?type(u).name:null,level:u?.lv};

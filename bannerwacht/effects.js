@@ -62,8 +62,7 @@ const CARD_FX={
  boneseer:['Todesblick','🧿','#c7a4ee','ray',3],
  gravekeeper:['Knochenwall','🪦','#ded1b9','ring',5]
 };
-// Campaign NPCs use independent IDs; resolve their visual identity separately
-// from combat stats, and retain an animation for future unknown card IDs.
+// Campaign NPCs have their own IDs and visuals; unknown IDs get a fallback animation.
 const BOSS_FX={
  boss_crown:['Kronenstoß','♛','#ffd47d','ram',3],
  boss_rift:['Risslanze','ϟ','#a7deff','zigzag',5],

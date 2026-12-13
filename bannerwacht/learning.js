@@ -1,4 +1,4 @@
-// Guided training uses the real board, shop, battles and rewards, with a separate save.
+// Guided tutorial on the real board, shop and battles, with its own save.
 let lesson=null,helpWasPaused=false;
 function learningDialog(){let d=$('learningDialog');if(!d){d=document.createElement('dialog');d.id='learningDialog';d.className='learning-dialog';document.body.append(d);d.addEventListener('cancel',e=>{e.preventDefault();closeLearning()})}return d}
 function openLearning(){const d=learningDialog();if(!d.open){helpWasPaused=paused;d.showModal()}paused=true;clearTimeout(timer);timer=null;return d}
