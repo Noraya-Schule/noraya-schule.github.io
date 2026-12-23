@@ -99,6 +99,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--c)}.wert{font-size:1
 [hidden]{display:none!important}
 textarea{font:inherit;color:inherit;display:block;width:100%;max-width:860px;border:2px solid var(--ink);border-radius:8px;padding:.6rem .8rem;font-size:max(16px,1em);background:#fff;resize:vertical}
 .kl{font-size:.9rem;color:var(--grau)}.anfang{background:var(--bein);border-radius:8px;padding:.5rem .8rem}fieldset{border:2px solid var(--linie);border-radius:10px;margin:1rem 0;padding:.4rem 1rem;max-width:860px}legend{font-weight:650;padding:0 .4rem}.haken{display:flex;gap:.7rem;align-items:center;min-height:44px}.haken input{flex:none;width:24px;height:24px;accent-color:var(--gut)}
+.thema .saalkopf{position:relative;isolation:isolate;overflow:hidden;background:var(--c);padding-bottom:2.3rem}.thema .saalkopf .wrap{position:relative}.wandbild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 62%}.mitwand::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 62%,#000) 0 30%,color-mix(in srgb,var(--c) 45%,#0007) 68%,#0002)}.mitwand .wrap{z-index:2}.mitwand .wrap>svg{display:none}.mitwand h2,.mitwand p{text-shadow:0 1px 4px #000b;max-width:34rem}.thema .saalkopf .zeile button{background:#0009}.thema .saalkopf .zeile button:hover{background:#000c}.thema .saalkopf .tonb[aria-pressed=true]{background:var(--akz);color:#23122a;border-color:#23122a}.nv{background:#0009;border-radius:8px;padding:.35rem .7rem}.thema .schritte{background:#0009;border-radius:8px;padding:.5rem .6rem}.thema .schritte li{width:clamp(13px,1.9vw,24px)}.thema .zeile,.thema .rechts{gap:.45rem!important}.thema .zeile button{padding-inline:.7rem}
+.kante{position:absolute;left:0;bottom:-1px;z-index:1;width:100%!important;height:26px!important;fill:var(--blatt);display:block!important}
+.thema .blatt{position:relative;margin-top:-2px;isolation:isolate;background:var(--blatt)}.thema .blatt::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);opacity:.1;-webkit-mask:var(--muster) 0 0/170px;mask:var(--muster) 0 0/170px;pointer-events:none}
+.thema .karte{position:relative;isolation:isolate;overflow:hidden;border-color:var(--c);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#0000)}.thema .karte::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);opacity:.18;-webkit-mask:var(--zeichen) right 6px top 6px/92px no-repeat;mask:var(--zeichen) right 6px top 6px/92px no-repeat;pointer-events:none}
+.thema .fach{background:color-mix(in srgb,var(--c) 14%,var(--blatt))}.thema .aus,.thema .hilfe>details,.thema fieldset{background:color-mix(in srgb,#fff 72%,var(--blatt))}.thema .luecke:not(.akt1,.ok,.no){background:var(--bein)}.thema button:hover:not(:disabled,.haupt,.ziel,.chip.ok,.chip.no,.grab button,.rinde button){background:var(--hover)}.thema .haupt:hover:not(:disabled){background:color-mix(in srgb,var(--c) 70%,#000)}.thema .reihe .slot{background:#fff6}
+@media(max-width:620px){.thema .karte::after{-webkit-mask-position:left 14px bottom 6px;mask-position:left 14px bottom 6px;-webkit-mask-size:50px;mask-size:50px}.mitwand::before{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#000d),color-mix(in srgb,var(--c) 45%,#0008))}}
 .lesen{display:none}.stimme .lesen{display:inline-block}.saalkopf .rechts{display:flex;gap:.7rem;align-items:center}.raum.s2,.raum.s2:hover{background:linear-gradient(#0000 78%,#0003 78%),radial-gradient(circle at 50% 0,#fff3,#fff0 65%),color-mix(in srgb,var(--c) 86%,#1a0b1e)}.raum.s1,.raum.s1:hover{background:linear-gradient(#0000 78%,#0003 78%),radial-gradient(circle at 50% 0,#fff2,#fff0 65%),color-mix(in srgb,var(--c) 71%,#1a0b1e)}
 #erg section{border-top:2px solid var(--linie);padding:.7rem 0}#erg h4{margin:0;font-size:1.1rem}.st{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}.st .sterne{font-size:1.1rem}.eig{white-space:pre-line;overflow-wrap:anywhere;border-left:4px solid var(--akz);padding-left:.8rem}#druck{display:none}
 @media print{html,body,body.d3{background:#fff;color:#000;overflow:visible;font-size:11pt}body>*{display:none!important}body>#druck{display:block!important}#druck h1{font-size:20pt}#druck h2{font-size:14pt;margin:.2em 0 .8em}#druck section{border-top:1px solid #999;padding:.5em 0;break-inside:avoid}#druck h4{margin:0}#druck p{max-width:none;margin:.3em 0}#druck .sterne{color:#000;font-size:12pt}#druck .kl{color:#444}.name span{display:inline-block;width:38%;border-bottom:1px solid #000;margin-right:1em;height:1.4em;vertical-align:bottom}}
@@ -111,9 +117,10 @@ textarea{font:inherit;color:inherit;display:block;width:100%;max-width:860px;bor
 .stufen button{background:var(--bein);border:4px solid var(--bein);border-radius:12px;padding:1rem 1.2rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1rem 1rem;align-items:center}
 .stufen button:hover{background:var(--akz);border-color:var(--akz)}.stufen b{font:700 3.6rem/1 "Avenir Next Condensed","Bahnschrift","Arial Narrow",sans-serif;grid-row:span 2}.stufen span{font-weight:650;line-height:1.3}.stufen small{font-size:.9rem}
 #start label{display:flex;gap:.7rem;align-items:center;min-height:44px;width:fit-content;margin-top:1rem}#start input{width:24px;height:24px;accent-color:var(--akz)}
-#start .klein{font-size:.9rem}#start .wege a{color:var(--bein);display:inline-block;padding:8px 0}#start .klein button{background:transparent;color:var(--bein);border-color:var(--bein)}
+#hoer{position:fixed;z-index:30;top:4rem;right:12px;max-width:92vw;background:#1a0b20f2;color:var(--bein);border:2px solid var(--akz);border-radius:999px;padding:.4rem 1rem;font-size:.95rem;font-weight:600;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;pointer-events:none}#hoer.da{opacity:1;visibility:visible}
+#start .klein{font-size:.9rem}#start .wege a{color:var(--bein);display:inline-block;padding:8px 0}#start .klein a{color:var(--bein)}#start .klein button{background:transparent;color:var(--bein);border-color:var(--bein)}
 #hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:14px}#hud button,#stick{pointer-events:auto}
-#hud .ob,#hud .un{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#hud .ob span{background:#1a0b20d9;border-radius:8px;padding:.5rem .8rem;font-weight:600}#hud .ob button{background:#1a0b20d9;color:var(--bein);border-color:var(--bein)}#hud .ob button:hover{background:var(--nacht2)}#hud .ob i{flex:1}#hud #lamp[aria-pressed=true],#hud .tonb[aria-pressed=true]{background:var(--akz);color:var(--ink);border-color:var(--ink)}
+#hud .ob,#hud .un{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#hud .ob span{background:#1a0b20d9;border-radius:8px;padding:.5rem .8rem;font-weight:600}#hud .ob button{background:#1a0b20d9;color:var(--bein);border-color:var(--bein)}#hud .ob button:hover:not([aria-pressed=true]){background:var(--nacht2)}#hud .ob i{flex:1}#hud #lamp[aria-pressed=true],#hud .tonb[aria-pressed=true]{background:var(--akz);color:var(--ink);border-color:var(--ink)}
 @media(max-width:480px){#hud{padding:10px}#hud .ob{gap:5px;font-size:.88rem}#hud .ob span,#hud .ob button{padding:.4rem .5rem}}
 #hud .un{justify-content:center;flex-direction:column}#hud .haupt{background:var(--akz);color:var(--ink);border-color:var(--ink);font-size:1.1rem}#hud .haupt:hover{background:#ffd35c}
 #tipp{margin:0;background:#1a0b20d9;border-radius:8px;padding:.5rem .9rem;text-align:center}#tipp:empty{display:none}
@@ -123,6 +130,7 @@ textarea{font:inherit;color:inherit;display:block;width:100%;max-width:860px;bor
 .d3 #app .saalkopf svg{display:none}.d3 #app .blatt{min-height:100%}
 .d3 .arme{gap:.4rem}
 #plan,#lies,#erg{border:0;border-radius:12px;background:var(--bein);color:var(--ink);padding:16px;width:min(94vw,34rem);max-height:92vh;overflow:auto}#plan::backdrop,#erg::backdrop,#lies::backdrop{background:#0b0710cc}#lies p{white-space:pre-line;font-size:1.1rem;line-height:1.55;margin:.6em 0}
+#lader{border:0;background:none;color:var(--bein);width:min(88vw,30rem);text-align:center}#lader::backdrop{background:#1a0b20}#lader h2{font-size:clamp(1.4rem,5vw,2rem);margin:0 0 1rem}#ladew{height:18px;border:2px solid var(--bein);border-radius:11px;overflow:hidden}#balken{display:block;height:100%;width:0;background:var(--akz);transition:width .3s}#ladez{margin:.5rem 0 0;font-weight:650;font-variant-numeric:tabular-nums}#lahm{margin-top:1.2rem}#lahm p{margin:0 0 .8rem}
 #planr{display:grid;grid-template-columns:minmax(0,1fr) clamp(34px,9vw,64px) minmax(0,1fr);margin:.8rem 0;border:5px solid #2b2a27;border-radius:2px;background:#e4d5b3}#planr .raum{min-height:74px;width:100%;padding:.45rem .7rem;border:3px solid #2b2a27;border-radius:0;justify-content:flex-start;margin:0}#planr .raum:focus-visible{outline-offset:-6px}#planr .ganz{grid-area:1/1/2/4}#planr .ganz .raum{text-align:center;align-items:center}#planr .mo{position:absolute;right:.4rem;bottom:.35rem;width:46px;opacity:.38}#planr .raum.an .mo{opacity:.85}#planr .halle{grid-area:2/2/7/3;display:grid;place-items:center;color:#2b2a27;font-weight:600;background:linear-gradient(#b0803c,#6d8a4e,#3e6f86) center/5px 94% no-repeat,#e4d5b3}#planr .halle span{writing-mode:vertical-rl;transform:rotate(180deg);background:#e4d5b3;padding:.5rem 0}#planr .foy{grid-area:7/1/8/4;margin:0;padding:.5rem;text-align:center;background:#f7efdd;color:#2b2a27;border-top:3px solid #2b2a27}
 .buehne{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .grab.mit3d>svg{display:none}.grab.mit3d button{background:transparent;border-color:transparent}.grab.mit3d button:hover:not(:disabled){background:#fff3}
@@ -138,10 +146,12 @@ textarea{font:inherit;color:inherit;display:block;width:100%;max-width:860px;bor
 <section id="hud" aria-label="Rundgang" hidden><div class="ob"><span id="hell"></span><span id="hsaal" hidden></span><span id="hniv"></span><i></i><button id="lamp" aria-pressed="true" aria-label="Taschenlampe" title="Taschenlampe an oder aus (Taste T)">Lampe <b>an</b></button><button id="tonb" class="tonb" aria-pressed="false" title="Geräusche an oder aus (Taste M)">Ton <b>aus</b></button><button id="planb">Plan</button><button id="men3">Menü</button></div>
 <div class="un"><p id="tipp"></p><button class="haupt" id="los3" hidden></button><button id="hin" hidden></button><button id="lesb" hidden></button></div><div id="stick" aria-hidden="true"><i></i></div></section>
 <main id="app" hidden></main>
+<div id="hoer" aria-hidden="true"></div>
 <section id="start"><div class="wrap"><h1 tabindex="-1">Nacht im Evolutionsmuseum</h1><p>Morgen ist Eröffnung, doch der Strom ist ausgefallen. Geh mit der Taschenlampe durch elf dunkle Säle. An jedem Exponat wartet eine Aufgabe. Löst du sie, geht dort das Licht an. Je mehr Sterne, desto heller.</p>
 <h2>Wähle zuerst deinen Schwierigkeitsgrad</h2><div class="stufen"><button data-start="G"><b>G</b><span>mit Hilfekarten und Wortspeicher</span><small id="stG"></small></button><button data-start="E"><b>E</b><span>mit zusätzlichen, schwierigeren Aufgaben</span><small id="stE"></small></button></div>
 <label><input type="checkbox" id="mit3" checked> 3D-Rundgang (ausschalten, wenn das Gerät ruckelt)</label><p id="no3" role="status"></p>
-<div class="klein"><p>Ohne Anmeldung und ohne Namen. Niveau, Sterne und deine Antworten auf die Leitfragen werden nur in diesem Browser gespeichert. An einem geteilten Gerät löschst du sie am Ende.</p><button id="weg">Spielstand löschen</button> <span id="wegok" role="status"></span><p>3D-Scans: Smithsonian Open Access (CC0). Pflanzen, Feuerstelle, Bücher, Laptop und Oberflächen: Poly Haven (CC0). Vorlesestimme: Thorsten Müller (Thorsten-Voice, CC0), am Computer erzeugt. Lebende Tiere, Pflanzenzweig, Ammoniten, Gestein, Spuren, Gehirn und Holzspeere sind nachgebaute Modelle. Schädel und Skelette der Menschen sind aus Schimpansen-Scans umgeformt. Die Bilder auf den Aufgabenkarten zeigen diese Modelle oder sind gezeichnet. Farben ausgestorbener Tiere sind Vermutungen.</p><p class="wege"><a href="../naturwissenschaften.html">Alle Lernspiele</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></div></div></section>
+<div class="klein"><p>Ohne Anmeldung und ohne Namen. Niveau, Sterne und deine Antworten auf die Leitfragen werden nur in diesem Browser gespeichert. An einem geteilten Gerät löschst du sie am Ende.</p><button id="weg">Spielstand löschen</button> <span id="wegok" role="status"></span><p>3D-Scans: Smithsonian Open Access (CC0). Pflanzen, Feuerstelle, Bücher, Laptop und Oberflächen: Poly Haven (CC0). Vorlesestimme: Thorsten Müller (Thorsten-Voice, CC0), am Computer erzeugt. Lebende Tiere, Pflanzenzweig, Ammoniten, Gestein, Spuren, Gehirn und Holzspeere sind nachgebaute Modelle. Schädel und Skelette der Menschen sind aus Schimpansen-Scans umgeformt. Die Bilder auf den Aufgabenkarten zeigen diese Modelle oder sind gezeichnet. Farben ausgestorbener Tiere sind Vermutungen.</p><p class="wege"><a href="../naturwissenschaften.html">Alle Lernspiele</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p><details><summary>Quellen der Geräusche</summary><p>Echte Aufnahmen, gekürzt, in der Lautstärke angepasst und als MP3 gespeichert. Die Fassungen von Seefrosch, Feldgrille und Spechten stehen unter derselben Lizenz wie ihre Vorlage.</p><ul><li>Pferd (Wiehern): <a href="https://commons.wikimedia.org/wiki/File:Segregation-of-information-about-emotional-arousal-and-valence-in-horse-whinnies-srep09989-s2.oga" target="_blank" rel="noopener">Briefer, Maigrot, Mandel, Freymond, Bachmann, Hillmann</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Pferde (Galopp): <a href="https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg" target="_blank" rel="noopener">Freesound Community</a>, CC0</li><li>Feuerstein: <a href="https://commons.wikimedia.org/wiki/File:Flintstone.ogg" target="_blank" rel="noopener">hokuspokus, PDSounds</a>, gemeinfrei</li><li>Donner: <a href="https://commons.wikimedia.org/wiki/File:Thunder.ogg" target="_blank" rel="noopener">Bidgee</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a></li><li>Seefrosch: <a href="https://commons.wikimedia.org/wiki/File:Marsh_frog_(Pelophylax_ridibundus)_call.ogg" target="_blank" rel="noopener">Llivermore</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Rabe: <a href="https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Common_Raven_-_001.mp3" target="_blank" rel="noopener">National Park Service, David Restivo</a>, gemeinfrei</li><li>Delfin: <a href="https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals" target="_blank" rel="noopener">NOAA, Northeast Fisheries Science Center, Passive Acoustics Branch, Tutr_multisound_NOAA_PAGroup_03</a></li><li>Feldgrille: <a href="https://commons.wikimedia.org/wiki/File:Gryllus_campestris_02_(HS).ogg" target="_blank" rel="noopener">Harald Süpfle</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>Grünspecht: <a href="https://commons.wikimedia.org/wiki/File:Picus_viridis_-_European_Green_Woodpecker_XC542203.mp3" target="_blank" rel="noopener">Benoît Van Hecke, XC542203</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Grauspecht: <a href="https://commons.wikimedia.org/wiki/File:Picus_canus_-_Grey-headed_Woodpecker_XC501791.mp3" target="_blank" rel="noopener">Hannu Varkki, XC501791</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Schimpanse: <a href="https://commons.wikimedia.org/wiki/File:Pant-hoot_call_made_by_a_male_chimpanzee.ogg" target="_blank" rel="noopener">Pawel Fedurek und andere</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Lagerfeuer: <a href="https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg" target="_blank" rel="noopener">Work With Sounds / Werstas</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Schreibmaschine: <a href="https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg" target="_blank" rel="noopener">Work With Sounds / Konrad Gutkowski</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a></li></ul></details></div></div></section>
+<dialog id="lader" aria-labelledby="ladeh"><h2 id="ladeh">Das Museum wird geladen …</h2><div id="ladew" role="progressbar" aria-labelledby="ladeh" aria-valuemin="0" aria-valuemax="100"><i id="balken"></i></div><p id="ladez" aria-hidden="true"></p><div id="lahm" hidden><p role="status">Das Laden dauert gerade etwas länger. Du kannst warten oder ohne 3D-Rundgang starten. Die Aufgaben sind dieselben.</p><button id="ohne3">Ohne 3D starten</button></div></dialog>
 <dialog id="lies" aria-labelledby="liest"><h3 id="liest"></h3><div id="liesx"></div><button id="liesv" class="lesen">Vorlesen</button> <button id="liesz">Schließen</button></dialog>
 <dialog id="plan" aria-labelledby="planh"><h3 id="planh">Museumsplan</h3><p>Tippe auf einen Saal, um dorthin zu gehen.</p><div id="planr"></div><div class="akt"><button id="wdh" class="haupt" hidden></button><button id="ergb">Ergebnisblatt</button><button id="planz">Schließen</button></div></dialog>
 <dialog id="erg" aria-labelledby="ergh"><h3 id="ergh">Ergebnisblatt</h3><div id="ergx"></div><div class="akt"><button id="ergd" class="haupt">Drucken oder als PDF sichern</button><button id="ergz">Schließen</button></div><p class="kl">Deinen Namen trägst du nach dem Drucken von Hand ein.</p></dialog>
@@ -359,7 +369,10 @@ function backe(g) { // Teile gleichen Materials zusammenfassen: weniger Zeichena
 }
 
 // ---------- Nachladen: Dateien liegen als Skripte daneben und kommen erst bei Bedarf, bei einem Fehler gibt es einen zweiten Versuch ----------
-const skript = (u, noch = 1) => new Promise((ok, nein) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = () => noch ? setTimeout(() => skript(u, noch - 1).then(ok, nein), 700) : nein(new Error(u)); document.head.append(s); });
+// Lade zählt mit, damit der Ladebalken weiß, wie weit es ist. kb = gepackte Größe je Datei, setzt bauen.js ein
+const Lade = { kb: {"modelle/ammonit.js":351,"modelle/archaeo.js":526,"modelle/arme.js":248,"modelle/fuesse.js":137,"modelle/giraffen.js":616,"modelle/ichthy.js":500,"modelle/kaefer.js":28,"modelle/kultur.js":186,"modelle/pferde.js":1127,"modelle/schaedel_drei.js":1266,"modelle/schale_einzeln.js":77,"modelle/schichten.js":474,"modelle/skelette.js":881,"modelle/spechte.js":855,"modelle/st_bohrkern.js":224,"modelle/st_eier.js":157,"modelle/st_fischsaurier.js":200,"modelle/st_fluegel.js":51,"modelle/st_gehirn.js":240,"modelle/st_ginkgo.js":129,"modelle/st_grabung.js":244,"modelle/st_haidelfin.js":309,"modelle/st_krebs.js":29,"modelle/st_libelle.js":88,"modelle/st_qualle.js":93,"modelle/st_quasten.js":141,"modelle/st_relief.js":177,"modelle/st_schaedel.js":678,"modelle/st_skelett.js":366,"modelle/st_speer.js":26,"modelle/st_spur.js":284,"modelle/st_stromatolith.js":318,"modelle/st_urpferd.js":210,"modelle/st_zaehne.js":101,"scan/bock.js":470,"scan/boulder.js":714,"scan/buecher.js":287,"scan/diademodon.js":359,"scan/diplocaulus.js":288,"scan/farn.js":62,"scan/fels.js":204,"scan/feuer.js":214,"scan/f_gestein.js":145,"scan/f_holz.js":160,"scan/f_marmor.js":54,"scan/f_mauer.js":132,"scan/f_rinde.js":284,"scan/f_sand.js":88,"scan/f_schnee.js":54,"scan/hirsch.js":426,"scan/hoplo.js":321,"scan/kiefer.js":139,"scan/laptop.js":205,"scan/mammut.js":1132,"scan/mammutzahn.js":292,"scan/megalodon.js":205,"scan/menisco.js":324,"scan/muschel.js":264,"scan/oberschenkel.js":32,"scan/platte.js":760,"scan/pracht.js":294,"scan/pteranodon.js":233,"scan/seelilie.js":500,"scan/smilodon.js":114,"scan/stamm.js":338,"scan/stumpf.js":409,"scan/thrinaxodon.js":386,"scan/topf1.js":329,"scan/topf2.js":122,"scan/triceratops.js":1455,"scan/trilo1.js":300,"scan/trilo2.js":285,"scan/wal.js":480,"bilder/s1.js":123,"bilder/s10.js":104,"bilder/s11.js":116,"bilder/s2.js":131,"bilder/s3.js":153,"bilder/s4.js":216,"bilder/s5.js":100,"bilder/s6.js":93,"bilder/s7.js":148,"bilder/s8.js":189,"bilder/s9.js":182,"bilder/w0.js":107,"bilder/w1.js":409,"bilder/w10.js":295,"bilder/w11.js":191,"bilder/w2.js":121,"bilder/w3.js":232,"bilder/w4.js":295,"bilder/w5.js":138,"bilder/w6.js":88,"bilder/w7.js":519,"bilder/w8.js":336,"bilder/w9.js":395,"gltf.js":24,"three.min.js":168}, soll: 0, da: 0, offen: 0 };
+const skript = u => { const g = Lade.kb[u] || 50, fertig = () => { Lade.da += g; }; Lade.soll += g; const p = skript_(u); p.then(fertig, fertig); return p; };
+const skript_ = (u, noch = 1) => new Promise((ok, nein) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = () => noch ? setTimeout(() => skript_(u, noch - 1).then(ok, nein), 700) : nein(new Error(u)); document.head.append(s); });
 // Gegenstück zu schrumpfen.js: gzip auspacken und die Zahlen aus den Unterschieden wieder zusammensetzen
 async function auspacken(text) {
   const roh = atob(text), e = new Uint8Array(roh.length); for (let i = 0; i < e.length; i++) e[i] = roh.charCodeAt(i);
@@ -369,7 +382,7 @@ async function auspacken(text) {
   for (const [o, l] of h.R) { b.set(q.subarray(p, p + l), o); p += l; }
   return [b, h.k];
 }
-const lager = (ordner, bau) => { const p = {}, da = {}, roh = {}; return { da, roh, hole: n => p[n] ||= skript(`${ordner}/${n}.js`).then(() => { const d = roh[n]; delete roh[n]; return auspacken(d); }).then(d => bau(...d)).then(x => da[n] = x).catch(e => { p[n] = null; throw e; }) }; };
+const lager = (ordner, bau) => { const p = {}, da = {}, roh = {}; return { da, roh, hole: n => { if (p[n]) return p[n]; Lade.offen++; const q = p[n] = skript(`${ordner}/${n}.js`).then(() => { const d = roh[n]; delete roh[n]; return auspacken(d); }).then(d => bau(...d)).then(x => da[n] = x).catch(e => { p[n] = null; throw e; }); const zu = () => { Lade.offen--; }; q.then(zu, zu); return q; } }; };
 const EXPO_DATEI = ['pferde', 'ammonit', 'schichten', 'ichthy', 'archaeo', 'arme', 'giraffen', 'spechte', 'skelette', 'schaedel_drei', 'kultur'];
 const Modelle = {
   ...lager('modelle', b => new Promise((ok, nein) => new T3.GLTFLoader().parse(b.buffer, '', ok, nein))),
@@ -1200,6 +1213,7 @@ function Welt(host) {
     g.add(kiste(mat3('#4a3b32', { roughness: .7 }), 0, .43, -.2, 1.7, .1, .5), kiste(mat3('#4d3526', { roughness: .6 }), 0, .36, -.2, 1.76, .05, .54), kiste(schwarz, -.65, .17, -.2, .05, .34, .42), kiste(schwarz, .65, .17, -.2, .05, .34, .42)); stelle(s.kz[k - 1], g, k % 2 ? 'topf1' : 'topf2', 1.45, 0, -.45, { h: k % 2 ? 1.6 : 1.2, glanz: .4 });
   }
   // Säle erst einrichten, wenn man in die Nähe kommt, und zwar in kleinen Schritten über mehrere Bilder verteilt
+  let nur = -1; // beim Laden mit Ziel zuerst nur diesen Saal einrichten
   let klein = false; Promise.all(['fuesse', 'kaefer', 'schale_einzeln'].map(n => Modelle.hole(n))).catch(() => { }).then(() => { klein = true; });
   const weiter = (s, ms) => { const t = performance.now(); do { const q = s.bauteile.next(); if (q.done) s.bauteile = null; else if (q.value) break; } while (s.bauteile && performance.now() - t < ms); [s.z, s.gz, ...s.kz].forEach(z_setz); };
   const ausstatten = (s, ganz) => { if (!s.g) s.bauteile = einrichten(s); if (s.bauteile) weiter(s, ganz ? 1e9 : 0); };
@@ -1303,7 +1317,7 @@ function Welt(host) {
     return (x, z, r) => um * (ax * (z - P.z) - az * (x - P.x)) > -r && um * (bx * (z - P.z) - bz * (x - P.x)) < r; };
   const imTuerbild = s => { if (!s.stuecke) return; const k = s.i === saal_ ? () => true : keil(s); for (const [o, x, z, r] of s.stuecke) o.visible = k(x, z, r); };
   const winkel = a => Math.atan2(Math.sin(a), Math.cos(a));
-  let zuletzt = 0, takt = 0, bild = 0, lampeAn = true, tritt = 0, tafelD = 9; // Abstand zur angeschauten Tafel: nah dran leuchtet die Lampe schwächer, sonst überstrahlt sie den Text
+  let zuletzt = 0, takt = 0, bild = 0, lampeAn = true, tafelD = 9; // Abstand zur angeschauten Tafel: nah dran leuchtet die Lampe schwächer, sonst überstrahlt sie den Text
   function rechne(dt, t) {
     if (modus === 'gehen') {
       if (tasten.dl) P.g += 1.9 * dt; if (tasten.dr) P.g -= 1.9 * dt;
@@ -1313,7 +1327,6 @@ function Welt(host) {
     } else if (modus === 'start') { P.g = Math.sin(t * .00022) * .22 * (bewegt ? 1 : 0); }
     const hier = wo(P.x, P.z); saal_ = typeof hier === 'number' ? hier : -1;
     if (modus === 'tafel') { const p = fokus, s = p.s; P.x += (p.vor.x - P.x) * Math.min(1, dt * 5); P.z += (p.vor.z - P.z) * Math.min(1, dt * 5); P.g += winkel(blick(p.ex.x, p.ex.z) - P.g) * Math.min(1, dt * 6); P.n += (p.n - P.n) * Math.min(1, dt * 5); if (bewegt) { if (p.k) { if (s.ko[p.k]) s.ko[p.k].rotation.y = Math.sin(t * .0005) * .12; } else if (s.dreh) s.dreh.rotation.y = s.grund + Math.sin(t * .00045) * .75; } }
-    { const q = Math.floor(schritt_ / 4.4); if (q !== tritt) { tritt = q; if (modus === 'gehen') Ton.schritt(typeof hier !== 'number'); } }
     // Blick, Taschenlampe
     cam.position.set(P.x, 1.68 + (bewegt ? Math.sin(schritt_) * .028 : 0), P.z); cam.rotation.set(P.n, P.g, 0);
     const d = V(0, 0, -1).applyEuler(cam.rotation); lampe.position.copy(cam.position).add(V(.28 * Math.cos(P.g), -.25, -.28 * Math.sin(P.g))); lampe.target.position.copy(cam.position).addScaledVector(d, 6);
@@ -1321,7 +1334,7 @@ function Welt(host) {
     zonen.forEach(z => { if (Math.abs(z.soll - z.ist) < .004) { if (z.ist !== z.soll) { z.ist = z.soll; z_setz(z); } return; } z.ist += (z.soll - z.ist) * Math.min(1, dt * 2.2); const e = z.ist, fl = bewegt && z.soll > e && z.soll - e > .25 && Math.sin(t * .045) > .55 ? .35 : 1; z.ist = e * fl; z_setz(z); z.ist = e; });
     const z = saal_ >= 0 ? saele[saal_] : null, hell = z ? (lokal(z, P.x, P.z)[1] > -5.2 ? z.z.ist : Math.max(z.gz.ist, 1.25 * Math.max(...z.pl.slice(1).filter(p => Math.hypot(P.x - p.vor.x, P.z - p.vor.z) < 3).map(p => p.z.ist > .3 ? p.z.ist : .5 * p.z.ist), 0))) : hier === 'f' ? foyer.ist : gang[Math.max(0, Math.min(4, Math.floor(-P.z / ABST)))].ist, [la, lb] = z ? lokal(z, P.x, P.z) : [0, 0], [zx, zz] = z ? welt(z, 0, lb > -4.6 ? 1.2 : Math.max(-16.5, lb)) : [0, P.z]; raumlicht.position.set(zx, 4, zz); raumlicht.intensity += (hell * (z ? 15 : 24) - raumlicht.intensity) * Math.min(1, dt * 4); strahler(dt); { const h2 = 1 + 1.9 * (z ? Math.min(1, Math.max(0, hell - .4) / .6) : 0); grundlicht.intensity += (h2 - grundlicht.intensity) * Math.min(1, dt * 3); grundlicht.color.lerpColors(kalt, warm, Math.min(1, (grundlicht.intensity - 1) / 1.9)); } { const n = hier === 'g' ? Math.min(...[1, 2, 3, 4].map(k => Math.abs(P.z + k * ABST))) : 9; const li = lampeAn ? (95 - 62 * Math.min(1, hell)) * (n < 4.5 ? .30 + .70 * Math.max(0, n - 2.6) / 1.9 : 1) * (tafelD < 2.6 ? Math.max(.3, tafelD / 2.6) ** 1.3 : 1) : 0; lampe.intensity = Math.abs(li - lampe.intensity) < .4 ? li : lampe.intensity + (li - lampe.intensity) * Math.min(1, dt * 16); }
     // nur Säle in der Nähe bauen und zeigen
-    const nahe = takt++ % 8 === 0; if (nahe) { let neu = 0; fern.forEach(([g, z]) => g.visible = saal_ < 0 && Math.abs(P.z - z) < 24); mammut.visible = saal_ < 0 && P.z > -16; saele.forEach(s => { const e = s.weite = dist(s); if (e < 19 && S.niv) { if (s.g && s.niv !== S.niv) weg_(s); if (!s.g && !neu && (e < 12 || takt > 40)) { ausstatten(s); neu = 1; } } else if (e > 27 && s.g) weg_(s); s.fell?.forEach(o => { o.visible = e < 10; }); }); }
+    const nahe = takt++ % 8 === 0; if (nahe) { let neu = 0; fern.forEach(([g, z]) => g.visible = saal_ < 0 && Math.abs(P.z - z) < 24); mammut.visible = saal_ < 0 && P.z > -16; saele.forEach(s => { const e = s.weite = dist(s); if (e < 19 && S.niv && (nur < 0 || nur === s.i)) { if (s.g && s.niv !== S.niv) weg_(s); if (!s.g && !neu && (e < 12 || takt > 40)) { ausstatten(s); neu = 1; } } else if (e > 27 && s.g) weg_(s); s.fell?.forEach(o => { o.visible = e < 10; }); }); }
     cam.updateMatrixWorld(); blickfeld.setFromProjectionMatrix(sicht4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const raus = saal_ < 0 ? () => true : blickfeld.intersectsBox(saele[saal_].tuer.box) ? keil(saele[saal_]) : () => false;
     saele.forEach(s => { const da = s.i === saal_ || durchblick(s) && raus(s.tuer.m.x, s.tuer.m.z, 1.9), voll = da && (s.i === saal_ || s.weite < 17 && s.bereit); s.fest.forEach(o => o.visible = o.isMesh ? da : voll); if (s.dreh) s.dreh.visible = voll && (s.gezeigt || s.i === saal_); if (s.g) s.g.visible = voll; if (voll) imTuerbild(s); });
     { const s = saele.find(q => q.bauteile); if (s) weiter(s, 3); if (hoch.length) r.initTexture(hoch.shift()); }
@@ -1340,7 +1353,7 @@ function Welt(host) {
   requestAnimationFrame(schleife);
   new ResizeObserver(versatz).observe(host);
   return {
-    P, stick, saele, optik, info: r.info, vorladen() { [-1, 0, 1].forEach(i => holeWand(i).catch(() => { })); [...Array(11).keys()].map(i => EXPO_DATEI[(Math.max(0, naechster) + i) % 11]).reduce((p, n) => p.then(() => Modelle.hole(n)).catch(() => { }), Promise.resolve()); }, get modus() { return modus; }, get nah() { return nah; }, get saal() { const h = wo(P.x, P.z); return typeof h === 'number' ? h : -1; },
+    P, stick, saele, optik, info: r.info, set nur(i) { nur = i; }, fertig: i => { const l = i >= 0 ? [saele[i]] : saele.filter(s => dist(s) < 12); return l.every(s => s.bereit && s.gezeigt); }, vorladen() { [0, 1].map(i => EXPO_DATEI[(Math.max(0, naechster) + i) % 11]).reduce((p, n) => p.then(() => Modelle.hole(n)).catch(() => { }), Promise.resolve()); }, get modus() { return modus; }, get nah() { return nah; }, get saal() { const h = wo(P.x, P.z); return typeof h === 'number' ? h : -1; },
     start() { modus = 'start'; P.x = 0; P.z = 8.6; P.n = .04; auto = null; versatz(); setzSoll(); },
     gehen(neu) { modus = 'gehen'; for (const k in tasten) tasten[k] = 0; if (neu) { P.x = 0; P.z = 7.6; P.g = P.n = 0; } versatz(); setzSoll(); },
     tafel(i, k = 0) { const p = saele[i].pl[k]; if (Math.hypot(P.x - p.vor.x, P.z - p.vor.z) > 6 || wo(P.x, P.z) !== i || !sicht([P.x, P.z], [p.vor.x, p.vor.z])) { P.x = p.vor.x; P.z = p.vor.z; P.g = blick(p.ex.x, p.ex.z); } fokus = p; auto = null; modus = 'tafel'; takt = 0; if (saele[i].niv !== S.niv) weg_(saele[i]); ausstatten(saele[i], true); versatz(); setzSoll(); },
@@ -1415,9 +1428,9 @@ const Lesen = {
     c.querySelectorAll('p,h2,h3,h4,button,li,div,dt,dd,label,summary,small,.why,.kt').forEach(e => { e.prepend('\n'); e.append('\n'); });
     return c.textContent.replace(/[★☆]/g, '').split('\n').map(z => z.replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim()).filter(z => /[a-zäöü0-9]/i.test(z));
   },
-  stopp() { this.an = null; try { this.q?.stop(); } catch (e) { } this.q = null; try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll('.lesen').forEach(b => { b.textContent = 'Vorlesen'; }); },
+  stopp() { this.an = null; Ton.leise(0); try { this.q?.stop(); } catch (e) { } this.q = null; try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll('.lesen').forEach(b => { b.textContent = 'Vorlesen'; }); },
   async los(b, el) {
-    if (this.an === b) return this.stopp(); this.stopp(); const z = this.text(el), leer = this.text(el, 1); if (!z.length) return; this.an = b; b.textContent = 'Stopp';
+    if (this.an === b) return this.stopp(); this.stopp(); const z = this.text(el), leer = this.text(el, 1); if (!z.length) return; this.an = b; b.textContent = 'Stopp'; Ton.leise(1);
     const lauf = this.lauf = {}, da = () => this.an === b && this.lauf === lauf;
     try { this.c ||= new (window.AudioContext || window.webkitAudioContext)(); this.c.resume(); if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
     const reg = this.c && await Stimme.hole('reg') || {}, wo = s => reg[Stimme.key(s)], st = z.flatMap((t, i) => { let l = Stimme.saetze(t); if (!l.every(wo) && leer[i]) { const m = Stimme.saetze(leer[i]); if (m.every(wo)) l = m; } return l.map((s, k) => [s, k === l.length - 1 ? .42 : .2]); });
@@ -1459,29 +1472,86 @@ function ergebnis() {
   id('plan').close(); if (!id('erg').open) id('erg').showModal(); id('erg').scrollTop = 0;
 }
 
-// Geräusche: im Browser erzeugt, keine Dateien. Anfangs immer aus.
+// Geräusche: echte Aufnahmen aus klang/, geladen erst bei eingeschaltetem Ton. Anfangs immer aus.
 const Ton = {
-  an: false, c: null, wo: null, uhr: 0,
-  // je Ort: Filterfrequenz, Lautstärke, Schwankung (Hz), Einzelgeräusch
-  orte: { '-1': [180, .05, .05], 0: [520, .10, .13], 1: [160, .05, .05, 'tropf'], 2: [90, .16, .04], 3: [650, .13, .16], 4: [900, .03, .1, 'vogel'], 5: [240, .12, .08], 6: [560, .11, .14, 'vogel'], 7: [800, .05, .1, 'vogel'], 8: [1100, .03, .1, 'grille'], 9: [300, .05, .1, 'feuer'], 10: [220, .06, .03] },
-  bau() {
-    const c = this.c = new (window.AudioContext || window.webkitAudioContext)(), b = this.b = c.createBuffer(1, c.sampleRate * 3, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    this.aus = c.createGain(); this.aus.gain.value = 1.8; const k = c.createDynamicsCompressor(); this.aus.connect(k); k.connect(c.destination);
-    const r = c.createBufferSource(); r.buffer = b; r.loop = true; this.f = c.createBiquadFilter(); this.f.type = 'lowpass'; this.f.frequency.value = 180; this.g = c.createGain(); this.g.gain.value = 0; const h = c.createGain(); h.gain.value = .7; this.l = c.createOscillator(); this.l.frequency.value = .1; const t = c.createGain(); t.gain.value = .3; this.l.connect(t); t.connect(h.gain); r.connect(this.f); this.f.connect(h); h.connect(this.g); this.g.connect(this.aus); r.start(); this.l.start();
+  an: false, c: null, wo: null, uhr: 0, q: null, dran: {}, zuletzt: {}, p: {}, roh: {},
+  // je Saal: [Aufnahme in klang/, was man hört]
+  orte: {
+    0: [['wiehern', 'ein Pferd, das wiehert'], ['galopp', 'galoppierende Pferde']],
+    1: [['feuerstein', 'Schläge auf Feuerstein']],
+    2: [['donner', 'ein Gewitter']],
+    3: [['frosch', 'einen Seefrosch']],
+    4: [['rabe', 'einen Raben']],
+    5: [['delfin', 'einen Delfin']],
+    6: [['grille', 'eine Feldgrille']],
+    7: [['gruenspecht', 'einen Grünspecht'], ['grauspecht', 'einen Grauspecht']],
+    8: [['schimpanse', 'einen Schimpansen']],
+    9: [['feuer', 'ein Lagerfeuer']],
+    10: [['schreibmaschine', 'eine Schreibmaschine']]
   },
   schalte() {
-    if (!this.c) try { this.bau(); } catch (e) { return; } this.an = !this.an; document.querySelectorAll('.tonb').forEach(b => { b.setAttribute('aria-pressed', this.an); b.querySelector('b').textContent = this.an ? 'an' : 'aus'; });
-    if (this.an) { this.c.resume(); const w = this.wo; this.wo = null; this.ort(w ?? -1); } else { this.c.suspend(); clearTimeout(this.uhr); }
+    if (!this.c) try { this.c = new (window.AudioContext || window.webkitAudioContext)(); this.aus = this.c.createGain(); this.aus.connect(this.c.destination); } catch (e) { return; }
+    this.an = !this.an; document.querySelectorAll('.tonb').forEach(b => { b.setAttribute('aria-pressed', this.an); b.querySelector('b').textContent = this.an ? 'an' : 'aus'; });
+    if (this.an) { this.c.resume(); try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { } this.zuletzt = {}; this.plan(); if (!this.orte[this.wo]) this.sag('Ton an. Geräusche gibt es in den Sälen.'); } else { clearTimeout(this.uhr); this.halt(); this.sag(''); this.c.suspend(); }
   },
-  ort(i) { if (i === this.wo) return; this.wo = i; if (!this.an) return; const o = this.orte[i] || [180, 0, .05], t = this.c.currentTime; this.f.frequency.setTargetAtTime(o[0], t, .6); this.g.gain.setTargetAtTime(o[1] * 2.2, t, .6); this.l.frequency.setTargetAtTime(o[2], t, .6); clearTimeout(this.uhr); if (o[3]) this.einzeln(o[3]); },
-  einzeln(n) { this.uhr = setTimeout(() => { if (!this.an || document.hidden) return this.an && this.einzeln(n); const r = Math.random;
-    if (n === 'tropf') this.piep(1300 + r() * 500, 700, .09, .05); else if (n === 'feuer') this.zisch(1800 + r() * 2500, .02 + r() * .03, .05 + r() * .1); else if (n === 'grille') for (let k = 0; k < 4; k++) this.piep(4200, 4150, .035, .012, k * .06); else { const f = 2200 + r() * 1300; for (let k = 0; k < 2 + r() * 3; k++) this.piep(f + r() * 500, f + r() * 900, .08, .018, k * .13); }
-    this.einzeln(n); }, n === 'feuer' ? 60 + Math.random() * 420 : n === 'grille' ? 700 + Math.random() * 900 : 2200 + Math.random() * 5200); },
-  piep(a, b, d, g, w = 0) { const c = this.c, t = c.currentTime + w, o = c.createOscillator(), h = c.createGain(); o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + d); h.gain.setValueAtTime(0, t); h.gain.linearRampToValueAtTime(g, t + .008); h.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(h); h.connect(this.aus); o.start(t); o.stop(t + d + .02); },
-  zisch(f, d, g, w = 0) { const c = this.c, t = c.currentTime + w, s = c.createBufferSource(), q = c.createBiquadFilter(), h = c.createGain(); s.buffer = this.b; q.type = 'bandpass'; q.frequency.value = f; q.Q.value = 1.1; h.gain.setValueAtTime(g, t); h.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(q); q.connect(h); h.connect(this.aus); s.start(t, Math.random() * 2.5, d + .05); },
-  schritt(stein) { if (!this.an) return; this.zisch((stein ? 420 : 210) * (.9 + Math.random() * .2), stein ? .09 : .12, stein ? .5 : .8); if (stein) this.zisch(1700, .03, .12); },
-  licht(n) { if (!this.an) return; this.zisch(2600, .03, .35); [392, 523, 784].slice(0, n).forEach((f, k) => this.piep(f, f, .5, .07, .12 + k * .13)); }
+  ort(i) { if (i === this.wo) return; this.wo = i; if (this.an) { this.halt(); this.sag(''); this.plan(); } },
+  // Beim Betreten einmal, danach nur ab und zu; wer gleich wiederkommt, hört es nicht sofort noch einmal
+  plan() { clearTimeout(this.uhr); if (!this.orte[this.wo]) return; const her = (Date.now() - (this.zuletzt[this.wo] || 0)) / 1000, warte = d => { this.uhr = setTimeout(async () => { if (!document.hidden && !Lesen.an) await this.spiel(this.wo); if (this.an) warte(30 + Math.random() * 25); }, d * 1000); }; warte(Math.max(1.2, 25 - her)); },
+  hole(n) { return this.p[n] ||= skript(`klang/${n}.js`).catch(() => { this.p[n] = null; }); },
+  async spiel(n) {
+    const l = this.orte[n], uhr = this.uhr, [k, was] = l[(this.dran[n] || 0) % l.length]; await this.hole(n); if (!this.roh[k]) return;
+    try { if (typeof this.roh[k] === 'string') { const r = atob(this.roh[k]), u = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); this.roh[k] = await new Promise((ok, nein) => this.c.decodeAudioData(u.buffer, ok, nein)); } } catch (e) { this.fehler = e; return; }
+    if (!this.an || this.wo !== n || this.uhr !== uhr || Lesen.an) return; this.halt(); const q = this.q = this.c.createBufferSource(); q.buffer = this.roh[k]; q.connect(this.aus); q.start(); this.dran[n] = (this.dran[n] || 0) + 1; this.zuletzt[n] = Date.now(); this.sag(`Du hörst ${was}.`);
+  },
+  halt() { try { this.q?.stop(); } catch (e) { } this.q = null; },
+  sag(t) { const e = id('hoer'); clearTimeout(this.weg); if (t) { const b = [...document.querySelectorAll('.tonb')].map(b => b.getBoundingClientRect()).find(b => b.width && b.bottom > 0); e.style.top = (b ? b.bottom + 8 : 10) + 'px'; e.textContent = t; } e.classList.toggle('da', !!t); if (t) this.weg = setTimeout(() => e.classList.remove('da'), 5000); },
+  // Kurzer Dreiklang, wenn eine Aufgabe gelöst ist: je Stern ein Ton
+  licht(n) { if (!this.an) return; const c = this.c; [392, 523, 784].slice(0, n).forEach((f, k) => { const t = c.currentTime + .12 + k * .13, o = c.createOscillator(), h = c.createGain(); o.frequency.value = f; h.gain.setValueAtTime(0, t); h.gain.linearRampToValueAtTime(.12, t + .01); h.gain.exponentialRampToValueAtTime(.0001, t + .5); o.connect(h); h.connect(this.aus); o.start(t); o.stop(t + .52); }); },
+  leise(ja) { if (ja && this.q) { this.halt(); this.sag(''); } }
 };
+window.KLANG = d => { Object.assign(Ton.roh, d); };
+// ---------- Gestaltung der Aufgabenkarten je Saal: Papier, Karte, Schrift, Muster (Maske, einfarbig), Kante unter dem Wandbild ----------
+const THEMA = (() => {
+  const zf = n => { let s = n * 7919 + 13; return () => (s = s * 16807 % 2147483647) / 2147483647; }, um = (x, y, w, g, s) => `<g transform="translate(${x} ${y}) rotate(${w}) scale(${g})">${s}</g>`, L = (d, b = 3) => `<path d="${d}" fill="none" stroke="#000" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round"/>`, F = d => `<path d="${d}"/>`;
+  const huf = F('M-13 13C-20-16 20-16 13 13L6 14C10-6-10-6-6 14z'), gras = L('M0 0Q-2-16-12-24M0 0Q0-18 1-32M0 0Q3-15 13-22M-4 0Q-9-8-18-12M4 0Q9-9 19-13', 2.5);
+  const spirale = (() => { let p = '', r = ''; for (let a = 0; a <= 5.6 * Math.PI; a += .15) { const q = 1.7 * Math.exp(.15 * a), x = q * Math.cos(a), y = q * Math.sin(a); p += `${p ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; if (a > 11.2) r += `M${x.toFixed(1)} ${y.toFixed(1)}L${(x * .62).toFixed(1)} ${(y * .62).toFixed(1)}`; } return L(p, 2.5) + L(r, 1.6); })();
+  const trilobit = L('M0-22C15-22 16-12 15-6H-15C-16-12-15-22 0-22zM-14-2H14M-14 4H14M-13 10H13M-11 16H11M-8 22H8M-5-6V24M5-6V24', 2.3), feder = L('M0 34Q4 0 0-36', 2.4) + F('M1-38C16-22 14 4 3 22L2 8L-1 24C-13 6-13-20 1-38z').replace('/>', ' opacity=".55"/>');
+  const welle = y => L(`M0 ${y}q10-11 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0`, 2.6), schicht = (y, b) => L(`M0 ${y}Q40 ${y - 13} 80 ${y}T160 ${y}`, b), knochen = F('M-26-5C-33-13-42-4-35 0C-42 4-33 13-26 5L26 5C33 13 42 4 35 0C42-4 33-13 26-5z');
+  const kaefer = F('M0-20C9-20 9-12 8-10H-8C-9-12-9-20 0-20zM-1-8V20C-13 18-14-4-9-8zM1-8V20C13 18 14-4 9-8z') + L('M-11-4L-20-10M-12 4H-22M-11 11L-19 18M11-4L20-10M12 4H22M11 11L19 18M-3-20L-9-27M3-20L9-27', 2), baum = L('M0 30V8M0 14L-14-2M0 8L12-8M-14-2L-22-16M-14-2L-8-18M12-8L4-22M12-8L22-20', 2.6);
+  const blatt = L('M0 30V-24M0 14L11 5M0 14L-11 5M0 2L10-7M0 2L-10-7M0-9L6-15M0-9L-6-15', 1.8) + L('M0-28C20-14 17 10 0 20C-17 10-20-14 0-28z', 2.4), fichte = F('M0-34L10-16H5L15 0H8L19 18H3V28H-3V18H-19L-8 0H-15L-5-16H-10z');
+  const fuss = F('M-6-8C-13 2-6 12-7 22C-8 34 8 35 8 22C8 10 13 4 10-8C7-16-1-15-6-8z') + [[-7, -17, 4.6], [0, -21, 3.6], [6, -20, 3.2], [11, -17, 2.8], [14, -12, 2.4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+  const hand = F('M-11-2C-13 14-7 22 1 22C10 22 13 12 12-2z') + L('M-9 0L-13-20M-2-2L-3-26M5-2L7-24M11 2L17-15M-11 12L-23 2', 6.5), speer = L('M-34 0H26', 2.4) + F('M24-5L40 0L24 5z');
+  const zahnrad = L('M14 0A14 14 0 1 1-14 0A14 14 0 1 1 14 0M5 0A5 5 0 1 1-5 0A5 5 0 1 1 5 0', 2.6) + L('M0-15V-20M0 15V20M15 0H20M-15 0H-20M11-11L14-14M-11-11L-14-14M11 11L14 14M-11 11L-14 14', 5), buch = L('M0-12C-8-18-20-17-26-14V14C-20 11-8 10 0 16C8 10 20 11 26 14V-14C20-17 8-18 0-12zM0-12V16M-20-6Q-12-8-6-4M-20 2Q-12 0-6 4M20-6Q12-8 6-4M20 2Q12 0 6 4', 2.3), leiter = L('M0 80H34L50 64H84M160 80H130L114 96H96', 2.2) + '<circle cx="88" cy="64" r="4.5"/><circle cx="92" cy="96" r="4.5"/>';
+  const gitter = L('M0 0H160M0 40H160M0 80H160M0 120H160M0 0V160M40 0V160M80 0V160M120 0V160', 1), linien = L('M0 20H160M0 52H160M0 84H160M0 116H160M0 148H160', 1.2);
+  // Papier, Karte, Schrift, Muster, Zeichen auf der Karte, Kante
+  const T = [
+    ['#f8edd6', '#f6dcb4', '#341a0e', um(40, 46, -20, .95, huf) + um(74, 26, -16, .95, huf) + um(120, 90, 0, 1, gras) + um(36, 140, 0, .8, gras) + um(132, 140, 24, .7, huf), huf, 'gras'],
+    ['#e6eff1', '#cde1e8', '#0f2e3d', um(44, 44, 0, 1.15, spirale) + um(122, 60, 20, .85, trilobit) + um(112, 128, 190, .75, spirale) + um(34, 126, -24, .7, trilobit), spirale, 'fels'],
+    ['#f2e9f1', '#e4d0e2', '#2f1838', schicht(20, 5) + schicht(48, 2) + schicht(72, 8) + schicht(104, 3) + schicht(130, 6) + schicht(152, 1.5), spirale, 'huegel'],
+    ['#e4f1ec', '#c6e5db', '#0b322e', welle(24) + welle(38) + um(44, 88, 12, .8, trilobit.replace(/.*/, L('M-24 0C-10-16 10-14 20 0C10 14-10 16-24 0zM20 0L32-11V11zM-12-2h1M-4-11L4-20 10-9M-2 12L6 18 8 9', 2.5))) + welle(130) + um(120, 84, 0, .8, gras), L('M-24 0C-10-16 10-14 20 0C10 14-10 16-24 0zM20 0L32-11V11zM-12-2h1M-4-11L4-20 10-9M-2 12L6 18 8 9', 2.8), 'welle'],
+    ['#f8eee0', '#f4d8d0', '#3b1220', um(42, 46, 28, .95, feder) + um(118, 58, -32, .75, feder) + um(66, 126, 74, .8, feder) + um(134, 132, 12, .6, feder), feder, 'fels'],
+    ['#eaeef7', '#d2dcf2', '#17224a', gitter + um(46, 50, -32, .85, knochen) + um(114, 112, 24, .85, knochen), knochen, 'welle'],
+    ['#f7f0d8', '#eedfac', '#33280a', linien + um(38, 56, -14, .9, kaefer) + um(116, 46, 0, .95, baum) + um(120, 124, 22, .8, kaefer) + um(40, 128, 0, .75, baum), kaefer, 'papier'],
+    ['#ebf2e1', '#d0e4bb', '#1c3011', um(42, 46, -28, .95, blatt) + um(116, 42, 0, .9, fichte) + um(118, 124, 34, .85, blatt) + um(40, 126, 0, .75, fichte), fichte, 'wald'],
+    ['#f2eae0', '#e0cdb7', '#2f1d12', um(36, 52, 12, .85, fuss) + um(66, 26, 12, .85, `<g transform="scale(-1 1)">${fuss}</g>`) + um(122, 78, 40, .85, blatt) + um(40, 128, -40, .7, blatt) + um(112, 138, 12, .75, fuss), fuss, 'laub'],
+    ['#f8e6d4', '#f1c9a2', '#3a1a08', um(42, 48, -10, 1, hand) + um(118, 56, 14, .8, `<g transform="scale(-1 1)">${hand}</g>`) + um(60, 112, -18, .9, speer) + um(124, 128, -6, .7, hand), hand, 'fels'],
+    ['#e8eff6', '#c8def0', '#0e2a41', leiter + um(40, 34, 0, .95, zahnrad) + um(116, 30, 0, .85, buch) + um(44, 128, 0, .85, buch) + um(120, 134, 0, .75, zahnrad), zahnrad, 'stadt']
+  ];
+  const kante = { // Umriss der Papierkante, 1200 × 40
+    gras(r) { let d = ''; for (let x = 0; x < 1200;) { const b = 3 + r() * 4, h = 8 + r() * 26, n = r() * 8 - 4; d += `L${x.toFixed(0)} 36L${(x + b / 2 + n).toFixed(0)} ${(36 - h).toFixed(0)}L${(x + b).toFixed(0)} 36`; x += b; } return d; },
+    fels(r) { let d = ''; for (let x = 0; x < 1210; x += 14 + r() * 34) d += `L${x.toFixed(0)} ${(12 + r() * 20).toFixed(0)}`; return d; },
+    papier(r) { let d = ''; for (let x = 0; x < 1206; x += 5 + r() * 9) d += `L${x.toFixed(0)} ${(26 + r() * 7).toFixed(0)}`; return d; },
+    huegel() { let d = ''; for (let x = 0; x <= 1200; x += 20) d += `L${x} ${(22 + 9 * Math.sin(x / 95) + 5 * Math.sin(x / 41)).toFixed(1)}`; return d; },
+    welle() { let d = ''; for (let x = 0; x <= 1200; x += 6) { const u = x / 60 % 1; d += `L${x} ${(33 - 15 * Math.pow(Math.abs(Math.sin(u * Math.PI)), .7)).toFixed(1)}`; } return d; },
+    wald(r) { let d = ''; for (let x = 0; x < 1200;) { const b = 13 + r() * 13, h = 14 + r() * 20, m = x + b / 2; d += `L${x.toFixed(0)} 37L${(m - b * .2).toFixed(1)} ${(37 - h * .5).toFixed(1)}L${(m - b * .3).toFixed(1)} ${(37 - h * .5).toFixed(1)}L${m.toFixed(1)} ${(37 - h).toFixed(1)}L${(m + b * .3).toFixed(1)} ${(37 - h * .5).toFixed(1)}L${(m + b * .2).toFixed(1)} ${(37 - h * .5).toFixed(1)}L${(x + b).toFixed(0)} 37`; x += b * .8; } return d; },
+    laub(r) { let d = 'L0 28'; for (let x = 0; x < 1200;) { const b = 14 + r() * 22; d += `a${(b / 2).toFixed(1)} ${(b / 2.4).toFixed(1)} 0 0 1 ${b.toFixed(1)} 0`; x += b; } return d; },
+    stadt(r) { let d = ''; for (let x = 0; x < 1200;) { const b = 12 + r() * 26, y = 6 + r() * 26; d += `L${x.toFixed(0)} ${y.toFixed(0)}L${(x + b).toFixed(0)} ${y.toFixed(0)}`; x += b; } return d; }
+  };
+  const uri = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`, stil = document.createElement('style');
+  stil.textContent = T.map(([p, k, i, m, z, e], n) => { const g = SAAL[n].c, svg = (b, s) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b}">${s}</svg>`;
+    return `.t${n}{--c:${g};--blatt:${p};--bein:${k};--ink:${i};--grau:color-mix(in srgb,${i} 74%,${p});--linie:color-mix(in srgb,${g} 45%,${p});--hover:${k};--muster:${uri(svg('0 0 160 160', m))};--zeichen:${uri(svg('-46 -46 92 92', z))}}`; }).join('\n'); document.head.append(stil);
+  return { kante: n => { const r = zf(n + 1); return `<svg class="kante" viewBox="0 0 1200 40" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 41${kante[T[n][5]](r)}L1200 41z"/></svg>`; } };
+})();
 // ---------- Zeichnungen (einfache Silhouetten, viewBox 0 0 160 100) ----------
 const svg = (s, vb = '0 0 160 100') => `<svg viewBox="${vb}" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
 const ammon = () => { // logarithmische Spirale mit Rippen
@@ -1534,7 +1604,7 @@ const schnitt = i => S.st[S.niv + i], einzeln = i => S.au[S.niv + i] ||= [], ste
 
 function start() {
   const fertig = SAAL.filter((_, i) => schnitt(i)).length;
-  document.title = 'Nacht im Evolutionsmuseum';
+  document.title = 'Nacht im Evolutionsmuseum'; if (!d3()) Ton.ort(-1);
   app.innerHTML = `<div class="wrap"><header class="top"><div class="kopf"><div><h1 tabindex="-1">Museumsplan</h1><p>Stromausfall vor der Eröffnung! Löse die Aufgaben, dann geht im Saal das Licht wieder an.</p></div>
   <div class="akt" style="margin:0"><span>Niveau ${S.niv}</span><button id="erg2">Ergebnisblatt</button>${Runde.liste().length ? `<button id="wdh2">${Runde.liste().length} Aufgaben verbessern</button>` : ''}<button class="tonb" aria-pressed="${Ton.an}">Ton <b>${Ton.an ? 'an' : 'aus'}</b></button><button id="men">Startbildschirm</button></div></div></header>
   <svg class="dach" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80L500 4L1000 80z" fill="#f6ecd9"/><path d="M150 80L500 26L850 80z" fill="#43224a"/></svg>
@@ -1548,8 +1618,10 @@ function start() {
 function saal() {
   const s = SAAL[ort - 1], n = S.niv ? aufg(s).length : 0; holeBilder(ort - 1);
   document.title = `Saal ${ort}: ${s.n}`;
-  app.innerHTML = `<div style="--c:${s.c}"><div class="saalkopf"><div class="wrap"><div class="zeile"><button id="zur">${d3() ? 'Zurück ins Museum' : 'Zum Museumsplan'}</button>${schritt && schritt <= n ? `<ol class="schritte" aria-label="Aufgabe ${schritt} von ${n}">${Array.from({ length: n }, (_, i) => `<li class="${i + 1 === schritt ? 'j' : geloest(ort - 1, i) ? 'd' : ''}"></li>`).join('')}</ol>` : ''}<span class="rechts"><button class="lesen">Vorlesen</button>${S.niv ? 'Niveau ' + S.niv : ''}</span></div>
+  if (!d3()) Ton.ort(ort - 1);
+  app.innerHTML = `<div class="thema t${ort - 1}"><div class="saalkopf"><img class="wandbild" alt="" hidden>${THEMA.kante(ort - 1)}<div class="wrap"><div class="zeile"><button id="zur">${d3() ? 'Zurück ins Museum' : 'Zum Museumsplan'}</button>${schritt && schritt <= n ? `<ol class="schritte" aria-label="Aufgabe ${schritt} von ${n}">${Array.from({ length: n }, (_, i) => `<li class="${i + 1 === schritt ? 'j' : geloest(ort - 1, i) ? 'd' : ''}"></li>`).join('')}</ol>` : ''}<span class="rechts"><button class="lesen">Vorlesen</button><button class="tonb" aria-pressed="${Ton.an}" title="Geräusche an oder aus (Taste M)">Ton <b>${Ton.an ? 'an' : 'aus'}</b></button>${S.niv ? `<span class="nv">Niveau ${S.niv}</span>` : ''}</span></div>
   <div><h2 tabindex="-1">${ort}. ${s.n}</h2><p>${s.f}</p></div>${ART[s.art]()}</div></div><div class="blatt"><div class="wrap" id="blatt"></div></div></div>`;
+  { const k = app.querySelector('.wandbild'); holeWand(ort - 1).then(o => { k.src = o.b.m.src; k.hidden = false; k.parentNode.classList.add('mitwand'); }).catch(() => { }); } app.querySelector('.tonb').onclick = () => Ton.schalte();
   app.querySelector('#zur').onclick = () => { location.hash = ''; };
   const el = app.querySelector('#blatt'); Lesen.stopp(); { const b = app.querySelector('.lesen'); b.onclick = () => Lesen.los(b, el); }
   if (!schritt) {
@@ -1827,12 +1899,29 @@ addEventListener('visibilitychange', () => { if (Ton.an) document.hidden ? Ton.c
 addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]') && d3() && gestartet && ort) location.hash = ''; });
 
 // ---------- Startbildschirm: zuerst der Schwierigkeitsgrad ----------
-let kann3 = true; const laden = skript('three.min.js').then(() => skript('gltf.js')).then(() => true, () => false).then(da => {
-  try { if (!da) throw 0; T3 = THREE; id('welt').hidden = false; W = Welt(id('welt')); if (!gestartet) W.start(); W.vorladen(); } catch (e) { kann3 = false; W = null; id('welt').hidden = true; id('mit3').checked = false; id('mit3').disabled = true; id('no3').textContent = 'Dieses Gerät kann die 3D-Ansicht nicht zeigen. Das Spiel läuft in der Übersicht.'; }
-});
-function menue() { gestartet = false; Runde.l = null; Lesen.stopp(); Ton.ort(-2); id('start').hidden = false; id('hud').hidden = true; app.hidden = true; standText(); if (W) { id('welt').hidden = false; W.start(); } id('start').querySelector('h1').focus({ preventScroll: true }); }
+let kann3 = true, da3 = false; const laden = skript('three.min.js').then(() => skript('gltf.js')).then(() => { da3 = true; }, () => { }).then(() => { if (!gestartet || d3()) baue3(); });
+function baue3() {
+  if (W || !kann3) return; try { if (!da3) throw 0; T3 = THREE; id('welt').hidden = false; W = Welt(id('welt')); if (!gestartet) W.start(); } catch (e) { kann3 = false; W = null; id('welt').hidden = true; id('mit3').checked = false; id('mit3').disabled = true; id('no3').textContent = 'Dieses Gerät kann die 3D-Ansicht nicht zeigen. Das Spiel läuft in der Übersicht.'; }
+}
+// Ladebalken: bleibt, bis Eingang oder gewählter Saal fertig geladen und aufgebaut sind. Die übrigen Säle kommen erst bei Bedarf.
+const Lader = {
+  nr: 0, uhr: 0, p: 0, seit: 0, letzt: 0, stand: -1, ruhe: 0,
+  auf() { this.zu(); this.p = 0; this.stand = -1; this.ruhe = 0; this.seit = this.letzt = performance.now(); id('lahm').hidden = true; this.zeig(0); if (!id('lader').open) id('lader').showModal(); this.uhr = setInterval(() => this.schau(), 100); return this.nr; },
+  zu() { clearInterval(this.uhr); this.uhr = 0; if (W) W.nur = -1; if (id('lader').open) id('lader').close(); return ++this.nr; },
+  zeig(p) { this.p = Math.max(this.p, p); const n = Math.round(this.p * 100); id('balken').style.width = n + '%'; id('ladew').setAttribute('aria-valuenow', n); id('ladez').textContent = n + ' %'; },
+  warte() { this.schau(); },
+  schau() {
+    const t = performance.now(); if (Lade.da !== this.stand) { this.stand = Lade.da; this.letzt = t; }
+    this.zeig(Math.min(.99, Lade.da / Math.max(Lade.soll, 12000))); if (t - this.seit > 8000) id('lahm').hidden = false;
+    if (!gestartet || !W) return; W.nur = ort - 1; this.ruhe = !Lade.offen && Lade.da >= Lade.soll && W.fertig(ort - 1) ? this.ruhe + 1 : 0;
+    if (this.ruhe > 3 || t - this.letzt > 25000) { this.zeig(1); this.zu(); W.vorladen(); (ort ? app.querySelector('#fr') || app.querySelector('h2') : null)?.focus({ preventScroll: true }); }
+  }
+};
+id('lader').addEventListener('cancel', e => e.preventDefault());
+id('ohne3').onclick = () => { id('mit3').checked = false; wahl(S.niv); };
+function menue() { Lader.zu(); gestartet = false; Runde.l = null; Lesen.stopp(); Ton.ort(-2); id('start').hidden = false; id('hud').hidden = true; app.hidden = true; standText(); if (W) { id('welt').hidden = false; W.start(); } id('start').querySelector('h1').focus({ preventScroll: true }); }
 function standText() { ['G', 'E'].forEach(n => { const z = SAAL.filter((_, i) => S.st[n + i]).length; id('st' + n).textContent = z ? `Bisher ${z} von 11 Sälen hell` : 'Noch kein Saal gelöst'; }); }
-async function wahl(n) { S.niv = n; merke(); const will = id('mit3').checked; if (will && !W && kann3) { id('no3').textContent = 'Das Museum wird aufgebaut …'; await laden; } gestartet = true; document.body.classList.toggle('d3', will && !!W); id('start').hidden = true; W?.licht(); hud.alt = ''; route(); }
+async function wahl(n) { S.niv = n; merke(); const will = id('mit3').checked && kann3, nr = will ? Lader.auf() : Lader.zu(); if (will && !W) { await laden; if (nr !== Lader.nr) return; baue3(); } gestartet = true; document.body.classList.toggle('d3', will && !!W); id('start').hidden = true; W?.licht(); hud.alt = ''; route(); d3() ? Lader.warte() : Lader.zu(); }
 id('start').querySelectorAll('[data-start]').forEach(b => b.onclick = () => wahl(b.dataset.start));
 id('weg').onclick = () => { S = { niv: S.niv, st: {}, au: {}, tx: {} }; merke(); standText(); W?.licht(); id('wegok').textContent = 'Gelöscht.'; };
 
