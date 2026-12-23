@@ -96,6 +96,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--c)}.wert{font-size:1
 .stand{border:2px solid var(--ink);background:#fdf3d8;border-radius:10px;padding:.8rem 1rem;margin:1.2rem 0;max-width:860px}.stand ul{margin:.4rem 0 0;padding-left:1.2rem}
 .raum .sterne{color:#ffd35c;font-size:1.4rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}
+textarea{font:inherit;color:inherit;display:block;width:100%;max-width:860px;border:2px solid var(--ink);border-radius:8px;padding:.6rem .8rem;font-size:max(16px,1em);background:#fff;resize:vertical}
+.kl{font-size:.9rem;color:var(--grau)}.anfang{background:var(--bein);border-radius:8px;padding:.5rem .8rem}fieldset{border:2px solid var(--linie);border-radius:10px;margin:1rem 0;padding:.4rem 1rem;max-width:860px}legend{font-weight:650;padding:0 .4rem}.haken{display:flex;gap:.7rem;align-items:center;min-height:44px}.haken input{flex:none;width:24px;height:24px;accent-color:var(--gut)}
+.lesen{display:none}.stimme .lesen{display:inline-block}.saalkopf .rechts{display:flex;gap:.7rem;align-items:center}.raum.s2,.raum.s2:hover{background:linear-gradient(#0000 78%,#0003 78%),radial-gradient(circle at 50% 0,#fff3,#fff0 65%),color-mix(in srgb,var(--c) 86%,#1a0b1e)}.raum.s1,.raum.s1:hover{background:linear-gradient(#0000 78%,#0003 78%),radial-gradient(circle at 50% 0,#fff2,#fff0 65%),color-mix(in srgb,var(--c) 71%,#1a0b1e)}
+#erg section{border-top:2px solid var(--linie);padding:.7rem 0}#erg h4{margin:0;font-size:1.1rem}.st{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}.st .sterne{font-size:1.1rem}.eig{white-space:pre-line;overflow-wrap:anywhere;border-left:4px solid var(--akz);padding-left:.8rem}#druck{display:none}
+@media print{html,body,body.d3{background:#fff;color:#000;overflow:visible;font-size:11pt}body>*{display:none!important}body>#druck{display:block!important}#druck h1{font-size:20pt}#druck h2{font-size:14pt;margin:.2em 0 .8em}#druck section{border-top:1px solid #999;padding:.5em 0;break-inside:avoid}#druck h4{margin:0}#druck p{max-width:none;margin:.3em 0}#druck .sterne{color:#000;font-size:12pt}#druck .kl{color:#444}.name span{display:inline-block;width:38%;border-bottom:1px solid #000;margin-right:1em;height:1.4em;vertical-align:bottom}}
 #welt{position:fixed;inset:0;background:#0b0710}#welt canvas{display:block}
 .d3{overflow:hidden}
 #start{position:fixed;inset:0;overflow:auto;display:grid;align-items:center;background:linear-gradient(90deg,#1a0b20f2 0,#1a0b20c9 45%,#1a0b2055)}
@@ -107,7 +112,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--c)}.wert{font-size:1
 #start label{display:flex;gap:.7rem;align-items:center;min-height:44px;width:fit-content;margin-top:1rem}#start input{width:24px;height:24px;accent-color:var(--akz)}
 #start .klein{font-size:.9rem}#start .wege a{color:var(--bein);display:inline-block;padding:8px 0}#start .klein button{background:transparent;color:var(--bein);border-color:var(--bein)}
 #hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:14px}#hud button,#stick{pointer-events:auto}
-#hud .ob,#hud .un{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#hud .ob span{background:#1a0b20d9;border-radius:8px;padding:.5rem .8rem;font-weight:600}#hud .ob button{background:#1a0b20d9;color:var(--bein);border-color:var(--bein)}#hud .ob button:hover{background:var(--nacht2)}#hud .ob i{flex:1}#hud #lamp[aria-pressed=true]{background:var(--akz);color:var(--ink);border-color:var(--ink)}
+#hud .ob,#hud .un{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#hud .ob span{background:#1a0b20d9;border-radius:8px;padding:.5rem .8rem;font-weight:600}#hud .ob button{background:#1a0b20d9;color:var(--bein);border-color:var(--bein)}#hud .ob button:hover{background:var(--nacht2)}#hud .ob i{flex:1}#hud #lamp[aria-pressed=true],#hud .tonb[aria-pressed=true]{background:var(--akz);color:var(--ink);border-color:var(--ink)}
 @media(max-width:480px){#hud{padding:10px}#hud .ob{gap:5px;font-size:.88rem}#hud .ob span,#hud .ob button{padding:.4rem .5rem}}
 #hud .un{justify-content:center;flex-direction:column}#hud .haupt{background:var(--akz);color:var(--ink);border-color:var(--ink);font-size:1.1rem}#hud .haupt:hover{background:#ffd35c}
 #tipp{margin:0;background:#1a0b20d9;border-radius:8px;padding:.5rem .9rem;text-align:center}#tipp:empty{display:none}
@@ -116,7 +121,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--c)}.wert{font-size:1
 .d3 #app{position:fixed;right:0;top:0;bottom:0;width:62%;overflow:auto;background:var(--papier);box-shadow:-10px 0 40px #000a}
 .d3 #app .saalkopf svg{display:none}.d3 #app .blatt{min-height:100%}
 .d3 .arme{gap:.4rem}
-#plan,#lies{border:0;border-radius:12px;background:var(--bein);color:var(--ink);padding:16px;width:min(94vw,34rem);max-height:92vh;overflow:auto}#plan::backdrop,#lies::backdrop{background:#0b0710cc}#lies p{white-space:pre-line;font-size:1.1rem;line-height:1.55;margin:.6em 0}
+#plan,#lies,#erg{border:0;border-radius:12px;background:var(--bein);color:var(--ink);padding:16px;width:min(94vw,34rem);max-height:92vh;overflow:auto}#plan::backdrop,#erg::backdrop,#lies::backdrop{background:#0b0710cc}#lies p{white-space:pre-line;font-size:1.1rem;line-height:1.55;margin:.6em 0}
 #planr{display:grid;grid-template-columns:minmax(0,1fr) clamp(34px,9vw,64px) minmax(0,1fr);margin:.8rem 0;border:5px solid #2b2a27;border-radius:2px;background:#e4d5b3}#planr .raum{min-height:74px;width:100%;padding:.45rem .7rem;border:3px solid #2b2a27;border-radius:0;justify-content:flex-start;margin:0}#planr .raum:focus-visible{outline-offset:-6px}#planr .ganz{grid-area:1/1/2/4}#planr .ganz .raum{text-align:center;align-items:center}#planr .mo{position:absolute;right:.4rem;bottom:.35rem;width:46px;opacity:.38}#planr .raum.an .mo{opacity:.85}#planr .halle{grid-area:2/2/7/3;display:grid;place-items:center;color:#2b2a27;font-weight:600;background:linear-gradient(#b0803c,#6d8a4e,#3e6f86) center/5px 94% no-repeat,#e4d5b3}#planr .halle span{writing-mode:vertical-rl;transform:rotate(180deg);background:#e4d5b3;padding:.5rem 0}#planr .foy{grid-area:7/1/8/4;margin:0;padding:.5rem;text-align:center;background:#f7efdd;color:#2b2a27;border-top:3px solid #2b2a27}
 .buehne{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .grab.mit3d>svg{display:none}.grab.mit3d button{background:transparent;border-color:transparent}.grab.mit3d button:hover:not(:disabled){background:#fff3}
@@ -129,15 +134,17 @@ input[type=range]{width:100%;height:44px;accent-color:var(--c)}.wert{font-size:1
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="welt" aria-hidden="true" hidden></div>
-<section id="hud" aria-label="Rundgang" hidden><div class="ob"><span id="hell"></span><span id="hsaal" hidden></span><span id="hniv"></span><i></i><button id="lamp" aria-pressed="true" aria-label="Taschenlampe" title="Taschenlampe an oder aus (Taste T)">Lampe <b>an</b></button><button id="planb">Plan</button><button id="men3">Menü</button></div>
+<section id="hud" aria-label="Rundgang" hidden><div class="ob"><span id="hell"></span><span id="hsaal" hidden></span><span id="hniv"></span><i></i><button id="lamp" aria-pressed="true" aria-label="Taschenlampe" title="Taschenlampe an oder aus (Taste T)">Lampe <b>an</b></button><button id="tonb" class="tonb" aria-pressed="false" title="Geräusche an oder aus (Taste M)">Ton <b>aus</b></button><button id="planb">Plan</button><button id="men3">Menü</button></div>
 <div class="un"><p id="tipp"></p><button class="haupt" id="los3" hidden></button><button id="hin" hidden></button><button id="lesb" hidden></button></div><div id="stick" aria-hidden="true"><i></i></div></section>
 <main id="app" hidden></main>
-<section id="start"><div class="wrap"><h1 tabindex="-1">Nacht im Evolutionsmuseum</h1><p>Morgen ist Eröffnung, doch der Strom ist ausgefallen. Geh mit der Taschenlampe durch elf dunkle Säle. An jedem Exponat wartet eine Aufgabe. Löst du sie, geht dort das Licht an.</p>
+<section id="start"><div class="wrap"><h1 tabindex="-1">Nacht im Evolutionsmuseum</h1><p>Morgen ist Eröffnung, doch der Strom ist ausgefallen. Geh mit der Taschenlampe durch elf dunkle Säle. An jedem Exponat wartet eine Aufgabe. Löst du sie, geht dort das Licht an. Je mehr Sterne, desto heller.</p>
 <h2>Wähle zuerst deinen Schwierigkeitsgrad</h2><div class="stufen"><button data-start="G"><b>G</b><span>mit Hilfekarten und Wortspeicher</span><small id="stG"></small></button><button data-start="E"><b>E</b><span>mit zusätzlichen, schwierigeren Aufgaben</span><small id="stE"></small></button></div>
 <label><input type="checkbox" id="mit3" checked> 3D-Rundgang (ausschalten, wenn das Gerät ruckelt)</label><p id="no3" role="status"></p>
-<div class="klein"><p>Ohne Anmeldung und ohne Namen. Gespeichert werden nur Niveau und Sterne, und zwar nur in diesem Browser.</p><button id="weg">Spielstand löschen</button> <span id="wegok" role="status"></span><p>3D-Scans: Smithsonian Open Access (CC0). Pflanzen, Feuerstelle, Bücher, Laptop und Oberflächen: Poly Haven (CC0). Lebende Tiere, Pflanzenzweig, Ammoniten, Gestein, Spuren, Gehirn und Holzspeere sind nachgebaute Modelle. Schädel und Skelette der Menschen sind aus Schimpansen-Scans umgeformt. Die Bilder auf den Aufgabenkarten zeigen diese Modelle oder sind gezeichnet. Farben ausgestorbener Tiere sind Vermutungen.</p><p class="wege"><a href="../naturwissenschaften.html">Alle Lernspiele</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></div></div></section>
-<dialog id="lies" aria-labelledby="liest"><h3 id="liest"></h3><div id="liesx"></div><button id="liesz">Schließen</button></dialog>
-<dialog id="plan" aria-labelledby="planh"><h3 id="planh">Museumsplan</h3><p>Tippe auf einen Saal, um dorthin zu gehen.</p><div id="planr"></div><button id="planz">Schließen</button></dialog>
+<div class="klein"><p>Ohne Anmeldung und ohne Namen. Niveau, Sterne und deine Antworten auf die Leitfragen werden nur in diesem Browser gespeichert. An einem geteilten Gerät löschst du sie am Ende.</p><button id="weg">Spielstand löschen</button> <span id="wegok" role="status"></span><p>3D-Scans: Smithsonian Open Access (CC0). Pflanzen, Feuerstelle, Bücher, Laptop und Oberflächen: Poly Haven (CC0). Lebende Tiere, Pflanzenzweig, Ammoniten, Gestein, Spuren, Gehirn und Holzspeere sind nachgebaute Modelle. Schädel und Skelette der Menschen sind aus Schimpansen-Scans umgeformt. Die Bilder auf den Aufgabenkarten zeigen diese Modelle oder sind gezeichnet. Farben ausgestorbener Tiere sind Vermutungen.</p><p class="wege"><a href="../naturwissenschaften.html">Alle Lernspiele</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></div></div></section>
+<dialog id="lies" aria-labelledby="liest"><h3 id="liest"></h3><div id="liesx"></div><button id="liesv" class="lesen">Vorlesen</button> <button id="liesz">Schließen</button></dialog>
+<dialog id="plan" aria-labelledby="planh"><h3 id="planh">Museumsplan</h3><p>Tippe auf einen Saal, um dorthin zu gehen.</p><div id="planr"></div><div class="akt"><button id="wdh" class="haupt" hidden></button><button id="ergb">Ergebnisblatt</button><button id="planz">Schließen</button></div></dialog>
+<dialog id="erg" aria-labelledby="ergh"><h3 id="ergh">Ergebnisblatt</h3><div id="ergx"></div><div class="akt"><button id="ergd" class="haupt">Drucken oder als PDF sichern</button><button id="ergz">Schließen</button></div><p class="kl">Deinen Namen trägst du nach dem Drucken von Hand ein.</p></dialog>
+<div id="druck"></div>
 <script>
 // Inhalte des Lernspiels. Jeder Saal = eine Doppelstunde.
 // kern = beide Niveaus, g = nur G, e = nur E.
@@ -1211,8 +1218,9 @@ function Welt(host) {
   let B = 1, H = 1, pr = Math.min(devicePixelRatio || 1, grob_ ? 1.35 : 1.6), langsam = 0;
   const groesse = () => { B = host.clientWidth || 1; H = host.clientHeight || 1; r.setPixelRatio(pr); r.setSize(B, H); optik.groesse(B * pr, H * pr); cam.aspect = B / H; cam.fov = B < H ? 78 : 66; cam.updateProjectionMatrix(); himmel.px.value = Math.max(.8, H * pr / 900); }; new ResizeObserver(groesse).observe(host); groesse();
   // Licht: Jede gelöste Aufgabe beleuchtet ihr Exponat. Der Weg dazwischen wird mit jeder Lösung heller.
-  const setzSoll = () => { saele.forEach((s, i) => { const n = S.niv ? aufg(SAAL[i]).length : 0, all = schnitt(i) ? 1 : 0, o = n ? offen(i) : -1; let g = 0; for (let k = 0; k < n; k++) { const j = geloest(i, k) ? 1 : 0; g += j; if (k) s.kz[k - 1].soll = j || (k === o ? .16 : .05); if (s.nr?.[k]) { s.nr[k][0].visible = !j; s.nr[k][1].visible = !!j; } } s.z.soll = all || (n && geloest(i, 0) ? .85 : .04); s.gz.soll = all ? .8 : n ? .5 * g / n : 0; for (let k = Math.max(1, n); k < 5; k++) s.kz[k - 1].soll = s.gz.soll; });
-    gang.forEach((g, i) => { g.soll = ((schnitt(i * 2) ? 1 : 0) + (schnitt(i * 2 + 1) ? 1 : 0)) / 2; }); foyer.soll = SAAL.every((_, i) => schnitt(i)) ? 1 : .38; naechster = SAAL.findIndex((_, i) => !schnitt(i)); };
+  const STUFE = [0, .32, .62, 1]; // Helligkeit nach Sternen
+  const setzSoll = () => { saele.forEach((s, i) => { const n = S.niv ? aufg(SAAL[i]).length : 0, all = schnitt(i) ? 1 : 0, o = n ? offen(i) : -1; let g = 0; for (let k = 0; k < n; k++) { const j = STUFE[stern(i, k)]; g += j; if (k) s.kz[k - 1].soll = j || (k === o ? .16 : .05); if (s.nr?.[k]) { s.nr[k][0].visible = !j; s.nr[k][1].visible = !!j; } } s.z.soll = n && STUFE[stern(i, 0)] || .04; s.gz.soll = n ? (all ? .8 : .5) * g / n : 0; for (let k = Math.max(1, n); k < 5; k++) s.kz[k - 1].soll = s.gz.soll; });
+    gang.forEach((g, i) => { g.soll = (STUFE[schnitt(i * 2) || 0] + STUFE[schnitt(i * 2 + 1) || 0]) / 2; }); foyer.soll = SAAL.every((_, i) => schnitt(i)) ? 1 : .38; naechster = SAAL.findIndex((_, i) => !schnitt(i)); };
   // die beiden Strahler den wichtigsten Exponaten zuteilen
   const strahler = dt => { const s = saele[saal_] || saele.find(e => e.g && Math.hypot(e.vor.x - P.x, e.vor.z - P.z) < 3.2), bl = [-Math.sin(P.g), -Math.cos(P.g)], l = s?.g ? s.pl.slice(0, Math.max(1, s.anz)).map(p => { const dx = p.ex.x - P.x, dz = p.ex.z - P.z, d = Math.hypot(dx, dz) || 1; return [fokus && modus === 'tafel' && fokus === p ? -9 : d * (1.5 - .8 * (dx * bl[0] + dz * bl[1]) / d), p]; }).sort((a, b) => a[0] - b[0]).slice(0, 2).map(e => e[1]) : [];
     punkte.forEach((q, i) => { if (q.st && l.includes(q.st)) return; const frei_ = l.find(p => !punkte.some(o => o.st === p)); q.weg = (q.weg || 0) + dt; q.intensity *= 1 - Math.min(1, dt * 9); if (q.intensity < .6 || !q.st || q.weg > .6) { q.weg = 0; q.st = frei_ || null; q.intensity = 0; if (frei_) { q.position.copy(frei_.l); q.target.position.copy(frei_.ex); if (!frei_.k) q.target.position.y = 1.1; q.angle = frei_.k ? .56 : .74; q.distance = 12; if (!i) neuSchatten = 1; } } });
@@ -1225,7 +1233,7 @@ function Welt(host) {
     return (x, z, r) => um * (ax * (z - P.z) - az * (x - P.x)) > -r && um * (bx * (z - P.z) - bz * (x - P.x)) < r; };
   const imTuerbild = s => { if (!s.stuecke) return; const k = s.i === saal_ ? () => true : keil(s); for (const [o, x, z, r] of s.stuecke) o.visible = k(x, z, r); };
   const winkel = a => Math.atan2(Math.sin(a), Math.cos(a));
-  let zuletzt = 0, takt = 0, bild = 0, lampeAn = true;
+  let zuletzt = 0, takt = 0, bild = 0, lampeAn = true, tritt = 0;
   function rechne(dt, t) {
     if (modus === 'gehen') {
       if (tasten.dl) P.g += 1.9 * dt; if (tasten.dr) P.g -= 1.9 * dt;
@@ -1235,12 +1243,13 @@ function Welt(host) {
     } else if (modus === 'start') { P.g = Math.sin(t * .00022) * .22 * (bewegt ? 1 : 0); }
     const hier = wo(P.x, P.z); saal_ = typeof hier === 'number' ? hier : -1;
     if (modus === 'tafel') { const p = fokus, s = p.s; P.x += (p.vor.x - P.x) * Math.min(1, dt * 5); P.z += (p.vor.z - P.z) * Math.min(1, dt * 5); P.g += winkel(blick(p.ex.x, p.ex.z) - P.g) * Math.min(1, dt * 6); P.n += (p.n - P.n) * Math.min(1, dt * 5); if (bewegt) { if (p.k) { if (s.ko[p.k]) s.ko[p.k].rotation.y = Math.sin(t * .0005) * .12; } else if (s.dreh) s.dreh.rotation.y = s.grund + Math.sin(t * .00045) * .75; } }
+    { const q = Math.floor(schritt_ / 4.4); if (q !== tritt) { tritt = q; if (modus === 'gehen') Ton.schritt(typeof hier !== 'number'); } }
     // Blick, Taschenlampe
     cam.position.set(P.x, 1.68 + (bewegt ? Math.sin(schritt_) * .028 : 0), P.z); cam.rotation.set(P.n, P.g, 0);
     const d = V(0, 0, -1).applyEuler(cam.rotation); lampe.position.copy(cam.position).add(V(.28 * Math.cos(P.g), -.25, -.28 * Math.sin(P.g))); lampe.target.position.copy(cam.position).addScaledVector(d, 6);
     // Licht einblenden, beim Einschalten kurz flackern
     zonen.forEach(z => { if (Math.abs(z.soll - z.ist) < .004) { if (z.ist !== z.soll) { z.ist = z.soll; z_setz(z); } return; } z.ist += (z.soll - z.ist) * Math.min(1, dt * 2.2); const e = z.ist, fl = bewegt && z.soll > e && z.soll - e > .25 && Math.sin(t * .045) > .55 ? .35 : 1; z.ist = e * fl; z_setz(z); z.ist = e; });
-    const z = saal_ >= 0 ? saele[saal_] : null, hell = z ? (lokal(z, P.x, P.z)[1] > -5.2 ? z.z.ist : Math.max(z.gz.ist, 1.25 * Math.max(...z.pl.slice(1).filter(p => Math.hypot(P.x - p.vor.x, P.z - p.vor.z) < 3).map(p => p.z.ist > .5 ? p.z.ist : .5 * p.z.ist), 0))) : hier === 'f' ? foyer.ist : gang[Math.max(0, Math.min(4, Math.floor(-P.z / ABST)))].ist, [la, lb] = z ? lokal(z, P.x, P.z) : [0, 0], [zx, zz] = z ? welt(z, 0, lb > -4.6 ? 1.2 : Math.max(-16.5, lb)) : [0, P.z]; raumlicht.position.set(zx, 4, zz); raumlicht.intensity += (hell * (z ? 15 : 24) - raumlicht.intensity) * Math.min(1, dt * 4); strahler(dt); { const h2 = 1 + 1.9 * (z ? Math.min(1, Math.max(0, hell - .4) / .6) : 0); grundlicht.intensity += (h2 - grundlicht.intensity) * Math.min(1, dt * 3); grundlicht.color.lerpColors(kalt, warm, Math.min(1, (grundlicht.intensity - 1) / 1.9)); } { const n = hier === 'g' ? Math.min(...[1, 2, 3, 4].map(k => Math.abs(P.z + k * ABST))) : 9; const li = lampeAn ? (95 - 62 * Math.min(1, hell)) * (n < 4.5 ? .30 + .70 * Math.max(0, n - 2.6) / 1.9 : 1) : 0; lampe.intensity = Math.abs(li - lampe.intensity) < .4 ? li : lampe.intensity + (li - lampe.intensity) * Math.min(1, dt * 16); }
+    const z = saal_ >= 0 ? saele[saal_] : null, hell = z ? (lokal(z, P.x, P.z)[1] > -5.2 ? z.z.ist : Math.max(z.gz.ist, 1.25 * Math.max(...z.pl.slice(1).filter(p => Math.hypot(P.x - p.vor.x, P.z - p.vor.z) < 3).map(p => p.z.ist > .3 ? p.z.ist : .5 * p.z.ist), 0))) : hier === 'f' ? foyer.ist : gang[Math.max(0, Math.min(4, Math.floor(-P.z / ABST)))].ist, [la, lb] = z ? lokal(z, P.x, P.z) : [0, 0], [zx, zz] = z ? welt(z, 0, lb > -4.6 ? 1.2 : Math.max(-16.5, lb)) : [0, P.z]; raumlicht.position.set(zx, 4, zz); raumlicht.intensity += (hell * (z ? 15 : 24) - raumlicht.intensity) * Math.min(1, dt * 4); strahler(dt); { const h2 = 1 + 1.9 * (z ? Math.min(1, Math.max(0, hell - .4) / .6) : 0); grundlicht.intensity += (h2 - grundlicht.intensity) * Math.min(1, dt * 3); grundlicht.color.lerpColors(kalt, warm, Math.min(1, (grundlicht.intensity - 1) / 1.9)); } { const n = hier === 'g' ? Math.min(...[1, 2, 3, 4].map(k => Math.abs(P.z + k * ABST))) : 9; const li = lampeAn ? (95 - 62 * Math.min(1, hell)) * (n < 4.5 ? .30 + .70 * Math.max(0, n - 2.6) / 1.9 : 1) : 0; lampe.intensity = Math.abs(li - lampe.intensity) < .4 ? li : lampe.intensity + (li - lampe.intensity) * Math.min(1, dt * 16); }
     // nur Säle in der Nähe bauen und zeigen
     const nahe = takt++ % 8 === 0; if (nahe) { let neu = 0; fern.forEach(([g, z]) => g.visible = saal_ < 0 && Math.abs(P.z - z) < 24); mammut.visible = saal_ < 0 && P.z > -16; saele.forEach(s => { const e = s.weite = dist(s); if (e < 19 && S.niv) { if (s.g && s.niv !== S.niv) weg_(s); if (!s.g && !neu && (e < 12 || takt > 40)) { ausstatten(s); neu = 1; } } else if (e > 27 && s.g) weg_(s); s.fell?.forEach(o => { o.visible = e < 10; }); }); }
     cam.updateMatrixWorld(); blickfeld.setFromProjectionMatrix(sicht4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const raus = saal_ < 0 ? () => true : blickfeld.intersectsBox(saele[saal_].tuer.box) ? keil(saele[saal_]) : () => false;
@@ -1299,6 +1308,96 @@ const Bank = {
     this.zeig(feld, [{ el: feld, w, h, s }], z => { if (bewegt) k.forEach((g, i) => { if (g) { const q = z * .001 + i * 1.7; g.rotation.z = (i * 2.4) % 6.28 + Math.sin(q) * .35; g.position.x = pop[i].x / 100 * w + Math.sin(q * .7) * 4; g.position.y = -pop[i].y / 100 * h + Math.cos(q * .6) * 4; } }); }); return i => { if (k[i]) { s.remove(k[i]); k[i] = null; } }; }
 };
 
+// ---------- Zusätze: Vorlesen, eigene Antworten, Ergebnisblatt, Wiederholen, Geräusche ----------
+const sicher = s => String(s).replace(/[&<>"]/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[z]);
+
+// Zu jeder Leitfrage: Satzanfang (Niveau G) und drei Punkte zum Vergleichen
+const LEIT = [
+  ['Im Grasland war es von Vorteil, …, weil …', 'den Wechsel vom Wald zum Grasland', 'mindestens zwei Merkmale, zum Beispiel Beine, Zehen oder Zähne', 'dass das sehr lange dauerte und viele Generationen betraf'],
+  ['Zuerst muss das tote Lebewesen …, damit …', 'die schnelle Bedeckung mit Sediment', 'was der fehlende Sauerstoff bewirkt', 'welche Teile erhalten bleiben und dass daraus Gestein wird'],
+  ['Wenn die Geschichte der Erde eine lange Schnur wäre, dann …', 'einen Vergleich, der die Länge der Zeit zeigt', 'dass es den Menschen erst sehr kurz gibt', 'dass es lange Zeit nur Einzeller gab'],
+  ['An Land brauchten Wirbeltiere …, weil …', 'die Atmung an der Luft', 'Beine und ein Skelett, das den Körper trägt', 'den Schutz vor dem Austrocknen, auch bei den Eiern'],
+  ['Archaeopteryx hat Merkmale von …, zum Beispiel …', 'ein Merkmal, das typisch für Vögel ist', 'ein Merkmal, das typisch für Reptilien ist', 'was ein Brückentier belegt'],
+  ['Ähnlichkeit verrät nicht immer Verwandtschaft, denn …', 'was homologe Organe sind und was sie belegen', 'was analoge Organe sind und warum sie sich ähneln', 'ein Beispiel für mindestens eines von beiden'],
+  ['Die Tiere einer Art sind verschieden. Deshalb …', 'die erblichen Unterschiede innerhalb einer Art', 'dass manche im Schnitt mehr Nachkommen haben als andere', 'dass sich die Population verändert und nicht das einzelne Tier'],
+  ['Zuerst wird die Population durch … getrennt. Danach …', 'eine Barriere, die die Population trennt', 'dass sich beide Gruppen verschieden entwickeln', 'woran man erkennt, dass es zwei Arten sind'],
+  ['Der Bauplan ist gleich, das spricht für … Unterschiede sieht man an …', 'den gemeinsamen Vorfahren', 'mindestens zwei Unterschiede im Skelett', 'wie die Unterschiede mit der Fortbewegung zusammenhängen'],
+  ['Unsere Wurzeln liegen in … Früher lebten auch …', 'Afrika als Ursprung', 'dass mehrere Menschenarten zur gleichen Zeit lebten', 'mindestens eine andere Menschenart mit Namen'],
+  ['Wissen kann man … weitergeben, Gene dagegen nur …', 'wie Wissen weitergegeben wird', 'wie Gene weitergegeben werden', 'warum das eine schneller geht als das andere']
+];
+const antwort = i => S.tx[S.niv + i] || { t: '' };
+
+// Vorlesen: nur mit deutschen Stimmen, die auf dem Gerät selbst liegen. So geht kein Text an einen Dienst.
+const Lesen = {
+  stimme: null, an: null,
+  suche() { try { const l = speechSynthesis.getVoices().filter(v => v.localService && /^de/i.test(v.lang)); this.stimme = l.find(v => /de[-_]DE/i.test(v.lang)) || l[0] || null; } catch (e) { } document.body.classList.toggle('stimme', !!this.stimme); },
+  text(el) {
+    const c = el.cloneNode(true), auf = [...el.querySelectorAll('details')].map(d => d.open); [...c.querySelectorAll('details')].forEach((d, i) => { if (!auf[i]) d.remove(); });
+    c.querySelectorAll('[hidden],.akt,.wahl,.pos,.slot,.sterne,.skala,.hist,.streifen,.grab,.rinde,.schweig,#and,svg,textarea,.arme').forEach(e => e.remove());
+    c.querySelectorAll('.luecke').forEach(e => e.replaceWith(` ${e.textContent.trim() || e.value || 'Lücke'} `)); c.querySelectorAll('br').forEach(e => e.replaceWith('\n'));
+    c.querySelectorAll('p,h2,h3,h4,button,li,div,dt,dd,label,summary,small,.why,.kt').forEach(e => { e.prepend('\n'); e.append('\n'); });
+    return c.textContent.replace(/[★☆]/g, '').split('\n').map(z => z.replace(/\s+/g, ' ').trim()).filter(z => /[a-zäöü0-9]/i.test(z));
+  },
+  stopp() { this.an = null; try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll('.lesen').forEach(b => { b.textContent = 'Vorlesen'; }); },
+  los(b, el) {
+    if (this.an === b) return this.stopp(); this.stopp(); const z = this.text(el); if (!z.length || !this.stimme) return; this.an = b; b.textContent = 'Stopp';
+    z.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.voice = this.stimme; u.lang = 'de-DE'; u.rate = .95; u.onerror = e => { Lesen.fehler = e.error; if (this.an === b && e.error === 'not-allowed') this.stopp(); }; if (i === z.length - 1) u.onend = () => { if (this.an === b) this.stopp(); }; speechSynthesis.speak(u); });
+  }
+};
+if (window.speechSynthesis) { Lesen.suche(); speechSynthesis.addEventListener?.('voiceschanged', () => Lesen.suche()); }
+
+// Abschluss eines Saals: erst selbst antworten, dann vergleichen
+function leitfrage(el, i, zeig) {
+  const s = SAAL[i], a = antwort(i), l = LEIT[i], sp = t => { S.tx[S.niv + i] = { ...antwort(i), t }; merke(); };
+  el.innerHTML = `<p class="frage">${s.f}</p><label for="tx">${a.v ? 'Deine Antwort. Du kannst sie noch verbessern.' : 'Beantworte die Leitfrage in eigenen Worten. Danach siehst du eine Musterantwort.'}</label>
+  ${S.niv === 'G' && !a.v ? `<p class="anfang">Satzanfang: „${l[0]}“</p>` : ''}<textarea id="tx" rows="5" maxlength="1200" aria-describedby="txh">${sicher(a.t)}</textarea><p id="txh" class="kl schweig">Bleibt nur in diesem Browser. Schreib keine Namen hinein.</p>
+  ${a.v ? `<p class="leit">Musterantwort</p><p>${s.z}</p><fieldset><legend>Das kommt in meiner Antwort vor:</legend>${l.slice(1).map(p => `<label class="haken"><input type="checkbox"> <span>${p}</span></label>`).join('')}</fieldset><p>Fehlt etwas? Ergänze es oben.</p>` : '<div class="akt"><button class="haupt" id="vgl">Mit der Musterantwort vergleichen</button></div>'}`;
+  const t = el.querySelector('#tx'), v = el.querySelector('#vgl'), pr = () => { if (v) v.disabled = t.value.trim().length < 15; }; t.oninput = () => { sp(t.value); pr(); }; pr();
+  if (v) v.onclick = () => { S.tx[S.niv + i] = { t: t.value, v: 1 }; merke(); zeig(); };
+}
+
+// Wiederholen: alle gelösten Aufgaben mit weniger als drei Sternen, nacheinander
+const Runde = {
+  l: null, n: 0,
+  liste: () => SAAL.flatMap((s, i) => aufg(s).map((_, k) => [i, k])).filter(([i, k]) => stern(i, k) && stern(i, k) < 3),
+  start() { this.l = this.liste(); this.n = 0; if (this.l.length) this.hin(); else this.l = null; },
+  hin() { const [i, k] = this.l[this.n]; location.hash = `saal-${i + 1}-${k + 1}`; },
+  hier() { const e = this.l?.[this.n]; return e && e[0] === ort - 1 && e[1] === schritt - 1; },
+  weiter() { if (++this.n < this.l.length) this.hin(); else { this.l = null; location.hash = ''; } }
+};
+
+// Ergebnisblatt: Ansicht und Druckfassung
+function ergebnis() {
+  const da = SAAL.map((s, i) => { const st = aufg(s).map((_, k) => stern(i, k)); return { s, i, st, n: st.filter(x => x).length, t: antwort(i).t.trim() }; }), alle = da.flatMap(d => d.st), summe = alle.reduce((a, b) => a + b, 0), offen = da.filter(d => !d.n && !d.t);
+  const blatt = kn => `<p><b>Niveau ${S.niv}</b> · ${alle.filter(x => x).length} von ${alle.length} Aufgaben gelöst · ${summe} von ${alle.length * 3} Sternen</p>${da.filter(d => d.n || d.t).map(d => `<section><h4>${d.i + 1}. ${d.s.n}</h4><p class="st">${d.st.map((x, k) => `<span>Aufgabe ${k + 1}: ${x ? anz(x) : 'offen'}</span>`).join('')}</p><p><i>${d.s.f}</i></p>${d.t ? `<p class="eig">${sicher(d.t)}</p>` : '<p class="kl">Noch keine eigene Antwort.</p>'}${kn && schnitt(d.i) ? `<button data-aw="${d.i}">${d.t ? 'Antwort ansehen' : 'Antwort schreiben'}</button>` : ''}</section>`).join('')}${offen.length ? `<p class="kl">Noch nicht begonnen: Saal ${offen.map(d => d.i + 1).join(', ')}</p>` : ''}`;
+  id('ergx').innerHTML = blatt(true); id('druck').innerHTML = `<h1>Nacht im Evolutionsmuseum</h1><h2>Ergebnisblatt</h2><p class="name">Name: <span></span> Datum: <span></span></p>${blatt(false)}`;
+  id('ergx').querySelectorAll('[data-aw]').forEach(b => b.onclick = () => { const i = +b.dataset.aw; id('erg').close(); location.hash = `saal-${i + 1}-${aufg(SAAL[i]).length + 1}`; });
+  id('plan').close(); if (!id('erg').open) id('erg').showModal(); id('erg').scrollTop = 0;
+}
+
+// Geräusche: im Browser erzeugt, keine Dateien. Anfangs immer aus.
+const Ton = {
+  an: false, c: null, wo: null, uhr: 0,
+  // je Ort: Filterfrequenz, Lautstärke, Schwankung (Hz), Einzelgeräusch
+  orte: { '-1': [180, .05, .05], 0: [520, .10, .13], 1: [160, .05, .05, 'tropf'], 2: [90, .16, .04], 3: [650, .13, .16], 4: [900, .03, .1, 'vogel'], 5: [240, .12, .08], 6: [560, .11, .14, 'vogel'], 7: [800, .05, .1, 'vogel'], 8: [1100, .03, .1, 'grille'], 9: [300, .05, .1, 'feuer'], 10: [220, .06, .03] },
+  bau() {
+    const c = this.c = new (window.AudioContext || window.webkitAudioContext)(), b = this.b = c.createBuffer(1, c.sampleRate * 3, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    this.aus = c.createGain(); this.aus.gain.value = 1.8; const k = c.createDynamicsCompressor(); this.aus.connect(k); k.connect(c.destination);
+    const r = c.createBufferSource(); r.buffer = b; r.loop = true; this.f = c.createBiquadFilter(); this.f.type = 'lowpass'; this.f.frequency.value = 180; this.g = c.createGain(); this.g.gain.value = 0; const h = c.createGain(); h.gain.value = .7; this.l = c.createOscillator(); this.l.frequency.value = .1; const t = c.createGain(); t.gain.value = .3; this.l.connect(t); t.connect(h.gain); r.connect(this.f); this.f.connect(h); h.connect(this.g); this.g.connect(this.aus); r.start(); this.l.start();
+  },
+  schalte() {
+    if (!this.c) try { this.bau(); } catch (e) { return; } this.an = !this.an; document.querySelectorAll('.tonb').forEach(b => { b.setAttribute('aria-pressed', this.an); b.querySelector('b').textContent = this.an ? 'an' : 'aus'; });
+    if (this.an) { this.c.resume(); const w = this.wo; this.wo = null; this.ort(w ?? -1); } else { this.c.suspend(); clearTimeout(this.uhr); }
+  },
+  ort(i) { if (i === this.wo) return; this.wo = i; if (!this.an) return; const o = this.orte[i] || [180, 0, .05], t = this.c.currentTime; this.f.frequency.setTargetAtTime(o[0], t, .6); this.g.gain.setTargetAtTime(o[1] * 2.2, t, .6); this.l.frequency.setTargetAtTime(o[2], t, .6); clearTimeout(this.uhr); if (o[3]) this.einzeln(o[3]); },
+  einzeln(n) { this.uhr = setTimeout(() => { if (!this.an || document.hidden) return this.an && this.einzeln(n); const r = Math.random;
+    if (n === 'tropf') this.piep(1300 + r() * 500, 700, .09, .05); else if (n === 'feuer') this.zisch(1800 + r() * 2500, .02 + r() * .03, .05 + r() * .1); else if (n === 'grille') for (let k = 0; k < 4; k++) this.piep(4200, 4150, .035, .012, k * .06); else { const f = 2200 + r() * 1300; for (let k = 0; k < 2 + r() * 3; k++) this.piep(f + r() * 500, f + r() * 900, .08, .018, k * .13); }
+    this.einzeln(n); }, n === 'feuer' ? 60 + Math.random() * 420 : n === 'grille' ? 700 + Math.random() * 900 : 2200 + Math.random() * 5200); },
+  piep(a, b, d, g, w = 0) { const c = this.c, t = c.currentTime + w, o = c.createOscillator(), h = c.createGain(); o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + d); h.gain.setValueAtTime(0, t); h.gain.linearRampToValueAtTime(g, t + .008); h.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(h); h.connect(this.aus); o.start(t); o.stop(t + d + .02); },
+  zisch(f, d, g, w = 0) { const c = this.c, t = c.currentTime + w, s = c.createBufferSource(), q = c.createBiquadFilter(), h = c.createGain(); s.buffer = this.b; q.type = 'bandpass'; q.frequency.value = f; q.Q.value = 1.1; h.gain.setValueAtTime(g, t); h.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(q); q.connect(h); h.connect(this.aus); s.start(t, Math.random() * 2.5, d + .05); },
+  schritt(stein) { if (!this.an) return; this.zisch((stein ? 420 : 210) * (.9 + Math.random() * .2), stein ? .09 : .12, stein ? .5 : .8); if (stein) this.zisch(1700, .03, .12); },
+  licht(n) { if (!this.an) return; this.zisch(2600, .03, .35); [392, 523, 784].slice(0, n).forEach((f, k) => this.piep(f, f, .5, .07, .12 + k * .13)); }
+};
 // ---------- Zeichnungen (einfache Silhouetten, viewBox 0 0 160 100) ----------
 const svg = (s, vb = '0 0 160 100') => `<svg viewBox="${vb}" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
 const ammon = () => { // logarithmische Spirale mit Rippen
@@ -1338,50 +1437,51 @@ const ARME = [
 const KNOCHEN = ['Oberarm', 'Unterarm', 'Handwurzel', 'Mittelhand und Finger'], KFARB = ['#d1495b', '#2274a5', '#c98a00', '#3b8a4e'];
 const KAEFER = ['#ecdcb4', '#cfae78', '#a57a48', '#74502d', '#46301c'], RINDE = ['#e2cfa3', '', '', '', '#4e3621'], HELL = ['sehr hell', 'hell', 'mittel', 'dunkel', 'sehr dunkel'];
 
-// ---------- Zustand: nur Niveau und Sterne, nur in diesem Browser ----------
+// ---------- Zustand: Niveau, Sterne und eigene Antworten, nur in diesem Browser ----------
 const app = document.getElementById('app'), id = x => document.getElementById(x), d3 = () => document.body.classList.contains('d3'); let W = null, gestartet = false, nachher = null;
 const KEY = 'evo-museum-1';
 let S = { niv: '', st: {}, au: {} }, ort = 0, schritt = 0, sterne = [];
-try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.st) S = x; } catch (e) { } S.au ||= {};
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.st) S = x; } catch (e) { } S.au ||= {}; S.tx ||= {};
 const merke = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 const misch = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
 const aufg = s => [...s.kern, ...(S.niv === 'E' ? s.e : s.g)];
 const anz = n => `<span class="sterne" role="img" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}${'☆'.repeat(3 - n)}</span>`;
-const schnitt = i => S.st[S.niv + i], einzeln = i => S.au[S.niv + i] ||= [], geloest = (i, k) => einzeln(i)[k] || schnitt(i);
+const schnitt = i => S.st[S.niv + i], einzeln = i => S.au[S.niv + i] ||= [], stern = (i, k) => einzeln(i)[k] || schnitt(i) || 0, geloest = stern;
 
 function start() {
   const fertig = SAAL.filter((_, i) => schnitt(i)).length;
   document.title = 'Nacht im Evolutionsmuseum';
   app.innerHTML = `<div class="wrap"><header class="top"><div class="kopf"><div><h1 tabindex="-1">Museumsplan</h1><p>Stromausfall vor der Eröffnung! Löse die Aufgaben, dann geht im Saal das Licht wieder an.</p></div>
-  <div class="akt" style="margin:0"><span>Niveau ${S.niv}</span><button id="men">Startbildschirm</button></div></div></header>
+  <div class="akt" style="margin:0"><span>Niveau ${S.niv}</span><button id="erg2">Ergebnisblatt</button>${Runde.liste().length ? `<button id="wdh2">${Runde.liste().length} Aufgaben verbessern</button>` : ''}<button class="tonb" aria-pressed="${Ton.an}">Ton <b>${Ton.an ? 'an' : 'aus'}</b></button><button id="men">Startbildschirm</button></div></div></header>
   <svg class="dach" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80L500 4L1000 80z" fill="#f6ecd9"/><path d="M150 80L500 26L850 80z" fill="#43224a"/></svg>
-  <div class="haus">${SAAL.map((s, i) => `<button class="raum${schnitt(i) ? ' an' : ''}" style="--c:${s.c}" data-saal="${i + 1}">${ART[s.art]()}<span><b>${i + 1}. ${s.n}</b><small>${schnitt(i) ? anz(schnitt(i)) : 'noch dunkel'}</small></span></button>`).join('')}
+  <div class="haus">${SAAL.map((s, i) => `<button class="raum${schnitt(i) ? ' an s' + schnitt(i) : ''}" style="--c:${s.c}" data-saal="${i + 1}">${ART[s.art]()}<span><b>${i + 1}. ${s.n}</b><small>${schnitt(i) ? anz(schnitt(i)) : 'noch dunkel'}</small></span></button>`).join('')}
   <div class="ende"><h3>${fertig === 11 ? 'Das Museum ist eröffnet!' : fertig + ' von 11 Sälen beleuchtet'}</h3><p>${fertig === 11 ? 'Alle Schilder hängen. Du kannst jeden Saal noch einmal spielen oder das andere Niveau probieren.' : 'Du kannst in jedem Saal beginnen.'}</p></div></div>
   <div class="fuss"></div></div>`;
-  app.querySelector('#men').onclick = menue;
+  app.querySelector('#men').onclick = menue; app.querySelector('#erg2').onclick = ergebnis; app.querySelector('.tonb').onclick = () => Ton.schalte(); { const w = app.querySelector('#wdh2'); if (w) w.onclick = () => Runde.start(); }
   app.querySelectorAll('[data-saal]').forEach(b => b.onclick = () => { location.hash = 'saal-' + b.dataset.saal; });
 }
 
 function saal() {
   const s = SAAL[ort - 1], n = S.niv ? aufg(s).length : 0; holeBilder(ort - 1);
   document.title = `Saal ${ort}: ${s.n}`;
-  app.innerHTML = `<div style="--c:${s.c}"><div class="saalkopf"><div class="wrap"><div class="zeile"><button id="zur">${d3() ? 'Zurück ins Museum' : 'Zum Museumsplan'}</button>${schritt && schritt <= n ? `<ol class="schritte" aria-label="Aufgabe ${schritt} von ${n}">${Array.from({ length: n }, (_, i) => `<li class="${i + 1 === schritt ? 'j' : geloest(ort - 1, i) ? 'd' : ''}"></li>`).join('')}</ol>` : ''}<span>${S.niv ? 'Niveau ' + S.niv : ''}</span></div>
+  app.innerHTML = `<div style="--c:${s.c}"><div class="saalkopf"><div class="wrap"><div class="zeile"><button id="zur">${d3() ? 'Zurück ins Museum' : 'Zum Museumsplan'}</button>${schritt && schritt <= n ? `<ol class="schritte" aria-label="Aufgabe ${schritt} von ${n}">${Array.from({ length: n }, (_, i) => `<li class="${i + 1 === schritt ? 'j' : geloest(ort - 1, i) ? 'd' : ''}"></li>`).join('')}</ol>` : ''}<span class="rechts"><button class="lesen">Vorlesen</button>${S.niv ? 'Niveau ' + S.niv : ''}</span></div>
   <div><h2 tabindex="-1">${ort}. ${s.n}</h2><p>${s.f}</p></div>${ART[s.art]()}</div></div><div class="blatt"><div class="wrap" id="blatt"></div></div></div>`;
   app.querySelector('#zur').onclick = () => { location.hash = ''; };
-  const el = app.querySelector('#blatt');
+  const el = app.querySelector('#blatt'); Lesen.stopp(); { const b = app.querySelector('.lesen'); b.onclick = () => Lesen.los(b, el); }
   if (!schritt) {
     el.innerHTML = `<p class="leit">${s.intro}</p><p>${S.niv ? `${n} Aufgaben warten. ${S.niv === 'G' ? 'Hilfekarten und Wortspeicher findest du unter jeder Aufgabe.' : 'Nach den gemeinsamen Aufgaben kommen die Zusatzaufgaben für E.'}` : 'Wähle zuerst dein Niveau.'}</p><div class="akt">${S.niv ? '<button class="haupt" id="los">Los geht’s</button>' : ''}<button data-w="G">Mit Niveau G spielen</button><button data-w="E">Mit Niveau E spielen</button></div>`;
     el.querySelectorAll('[data-w]').forEach(b => { if (b.dataset.w === S.niv) b.remove(); else b.onclick = () => { S.niv = b.dataset.w; merke(); W?.licht(); saal(); app.querySelector('#los').focus(); }; });
     const l = el.querySelector('#los'); if (l) l.onclick = () => geh(1);
   } else if (schritt > n) {
-    abschluss(ort - 1); const m = schnitt(ort - 1), nx = d3() ? W.naechster() : ort < 11 ? ort : -1, alle = SAAL.every((_, i) => schnitt(i));
-    el.innerHTML = `<h3>Das Licht ist an. Saal ${ort} ist fertig.</h3>${alle ? '<p class="leit">Alle elf Säle sind hell. Das Museum kann öffnen!</p>' : ''}<p>${anz(m)}</p><p class="leit">Antwort auf die Leitfrage</p><p>${s.z}</p>${s.s.length ? `<div class="stand"><b>Achtung, neuer Stand der Forschung</b><br>In manchen Büchern steht es noch anders.<ul>${s.s.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}<div class="akt">${nx >= 0 ? `<button class="haupt" id="nx">${d3() ? `Zum nächsten dunklen Saal: ${nx + 1}. ${SAAL[nx].n}` : `Weiter zu Saal ${nx + 1}`}</button>` : ''}<button id="pl">${d3() ? 'Frei weitergehen' : 'Zum Museumsplan'}</button>${d3() ? '' : '<button id="nochmal">Saal noch einmal spielen</button>'}</div>`;
-    if (nx >= 0) el.querySelector('#nx').onclick = () => { if (d3()) { nachher = () => W.geheZu(nx); location.hash = ''; } else location.hash = 'saal-' + (nx + 1); };
+    abschluss(ort - 1); const m = schnitt(ort - 1), nx = d3() ? W.naechster() : ort < 11 ? ort : -1, alle = SAAL.every((_, i) => schnitt(i)), gesehen = antwort(ort - 1).v;
+    el.innerHTML = `<h3>Das Licht ist an. Saal ${ort} ist fertig.</h3>${alle ? '<p class="leit">Alle elf Säle sind hell. Das Museum kann öffnen!</p>' : ''}<p>${anz(m)}</p><div id="leit"></div>${gesehen && s.s.length ? `<div class="stand"><b>Achtung, neuer Stand der Forschung</b><br>In manchen Büchern steht es noch anders.<ul>${s.s.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}<div class="akt">${gesehen && nx >= 0 ? `<button class="haupt" id="nx">${d3() ? `Zum nächsten dunklen Saal: ${nx + 1}. ${SAAL[nx].n}` : `Weiter zu Saal ${nx + 1}`}</button>` : ''}<button id="pl">${!gesehen ? 'Später beantworten' : d3() ? 'Frei weitergehen' : 'Zum Museumsplan'}</button>${d3() ? '' : '<button id="nochmal">Saal noch einmal spielen</button>'}</div>`;
+    leitfrage(el.querySelector('#leit'), ort - 1, () => { saal(); app.querySelector('.leit')?.scrollIntoView({ block: 'nearest' }); $('#tx').focus({ preventScroll: true }); });
+    if (gesehen && nx >= 0) el.querySelector('#nx').onclick = () => { if (d3()) { nachher = () => W.geheZu(nx); location.hash = ''; } else location.hash = 'saal-' + (nx + 1); };
     el.querySelector('#pl').onclick = () => { location.hash = ''; };
     if (!d3()) el.querySelector('#nochmal').onclick = () => { sterne = []; geh(1); };
   } else {
     const a = aufg(s)[schritt - 1];
-    el.innerHTML = `<p style="margin:0 0 .3rem;color:var(--grau)">Aufgabe ${schritt} von ${n}${S.niv === 'E' && schritt > s.kern.length ? ', Zusatz für E' : ''}</p>${d3() ? `<h3 class="exn">${exponate(ort - 1)[schritt - 1][0]}</h3>${einzeln(ort - 1).some(x => x) || schnitt(ort - 1) ? '' : `<p>${s.intro}</p>`}` : ''}<p class="frage" id="fr" tabindex="-1">${a.q}</p>${a.kopf ? `<div class="kopfbild">${bild(a.kopf)}</div>` : ''}<div id="auf"></div><div class="fb" id="fb" role="status"></div><div class="akt" id="akt"></div><div class="hilfe"><details><summary>Infotafel aus dem Saal: ${infos(ort - 1, schritt - 1)[0][0]}</summary>${infos(ort - 1, schritt - 1).map(([k, x], j) => `${j ? `<h4>${k}</h4>` : ''}${x.split('\n').map(z => `<p>${z}</p>`).join('')}`).join('')}</details>${S.niv === 'G' ? `${a.t ? `<details><summary>Hilfekarte</summary><p>${a.t}</p></details>` : ''}<details><summary>Wortspeicher</summary><dl>${s.w.map(w => `<dt>${w[0]}</dt><dd>${w[1]}</dd>`).join('')}</dl></details>` : ''}</div>`;
+    el.innerHTML = `<p style="margin:0 0 .3rem;color:var(--grau)">${Runde.hier() ? `Wiederholung ${Runde.n + 1} von ${Runde.l.length}: ` : ''}Aufgabe ${schritt} von ${n}${S.niv === 'E' && schritt > s.kern.length ? ', Zusatz für E' : ''}</p>${d3() ? `<h3 class="exn">${exponate(ort - 1)[schritt - 1][0]}</h3>${einzeln(ort - 1).some(x => x) || schnitt(ort - 1) ? '' : `<p>${s.intro}</p>`}` : ''}<p class="frage" id="fr" tabindex="-1">${a.q}</p>${a.kopf ? `<div class="kopfbild">${bild(a.kopf)}</div>` : ''}<div id="auf"></div><div class="fb" id="fb" role="status"></div><div class="akt" id="akt"></div><div class="hilfe"><details><summary>Infotafel aus dem Saal: ${infos(ort - 1, schritt - 1)[0][0]}</summary>${infos(ort - 1, schritt - 1).map(([k, x], j) => `${j ? `<h4>${k}</h4>` : ''}${x.split('\n').map(z => `<p>${z}</p>`).join('')}`).join('')}</details>${S.niv === 'G' ? `${a.t ? `<details><summary>Hilfekarte</summary><p>${a.t}</p></details>` : ''}<details><summary>Wortspeicher</summary><dl>${s.w.map(w => `<dt>${w[0]}</dt><dd>${w[1]}</dd>`).join('')}</dl></details>` : ''}</div>`;
     SPIEL[a.k](a, el.querySelector('#auf'), n);
   }
 }
@@ -1394,10 +1494,11 @@ function geh(n) { schritt = n; saal(); oben(); (app.querySelector('#fr') || app.
 const $ = q => app.querySelector(q);
 function melde(ok, html) { const f = $('#fb'); f.className = 'fb ' + (ok ? 'ok' : 'no'); f.innerHTML = html; f.scrollIntoView({ block: 'nearest' }); }
 function fertig(v, html) { // v = Zahl der Fehlversuche
-  const i = ort - 1, st = Math.max(1, 3 - v), e = einzeln(i), neu = !schnitt(i); sterne[schritt - 1] = st; e[schritt - 1] = Math.max(e[schritt - 1] || 0, st); merke(); const alle = abschluss(i); W?.licht();
-  melde(true, `<p>${anz(st)} <b>${v ? 'Geschafft.' : 'Richtig!'}</b>${d3() ? ' Das Licht am Exponat ist an.' : ''}</p>${html || ''}`);
+  const i = ort - 1, st = Math.max(1, 3 - v), e = einzeln(i), neu = !schnitt(i); sterne[schritt - 1] = st; e[schritt - 1] = Math.max(e[schritt - 1] || 0, st); merke(); const alle = abschluss(i); W?.licht(); Ton.licht(st);
+  const da = stern(i, schritt - 1); melde(true, `<p>${anz(st)} <b>${v ? 'Geschafft.' : 'Richtig!'}</b>${d3() ? ` Das Licht am Exponat leuchtet ${['', 'schwach', 'mittelhell', 'ganz hell'][da]}.${da < 3 ? ' Beim Wiederholen kann es heller werden.' : ''}` : ''}</p>${html || ''}`);
+  if (Runde.hier()) { const l = Runde.n + 1 === Runde.l.length; $('#akt').innerHTML = `<button class="haupt" id="wei">${l ? 'Wiederholung beenden' : `Weiter: noch ${Runde.l.length - Runde.n - 1}`}</button>`; $('#wei').onclick = () => Runde.weiter(); $('#wei').focus({ preventScroll: true }); return $('#wei').scrollIntoView({ block: 'nearest' }); }
   const k = d3() && !alle ? W.offen(i) : -1, raus = f => { nachher = f; location.hash = ''; };
-  $('#akt').innerHTML = `<button class="haupt" id="wei">${!d3() ? 'Weiter' : k >= 0 ? `Weiter zu Exponat ${k + 1}: ${exponate(i)[k][0]}` : neu ? 'Weiter: Antwort auf die Leitfrage' : 'Zurück ins Museum'}</button>${k >= 0 ? '<button id="um">Erst umsehen</button>' : ''}`;
+  $('#akt').innerHTML = `<button class="haupt" id="wei">${!d3() ? 'Weiter' : k >= 0 ? `Weiter zu Exponat ${k + 1}: ${exponate(i)[k][0]}` : neu ? 'Weiter zur Leitfrage' : 'Zurück ins Museum'}</button>${k >= 0 ? '<button id="um">Erst umsehen</button>' : ''}`;
   $('#wei').onclick = () => !d3() ? geh(schritt + 1) : k >= 0 ? raus(() => W.geheZu(i, k, () => hud.los(i, k))) : neu ? geh(aufg(SAAL[i]).length + 1) : raus(null); if (k >= 0) $('#um').onclick = () => raus(null);
   $('#wei').focus({ preventScroll: true }); $('#wei').scrollIntoView({ block: 'nearest' });
 }
@@ -1609,6 +1710,7 @@ const hud = {
   lampe() { W.lampe = !W.lampe; const b = id('lamp'); b.setAttribute('aria-pressed', W.lampe); b.querySelector('b').textContent = W.lampe ? 'an' : 'aus'; },
   alt: '',
   zeig(nah, nx, auto, saal) { // nah = [Saal, Aufgabe] oder null, saal = Saal, in dem man steht, sonst -1
+    if (gestartet) Ton.ort(saal);
     const hell = SAAL.filter((_, i) => schnitt(i)).length, o = saal >= 0 ? W.offen(saal) : -1, k = [nah, nx, auto, saal, hell, S.niv, JSON.stringify(S.au)].join(); if (k === this.alt) return; this.alt = k;
     id('hell').textContent = `${hell} von 11 Sälen hell`; id('hniv').textContent = 'Niveau ' + S.niv; const n = saal >= 0 ? aufg(SAAL[saal]).length : 0; id('hsaal').hidden = saal < 0; if (n) id('hsaal').textContent = `Saal ${saal + 1}: ${Array.from({ length: n }, (_, k) => geloest(saal, k) ? 1 : 0).reduce((a, b) => a + b, 0)} von ${n} Aufgaben`;
     id('los3').hidden = !nah || auto; if (nah) id('los3').textContent = geloest(...nah) ? `Aufgabe ${nah[1] + 1} noch einmal lösen` : `Aufgabe ${nah[1] + 1}: ${exponate(nah[0])[nah[1]][0]}`;
@@ -1624,34 +1726,39 @@ id('hin').onclick = e => { if (e.target.dataset.auto) W.stopp(); else { hud.weit
 id('men3').onclick = menue;
 id('lamp').onclick = () => hud.lampe();
 id('planb').onclick = () => {
-  const k = i => `<button class="raum${schnitt(i) ? ' an' : ''}" style="--c:${SAAL[i].c}" data-p="${i}">${Museumsplan.zeichen(i)}<b>${i + 1}. ${SAAL[i].n}</b><small>${schnitt(i) ? anz(schnitt(i)) : `${einzeln(i).filter(x => x).length} von ${aufg(SAAL[i]).length} Exponaten hell`}</small></button>`;
+  const k = i => `<button class="raum${schnitt(i) ? ' an s' + schnitt(i) : ''}" style="--c:${SAAL[i].c}" data-p="${i}">${Museumsplan.zeichen(i)}<b>${i + 1}. ${SAAL[i].n}</b><small>${schnitt(i) ? anz(schnitt(i)) : `${einzeln(i).filter(x => x).length} von ${aufg(SAAL[i]).length} Exponaten hell`}</small></button>`;
   id('planr').innerHTML = `<div class="ganz">${k(10)}</div><div class="halle"><span>Halle der Erdzeitalter</span></div>${[4, 3, 2, 1, 0].map((z, r) => [z * 2, z * 2 + 1].map((i, q) => k(i).replace('style="', `style="grid-area:${r + 2}/${q ? 3 : 1};`)).join('')).join('')}<p class="foy"><b>Foyer</b> · Eingang</p>`;
-  id('planr').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { id('plan').close(); hud.weit = true; W.geheZu(+b.dataset.p); }); id('plan').showModal();
+  id('planr').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { id('plan').close(); hud.weit = true; W.geheZu(+b.dataset.p); }); { const n = Runde.liste().length; id('wdh').hidden = !n; id('wdh').textContent = n === 1 ? '1 Aufgabe verbessern' : `${n} Aufgaben verbessern`; } id('plan').showModal();
 };
+id('wdh').onclick = () => { id('plan').close(); hud.weit = true; Runde.start(); }; id('ergb').onclick = ergebnis; id('ergz').onclick = () => id('erg').close(); id('tonb').onclick = () => Ton.schalte();
+id('ergd').onclick = () => { const t = document.title; document.title = 'Ergebnisblatt Evolutionsmuseum'; print(); document.title = t; };
+id('liesv').onclick = () => Lesen.los(id('liesv'), id('liesx')); id('lies').addEventListener('close', () => Lesen.stopp());
 id('lesb').onclick = () => hud.lt && hud.lies(...hud.lt); id('liesz').onclick = () => id('lies').close(); id('lies').onclick = e => { if (e.target === id('lies')) id('lies').close(); };
 id('planz').onclick = () => id('plan').close();
 { const st = id('stick'), kn = st.firstElementChild; let p = null; const setz = (x, y) => { W.stick.x = x; W.stick.y = -y; kn.style.transform = `translate(${x * 34}px,${y * 34}px)`; };
   const zieh = e => { const b = st.getBoundingClientRect(); let x = (e.clientX - b.left - b.width / 2) / 42, y = (e.clientY - b.top - b.height / 2) / 42; const n = Math.hypot(x, y); if (n > 1) { x /= n; y /= n; } setz(x, y); };
   st.onpointerdown = e => { p = e.pointerId; try { st.setPointerCapture(p); } catch (_) { } zieh(e); e.preventDefault(); }; st.onpointermove = e => { if (e.pointerId === p) zieh(e); }; st.onpointerup = st.onpointercancel = e => { if (e.pointerId === p) { p = null; setz(0, 0); } }; }
-addEventListener('keydown', e => { if (e.key === 'Escape' && d3() && gestartet && ort) location.hash = ''; });
+addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && gestartet && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) Ton.schalte(); });
+addEventListener('visibilitychange', () => { if (Ton.an) document.hidden ? Ton.c.suspend() : Ton.c.resume(); if (document.hidden) Lesen.stopp(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]') && d3() && gestartet && ort) location.hash = ''; });
 
 // ---------- Startbildschirm: zuerst der Schwierigkeitsgrad ----------
 let kann3 = true; const laden = skript('three.min.js').then(() => skript('gltf.js')).then(() => true, () => false).then(da => {
   try { if (!da) throw 0; T3 = THREE; id('welt').hidden = false; W = Welt(id('welt')); if (!gestartet) W.start(); W.vorladen(); } catch (e) { kann3 = false; W = null; id('welt').hidden = true; id('mit3').checked = false; id('mit3').disabled = true; id('no3').textContent = 'Dieses Gerät kann die 3D-Ansicht nicht zeigen. Das Spiel läuft in der Übersicht.'; }
 });
-function menue() { gestartet = false; id('start').hidden = false; id('hud').hidden = true; app.hidden = true; standText(); if (W) { id('welt').hidden = false; W.start(); } id('start').querySelector('h1').focus({ preventScroll: true }); }
+function menue() { gestartet = false; Runde.l = null; Lesen.stopp(); Ton.ort(-2); id('start').hidden = false; id('hud').hidden = true; app.hidden = true; standText(); if (W) { id('welt').hidden = false; W.start(); } id('start').querySelector('h1').focus({ preventScroll: true }); }
 function standText() { ['G', 'E'].forEach(n => { const z = SAAL.filter((_, i) => S.st[n + i]).length; id('st' + n).textContent = z ? `Bisher ${z} von 11 Sälen hell` : 'Noch kein Saal gelöst'; }); }
 async function wahl(n) { S.niv = n; merke(); const will = id('mit3').checked; if (will && !W && kann3) { id('no3').textContent = 'Das Museum wird aufgebaut …'; await laden; } gestartet = true; document.body.classList.toggle('d3', will && !!W); id('start').hidden = true; W?.licht(); hud.alt = ''; route(); }
 id('start').querySelectorAll('[data-start]').forEach(b => b.onclick = () => wahl(b.dataset.start));
-id('weg').onclick = () => { S = { niv: S.niv, st: {}, au: {} }; merke(); standText(); W?.licht(); id('wegok').textContent = 'Gelöscht.'; };
+id('weg').onclick = () => { S = { niv: S.niv, st: {}, au: {}, tx: {} }; merke(); standText(); W?.licht(); id('wegok').textContent = 'Gelöscht.'; };
 
 // ---------- Navigation über den Hash: #saal-1 bis #saal-11, mit Aufgabe #saal-1-2 ----------
 let neu3 = true;
 function route() {
-  const m = /^#saal-(\d+)(?:-(\d+))?$/.exec(location.hash), n = m ? +m[1] : 0; ort = n >= 1 && n <= 11 ? n : 0; schritt = ort && S.niv && m[2] ? Math.max(1, Math.min(aufg(SAAL[ort - 1]).length, +m[2])) : 0; sterne = []; if (!gestartet) return;
+  const m = /^#saal-(\d+)(?:-(\d+))?$/.exec(location.hash), n = m ? +m[1] : 0; ort = n >= 1 && n <= 11 ? n : 0; schritt = ort && S.niv && m[2] ? Math.max(1, Math.min(aufg(SAAL[ort - 1]).length + (schnitt(ort - 1) ? 1 : 0), +m[2])) : 0; sterne = []; Lesen.stopp(); if (Runde.l && !Runde.hier()) Runde.l = null; if (!gestartet) return; if (!d3()) Ton.ort(ort - 1);
   const drei = d3(); id('welt').hidden = !drei; id('hud').hidden = !drei || !!ort; app.hidden = drei && !ort;
   if (drei && !ort) { app.innerHTML = ''; document.title = 'Nacht im Evolutionsmuseum'; W.gehen(neu3); neu3 = false; hud.alt = ''; hud.zeig(null, W.naechster(), false, W.saal); const f = nachher; nachher = null; f?.(); return; }
-  if (drei) { if (!schritt) schritt = Math.max(0, W.offen(ort - 1)) + 1; W.tafel(ort - 1, schritt - 1); neu3 = false; }
+  if (drei) { if (!schritt) schritt = Math.max(0, W.offen(ort - 1)) + 1; W.tafel(ort - 1, Math.min(schritt, aufg(SAAL[ort - 1]).length) - 1); neu3 = false; }
   ort ? saal() : start(); oben(); (app.querySelector('#fr') || app.querySelector('h1,h2'))?.focus({ preventScroll: true });
 }
 addEventListener('hashchange', route);
